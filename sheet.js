@@ -68,7 +68,9 @@ async function main() {
   const genOf = (t) => (GP_TYPES[t.id] ? GP_TYPES[t.id].generator : GENERATORS[t.generator]);
   const types = (only ? [only] : plan.types).map((id) => GP_TYPES[id] || typeById(id)).filter((t) => t && genOf(t));
   const per = types.length === 1 ? 6 : types.length <= 3 ? 4 : 2;   // 두 칸이 비지 않게 짝수
-  const ladder = { 2: [1, 2], 4: [1, 2, 2, 3], 6: [1, 1, 2, 2, 3, 3] }[per];
+  const level = q.get("level") === "easy" || q.get("level") === "hard" ? q.get("level") : "";
+  const LADDER = { "": { 2: [1, 2], 4: [1, 2, 2, 3], 6: [1, 1, 2, 2, 3, 3] }, easy: { 2: [1, 1], 4: [1, 1, 1, 2], 6: [1, 1, 1, 1, 2, 2] }, hard: { 2: [2, 3], 4: [2, 2, 3, 3], 6: [2, 2, 3, 3, 3, 3] } };
+  const ladder = LADDER[level][per];
   const seed = Number(q.get("seed")) || Math.floor(Math.random() * 1e6);
   // 같은 seed면 같은 학습지(생성기는 Math.random을 쓴다 — 만드는 동안만 seed로 바꿔 끼운다). 검사기가 같은 문제를 여러 화면 폭에서 볼 수 있게
   const nativeRandom = Math.random;
@@ -123,6 +125,8 @@ async function main() {
       <header class="gs-head gs-head-key"><div class="gs-band"><span>GEOMETRY PLUS</span><span>정답</span></div><h1>${esc(title)} 정답</h1></header>
       ${answers}
     </div>`;
+  const lv = document.getElementById("level"); lv.value = level;
+  lv.onchange = () => { const u = new URL(location.href); if (lv.value) u.searchParams.set("level", lv.value); else u.searchParams.delete("level"); u.searchParams.set("seed", String(Math.floor(nativeRandom() * 1e6))); location.href = u.href; };
   document.getElementById("again").onclick = () => { const u = new URL(location.href); u.searchParams.set("seed", String(Math.floor(nativeRandom() * 1e6))); location.href = u.href; };
   const keyBtn = document.getElementById("showKey");
   keyBtn.onclick = () => { document.body.classList.toggle("show-key"); keyBtn.textContent = document.body.classList.contains("show-key") ? "정답 숨기기" : "정답 보기"; };
