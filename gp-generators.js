@@ -1316,3 +1316,97 @@ add(T("gp-congruence-order", "합동 기호 △ㄱㄴㄷ ≡ △ㄹㅁㅂ — �
   const want = new Set(m.ex.map((e, i) => { const c = classifyEq([...m.eq0, e]), n = (c === "SSS" || c === "SAS" || c === "ASA"); return n ? i : -1; }).filter((i) => i >= 0));
   return want.size > 0 && sameSet(labelsOfAnswer(p.answer), want) && m.names.filter((nm) => sameSet(labelsOfAnswer(nm), want)).length === 1 && p.answer.startsWith(NO5[m.no]);
 }));
+
+// ── 작도 순서 학습지(원장 2026-12-09 「작도 순서 쓰는 것도 넣는다며」「수직이등분선 작도하는데 왜 수직선이 그려져 있어 · 길이도 쓰면 안 되지」) ──
+// 그림에는 처음에 주어진 것(선분·각·직선과 점)만 있다. 완성된 선·길이 숫자는 그리지 않는다. 단계 글은 섞어서 (가)(나)…에 놓는다.
+const turnPts = (pts, deg) => { const r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r); return pts.map((p) => P(p.x * c - p.y * s, p.x * s + p.y * c)); };
+function orderFig(kind) {
+  const W = 280, H = 170, tilt = rnd(-18, 18);
+  const label = (q, name, cen, size = 14) => { const dx = q.x - cen.x, dy = q.y - cen.y, l = Math.hypot(dx, dy) || 1; return text(q.x + dx / l * 15, q.y + dy / l * 15, name, { size }); };
+  const centre = (qs) => P(qs.reduce((a, q) => a + q.x, 0) / qs.length, qs.reduce((a, q) => a + q.y, 0) / qs.length);
+  const angle = (deg) => [P(0, 0), P(1.6, 0), P(1.6 * Math.cos(-deg * Math.PI / 180), 1.6 * Math.sin(-deg * Math.PI / 180))];
+  let raw, draw;
+  if (kind === "segment" || kind === "perp-bisector") {
+    raw = turnPts([P(-1.4, 0), P(1.4, 0)], tilt);
+    draw = (q) => { const c = centre(q); return seg(q[0], q[1], { w: 2 }) + dot(q[0]) + dot(q[1]) + label(q[0], "ㄱ", c) + label(q[1], "ㄴ", c); };
+  } else if (kind === "angle" || kind === "angle-bisector") {
+    raw = turnPts(angle(rnd(45, 110)), tilt);
+    draw = (q) => { const c = centre(q); return seg(q[0], q[1], { w: 2 }) + seg(q[0], q[2], { w: 2 }) + dot(q[0]) + label(q[0], "ㅇ", c) + label(q[1], "ㄴ", c) + label(q[2], "ㄱ", c); };
+  } else if (kind === "sss") {
+    const ls = shuffle([2.4, 2.0, 1.6]);
+    raw = [P(0, 0), P(ls[0], 0), P(0, 0.7), P(ls[1], 0.7), P(0, 1.4), P(ls[2], 1.4)];
+    draw = (q) => [[0, 1, "ㄱ", "ㄴ"], [2, 3, "ㄷ", "ㄹ"], [4, 5, "ㅁ", "ㅂ"]].map(([a, b, n1, n2]) => seg(q[a], q[b], { w: 2 }) + dot(q[a]) + dot(q[b]) + text(q[a].x - 12, q[a].y + 4, n1, { size: 13 }) + text(q[b].x + 12, q[b].y + 4, n2, { size: 13 })).join("");
+  } else if (kind === "sas") {
+    const ang = angle(rnd(40, 100)).map((p) => P(p.x + 3.0, p.y + 1.0));
+    raw = [P(0, 0), P(2.2, 0), P(0, 0.7), P(1.7, 0.7), ...ang];
+    draw = (q) => seg(q[0], q[1], { w: 2 }) + dot(q[0]) + dot(q[1]) + text(q[0].x - 12, q[0].y + 4, "ㄱ", { size: 13 }) + text(q[1].x + 12, q[1].y + 4, "ㄴ", { size: 13 })
+      + seg(q[2], q[3], { w: 2 }) + dot(q[2]) + dot(q[3]) + text(q[2].x - 12, q[2].y + 4, "ㄷ", { size: 13 }) + text(q[3].x + 12, q[3].y + 4, "ㄹ", { size: 13 })
+      + seg(q[4], q[5], { w: 2 }) + seg(q[4], q[6], { w: 2 }) + dot(q[4]) + text(q[4].x - 4, q[4].y + 17, "ㅂ", { size: 13 }) + text(q[5].x + 10, q[5].y + 4, "ㅁ", { size: 13 }) + text(q[6].x + 8, q[6].y - 8, "ㅅ", { size: 13 });
+  } else if (kind === "asa") {
+    const a1 = angle(rnd(40, 75)).map((p) => P(p.x * 0.7 + 0.2, p.y * 0.7 + 1.5)), a2 = angle(rnd(40, 75)).map((p) => P(p.x * 0.7 + 2.4, p.y * 0.7 + 1.5));
+    raw = [P(0, 0), P(2.6, 0), ...a1, ...a2];
+    draw = (q) => seg(q[0], q[1], { w: 2 }) + dot(q[0]) + dot(q[1]) + text(q[0].x - 12, q[0].y + 4, "ㄱ", { size: 13 }) + text(q[1].x + 12, q[1].y + 4, "ㄴ", { size: 13 })
+      + seg(q[2], q[3], { w: 2 }) + seg(q[2], q[4], { w: 2 }) + dot(q[2]) + text(q[2].x - 4, q[2].y + 17, "ㄷ", { size: 13 })
+      + seg(q[5], q[6], { w: 2 }) + seg(q[5], q[7], { w: 2 }) + dot(q[5]) + text(q[5].x - 4, q[5].y + 17, "ㄹ", { size: 13 });
+  } else if (kind === "perp-on") {
+    raw = turnPts([P(-1.8, 0), P(1.8, 0), P(0, 0)], tilt);
+    draw = (q) => seg(q[0], q[1], { w: 2 }) + dot(q[2]) + text(q[2].x, q[2].y + 18, "ㅇ", { size: 14 }) + text(q[1].x - 6, q[1].y - 12, "ℓ", { size: 16 });
+  } else if (kind === "perp-from" || kind === "parallel") {
+    raw = turnPts([P(-1.8, 0), P(1.8, 0), P(rnd(-5, 5) / 10, -1.1)], tilt);
+    draw = (q) => seg(q[0], q[1], { w: 2 }) + dot(q[2]) + text(q[2].x + 4, q[2].y - 14, "ㅈ", { size: 14 }) + text(q[1].x - 6, q[1].y - 12, "ℓ", { size: 16 });
+  } else {   // special: 반직선 ㅇㄱ
+    raw = turnPts([P(-1.2, 0), P(1.8, 0)], tilt);
+    draw = (q) => arrow(q[0], q[1], { w: 2 }) + dot(q[0]) + text(q[0].x - 4, q[0].y + 18, "ㅇ", { size: 14 }) + text(q[1].x - 8, q[1].y + 18, "ㄱ", { size: 14 });
+  }
+  const m = fit(raw, W, H, { pad: 30 });
+  return fig(frame(W, H, draw(raw.map(m))));
+}
+// 단계 글을 섞어서 (가)(나)…에 놓는다 — 정답이 늘 (가)→(나)→…가 되지 않게
+function shuffledSteps(steps, deps) {
+  const perm = shuffle([...steps.keys()]), pos = perm.map((_, i) => perm.indexOf(i));   // pos[원래 번호] = 새 자리
+  return { steps: perm.map((i) => steps[i]), deps: deps.map(([a, b]) => [pos[a], pos[b]]) };
+}
+// 어떤 차례가 규칙을 모두 지키는지
+const okOrder = (perm, deps) => deps.every(([a, b]) => perm.indexOf(a) < perm.indexOf(b));
+const allPerms = (n) => { const out = []; const rec = (cur, rest) => { if (!rest.length) { out.push(cur); return; } rest.forEach((v, i) => rec([...cur, v], rest.filter((_, j) => j !== i))); }; rec([], [...Array(n).keys()]); return out; };
+const ORDER = [
+  { id: "gp-order-segment", fig: "segment", label: "같은 길이의 선분 옮기기 — 작도 순서", head: "선분 ㄱㄴ과 같은 길이의 선분을 옮겨 그리려고 합니다.", steps: ["자로 직선을 긋고 그 위에 점 ㅇ을 잡는다", "컴퍼스를 점 ㄱ과 점 ㄴ에 맞춰 벌린다", "벌린 간격 그대로 점 ㅇ에 바늘을 꽂고 호를 그려 직선과 만나는 점을 ㅅ이라 한다"], deps: [[0, 2], [1, 2]] },
+  { id: "gp-order-angle", fig: "angle", label: "같은 크기의 각 옮기기 — 작도 순서", head: "∠ㄱㅇㄴ과 같은 크기의 각을 반직선 ㅅㄷ 위에 옮겨 그리려고 합니다.", steps: ["점 ㅇ에 바늘을 꽂고 호를 그려 두 변과 만나는 점을 ㅈ, ㅊ이라 한다", "같은 간격으로 점 ㅅ에 바늘을 꽂고 호를 그려 반직선과 만나는 점을 ㅋ이라 한다", "컴퍼스를 점 ㅈ과 점 ㅊ에 맞춰 벌린다", "그 간격으로 점 ㅋ에 바늘을 꽂고 호를 그려 앞의 호와 만나는 점을 ㅌ이라 한다", "반직선 ㅅㅌ을 긋는다"], deps: [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]] },
+  { id: "gp-order-sss", fig: "sss", label: "세 변으로 삼각형 작도 — 작도 순서", head: "세 선분 ㄱㄴ, ㄷㄹ, ㅁㅂ을 세 변으로 하는 삼각형을 작도하려고 합니다.", steps: ["직선을 긋고 그 위에 점 ㅇ을 잡는다", "선분 ㄱㄴ의 길이를 재어 점 ㅇ에서 직선 위에 옮기고, 만나는 점을 ㅈ이라 한다", "점 ㅇ에서 선분 ㄷㄹ의 길이로, 점 ㅈ에서 선분 ㅁㅂ의 길이로 호를 그려 만나는 점을 ㅊ이라 한다", "점 ㅊ을 점 ㅇ, 점 ㅈ과 이어 삼각형을 완성한다"], deps: [[0, 1], [1, 2], [2, 3]] },
+  { id: "gp-order-sas", fig: "sas", label: "두 변과 끼인각으로 삼각형 작도 — 작도 순서", head: "두 선분 ㄱㄴ, ㄷㄹ과 그 끼인각 ∠ㅁㅂㅅ으로 삼각형을 작도하려고 합니다.", steps: ["직선을 긋고 그 위에 점 ㅇ을 잡는다", "∠ㅁㅂㅅ과 같은 크기의 각을 점 ㅇ에 옮겨 그린다", "각의 한 변 위에 선분 ㄱㄴ의 길이를, 다른 변 위에 선분 ㄷㄹ의 길이를 옮겨 점 ㅈ, ㅊ을 찾는다", "점 ㅈ과 점 ㅊ을 이어 삼각형을 완성한다"], deps: [[0, 1], [1, 2], [2, 3]] },
+  { id: "gp-order-asa", fig: "asa", label: "한 변과 양 끝 각으로 삼각형 작도 — 작도 순서", head: "선분 ㄱㄴ과 그 양 끝 각 ∠ㄷ, ∠ㄹ로 삼각형을 작도하려고 합니다.", steps: ["선분 ㄱㄴ과 같은 길이의 선분 ㅇㅈ을 옮겨 그린다", "점 ㅇ에 ∠ㄷ과 같은 크기의 각을 옮겨 그린다", "점 ㅈ에 ∠ㄹ과 같은 크기의 각을 옮겨 그린다", "두 각의 변이 만나는 점을 ㅊ이라 하여 삼각형 ㅇㅈㅊ을 완성한다"], deps: [[0, 1], [0, 2], [1, 3], [2, 3]] },
+  { id: "gp-order-perp-bisector", fig: "perp-bisector", label: "선분의 수직이등분선 — 작도 순서", head: "선분 ㄱㄴ의 수직이등분선을 작도하려고 합니다.", steps: ["컴퍼스를 선분 ㄱㄴ의 길이의 반보다 길게 벌린다", "점 ㄱ에 바늘을 꽂고 선분을 가로지르는 호를 그린다", "같은 간격으로 점 ㄴ에 바늘을 꽂고 호를 그려, 두 호가 만나는 두 점을 ㅈ, ㅊ이라 한다", "직선 ㅈㅊ을 긋는다"], deps: [[0, 1], [1, 2], [2, 3]] },
+  { id: "gp-order-angle-bisector", fig: "angle-bisector", label: "각의 이등분선 — 작도 순서", head: "∠ㄱㅇㄴ의 이등분선을 작도하려고 합니다.", steps: ["점 ㅇ에 바늘을 꽂고 호를 그려 두 변과 만나는 점을 ㅈ, ㅊ이라 한다", "점 ㅈ에 바늘을 꽂고 각의 안쪽에 호를 그린다", "같은 간격으로 점 ㅊ에 바늘을 꽂고 호를 그려 앞의 호와 만나는 점을 ㅁ이라 한다", "반직선 ㅇㅁ을 긋는다"], deps: [[0, 1], [1, 2], [2, 3]] },
+  { id: "gp-order-perp-on", fig: "perp-on", label: "직선 위의 점에서 수선 — 작도 순서", head: "직선 ℓ 위의 점 ㅇ을 지나고 직선 ℓ에 수직인 직선을 작도하려고 합니다.", steps: ["점 ㅇ에 바늘을 꽂고 호를 그려 직선 ℓ과 만나는 두 점을 ㄱ, ㄴ이라 한다", "컴퍼스를 선분 ㄱㅇ보다 길게 벌려 점 ㄱ에서 호를 그린다", "같은 간격으로 점 ㄴ에서 호를 그려 앞의 호와 만나는 점을 ㅈ이라 한다", "직선 ㅇㅈ을 긋는다"], deps: [[0, 1], [1, 2], [2, 3]] },
+  { id: "gp-order-perp-from", fig: "perp-from", label: "직선 밖의 점에서 수선 — 작도 순서", head: "직선 ℓ 밖의 점 ㅈ에서 직선 ℓ에 수선을 내리려고 합니다.", steps: ["점 ㅈ에 바늘을 꽂고 호를 그려 직선 ℓ과 만나는 두 점을 ㄱ, ㄴ이라 한다", "점 ㄱ에 바늘을 꽂고 직선 ℓ 아래쪽에 호를 그린다", "같은 간격으로 점 ㄴ에 바늘을 꽂고 호를 그려 앞의 호와 만나는 점을 ㅊ이라 한다", "직선 ㅈㅊ을 긋는다"], deps: [[0, 1], [1, 2], [2, 3]] },
+  { id: "gp-order-parallel", fig: "parallel", label: "평행선 긋기 — 작도 순서", head: "직선 ℓ 밖의 점 ㅈ을 지나고 직선 ℓ과 평행한 직선을 작도하려고 합니다.", steps: ["점 ㅈ을 지나며 직선 ℓ과 만나는 직선을 긋고, 만나는 점을 ㄴ이라 한다", "점 ㄴ에 바늘을 꽂고 호를 그려 두 직선과 만나는 점을 ㄷ, ㄹ이라 한다", "같은 간격으로 점 ㅈ에 바늘을 꽂고 호를 그린다", "컴퍼스를 점 ㄷ과 점 ㄹ에 맞춰 벌리고, 그 간격으로 앞의 호 위에 점 ㅊ을 찾는다", "직선 ㅈㅊ을 긋는다"], deps: [[0, 1], [1, 2], [1, 3], [2, 3], [3, 4]] },
+  { id: "gp-order-special", fig: "special", label: "60° 각 만들기 — 작도 순서", head: "반직선 ㅇㄱ과 60°를 이루는 반직선을 작도하려고 합니다.", steps: ["점 ㅇ에 바늘을 꽂고 호를 그려 반직선과 만나는 점을 ㄴ이라 한다", "같은 간격으로 점 ㄴ에 바늘을 꽂고 호를 그려 앞의 호와 만나는 점을 ㄷ이라 한다", "반직선 ㅇㄷ을 긋는다"], deps: [[0, 1], [1, 2]] }
+];
+ORDER.forEach((o) => add(T(o.id, o.label, "작도 순서", ({ difficulty = 2 }) => {
+  const s = shuffledSteps(o.steps, o.deps), visual = orderFig(o.fig), n = s.steps.length, list = s.steps.map((t, i) => `(${KO[i]}) ${t}`).join("\n");
+  const valid = allPerms(n).filter((p) => okOrder(p, s.deps));
+  if (difficulty <= 1) {
+    // 가장 먼저 할 일 / 맨 마지막에 할 일 — 하나로 정해질 때만
+    const firsts = new Set(valid.map((p) => p[0])), lasts = new Set(valid.map((p) => p[n - 1]));
+    const ask = firsts.size === 1 && (lasts.size !== 1 || Math.random() < 0.5) ? "first" : lasts.size === 1 ? "last" : null;
+    if (!ask) return null;
+    const v = ask === "first" ? [...firsts][0] : [...lasts][0];
+    return { prompt: `${o.head} ${ask === "first" ? "가장 먼저" : "맨 마지막에"} 할 일을 고르세요.\n${list}`, answer: `(${KO[v]})`, visual, model: { ord: { kind: ask, deps: s.deps, n, v } } };
+  }
+  if (difficulty === 2) {
+    // 한 단계 바로 다음에 할 일 — 모든 바른 차례에서 같을 때만
+    // 바로 다음 단계가 하나로 정해지는 단계만 골라 묻는다(가지가 갈리는 단계는 묻지 않는다)
+    const uniq = shuffle([...Array(n).keys()]).map((c) => ({ c, nx: new Set(valid.map((q) => q.indexOf(c) < n - 1 ? q[q.indexOf(c) + 1] : -1)) })).filter((x) => x.nx.size === 1 && !x.nx.has(-1));
+    if (!uniq.length) return { ...orderProblem(`${o.head} 작도 순서를 바르게 나열한 것을 고르세요.`, s.steps, s.deps), visual };
+    const cur = uniq[0].c, v = [...uniq[0].nx][0];
+    return { prompt: `${o.head} (${KO[cur]}) 다음에 바로 할 일을 고르세요.\n${list}`, answer: `(${KO[v]})`, visual, model: { ord: { kind: "next", deps: s.deps, n, cur, v } } };
+  }
+  const pr = orderProblem(`${o.head} 작도 순서를 바르게 나열한 것을 고르세요.`, s.steps, s.deps);
+  return { ...pr, visual };
+}, (p) => {
+  if (p.model.order) return verifyOrder(p);
+  const o = p.model.ord, valid = allPerms(o.n).filter((q) => okOrder(q, o.deps)), got = KO.indexOf(String(p.answer).replace(/[()]/g, "").trim());
+  if (o.kind === "first") return valid.every((q) => q[0] === got);
+  if (o.kind === "last") return valid.every((q) => q[o.n - 1] === got);
+  return valid.every((q) => q.indexOf(o.cur) < o.n - 1 && q[q.indexOf(o.cur) + 1] === got);
+})));
