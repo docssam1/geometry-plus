@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="./guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f7">
+<title>Geometry Plus · 지필드 기하 학습</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="./fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./gp.css?v=20261208f">
+<script defer src="./splash.js?v=20261208a"></script>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="sp-logo"><img src="./gfield-logo.png" alt="" width="357" height="122"><i class="sp-beam"></i></div>
+  <div class="sp-word"><span>Geometry</span> Plus</div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="Geometry Plus 처음 화면">
+    <span class="brand-mark" aria-hidden="true">G<em>+</em></span>
+    <span><b>Geometry Plus</b><small>지필드 기하 학습</small></span>
+  </a>
+  <span class="topbar-tools" id="tally"></span>
+</header>
+
+<main>
+  <!-- 첫 화면: 단계 고르기 + 프로그램 소개 -->
+  <div id="home">
+    <section class="welcome">
+      <div class="welcome-copy">
+        <p class="eyebrow">GEOMETRY PLUS</p>
+        <h1>공부할 레벨을 선택하세요</h1>
+        <p class="welcome-sub">기초부터 심화까지 네 레벨. 도구를 먼저 배우면 다음 단계가 쉬워지는 차례예요.</p>
+      </div>
+      <div class="stage-grid" id="stages" role="list" aria-label="레벨 선택"></div>
+    </section>
+
+    <section class="pi" id="programIntro" aria-labelledby="piTitle">
+      <div class="pi-head">
+        <p class="eyebrow">프로그램 소개</p>
+        <h2 id="piTitle">보고, 쓰고, <em>풀어 보세요.</em></h2>
+        <p class="pi-sub">한 편은 세 걸음이에요. 3D 판 위에서 그림으로 확인하고, 종이에 연필로 써 보며 정리하고, 문제은행 학습지로 풀어 봅니다.</p>
+      </div>
+      <div class="pi-body">
+        <ol class="pi-tabs" id="piTabs" aria-label="한 편의 차례">
+          <li><button class="pi-tab is-on" type="button" data-i="0"><span class="pi-no">1</span><span class="pi-tt"><b>3D로 설명</b><span>평평한 판 위에 그림이 한 장면씩 그려지고, 독쌤이 왜 그런지 말해 줘요. 「그림으로 확인해요.」</span></span><i class="pi-prog"></i></button></li>
+          <li><button class="pi-tab" type="button" data-i="1"><span class="pi-no">2</span><span class="pi-tt"><b>필기하며 정리</b><span>「이제 필기하며 정리해 볼까요?」 종이에 연필로 쓰듯, 직접 그리고 작도하고 이유를 써요.</span></span><i class="pi-prog"></i></button></li>
+          <li><button class="pi-tab" type="button" data-i="2"><span class="pi-no">3</span><span class="pi-tt"><b>학습지로 풀기</b><span>그 편의 유형을 문제은행에서 가져와 학습지로 만들어요. 유형 이름이 그대로 적혀요.</span></span><i class="pi-prog"></i></button></li>
+          <li><button class="pi-tab" type="button" data-i="3"><span class="pi-no">4</span><span class="pi-tt"><b>정확한 기호</b><span>선분·반직선·직선은 이름과 기호를 함께, 분수는 위아래로. 처음부터 바르게 써요.</span></span><i class="pi-prog"></i></button></li>
+        </ol>
+        <div class="pi-stage" id="piStage" aria-hidden="true"></div>
+        <button class="pi-pause" id="piPause" type="button" aria-pressed="false" aria-label="멈추기"><svg class="pi-ic-pause" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="pi-ic-play" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 단계 화면 -->
+  <div id="stageView" hidden></div>
+</main>
+
+<footer class="footer-note"><span>Geometry Plus · 지필드 기하 학습</span><span>문제는 문제은행 생성기가 만들고, 그림은 검사기를 거칩니다.</span></footer>
+
+<script type="module" src="./home.js?v=20261208h"></script>
+</body>
+</html>
