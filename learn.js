@@ -5,6 +5,7 @@ import { NOTES } from "./note-data.js?v=20261209b";
 const $ = (id) => document.getElementById(id);
 const NAMES = { basic1: "BASIC 1", count: "COUNT", basic2: "BASIC 2", s1: "STEP 1", s2: "STEP 2", s3: "STEP 3", s4: "STEP 4", s5: "STEP 5", s6: "STEP 6" };
 const LS = "gp.progress.v1";
+const BOARD_BASE = "https://lete-on.gfieldacademy.net/fields-classic/question-bank/";
 const load = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch { return {}; } };
 const save = (p) => { try { localStorage.setItem(LS, JSON.stringify(p)); } catch { /* 저장이 막힌 브라우저 */ } };
 
@@ -12,8 +13,10 @@ const save = (p) => { try { localStorage.setItem(LS, JSON.stringify(p)); } catch
 const LIST = STAGES.flatMap((s) => s.items.map((item, n) => {
   const key = `${s.id}:${n + 1}`, pr = PROBLEMS[key];
   const steps = [];
-  if (item.film) steps.push({ id: "film", label: "영상", src: filmHref(item.film) });
-  if (NOTES[key]) steps.push({ id: "note", label: "교재", src: `./textbook.html?k=${encodeURIComponent(key)}&embed=1` });
+  // 3D는 눈으로 보는 것, 공부는 판서(개념 강의)와 필기(원장 2026-12-09 「3d는 학습보다는 눈으로 보는거고 실제는 판서 필기가 학습」)
+  if (item.film) steps.push({ id: "film", label: "3D 보기", src: filmHref(item.film) });
+  if (item.film) { const [b, id] = item.film.split("/"); steps.push({ id: "board", label: "판서", src: `${BOARD_BASE}proof.html?book=${b}&id=${id}&embed=1` }); }
+  if (NOTES[key]) steps.push({ id: "note", label: "필기", src: `./textbook.html?k=${encodeURIComponent(key)}&embed=1` });
   if (pr && pr.types.length) steps.push({ id: "sheet", label: "학습지", src: `./sheet.html?k=${encodeURIComponent(key)}&embed=1` });
   return { key, stage: s, item, steps, name: item.title.split(" — ")[0] };
 })).filter((e) => e.steps.length);
