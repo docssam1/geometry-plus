@@ -1,8 +1,8 @@
 // 이어서 공부 — 편마다 영상 → 교재 쪽 → 학습지가 한 화면에서 차례로 이어진다(원장 2026-12-08).
-import { STAGES, filmHref } from "./course.js?v=20261209i";
-import { PROBLEMS } from "./problems.js?v=20261209i";
-import { NOTES } from "./note-data.js?v=20261209c";
-import { EXTRA } from "./note-extra.js?v=20261209c";
+import { STAGES, filmHref } from "./course.js?v=20261209j";
+import { PROBLEMS } from "./problems.js?v=20261209j";
+import { NOTES } from "./note-data.js?v=20261209d";
+import { EXTRA } from "./note-extra.js?v=20261209d";
 const $ = (id) => document.getElementById(id);
 const NAMES = { basic1: "BASIC 1", count: "COUNT", basic2: "BASIC 2", s1: "STEP 1", s2: "STEP 2", s3: "STEP 3", s4: "STEP 4", s5: "STEP 5", s6: "STEP 6" };
 const LS = "gp.progress.v1";

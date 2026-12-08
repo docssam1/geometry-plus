@@ -6,7 +6,7 @@ export const PROBLEMS = {
   "count:3": { title: "선의 개수 — 점을 둘씩 이으면", types: [], none: true, note: "탈레스는 학습지를 두지 않는다(원장 2026-12-09)" },
   "count:4": { title: "각의 개수 — 반직선이 늘 때마다", types: [], none: true, note: "탈레스는 학습지를 두지 않는다(원장 2026-12-09)" },
   "count:5": { title: "삼각형의 개수 ① — 밑변의 선분 하나가 삼각형 하나", types: [], none: true, note: "탈레스는 학습지를 두지 않는다(원장 2026-12-09)" },
-  "count:6": { title: "삼각형의 개수 ② — 격자에서 △와 ▽를 크기별로", types: [], none: true, note: "탈레스는 학습지를 두지 않는다(원장 2026-12-09)" },
+  "count:6": { title: "삼각형의 개수 ② — 칸으로 나눈 삼각형에서 △와 ▽", types: [], none: true, note: "탈레스는 학습지를 두지 않는다(원장 2026-12-09)" },
   "count:7": { title: "사각형의 개수 — 가로 선분 × 세로 선분", types: [], none: true, note: "탈레스는 학습지를 두지 않는다(원장 2026-12-09)" },
   "count:8": { title: "특정 칸이 들어간 도형의 개수 — 왼쪽·오른쪽·위·아래로 넓히는 가짓수의 곱", types: [], none: true, note: "탈레스는 학습지를 두지 않는다(원장 2026-12-09)" },
   "basic2:1": { title: "두 점 사이의 거리와 중점", types: ["midpoint-number-line","segment-chain-distance","number-line-midpoint-book6"], note: "" },
