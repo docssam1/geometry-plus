@@ -1,6 +1,5 @@
 // Geometry Plus 첫 화면: 레벨 카드 → 레벨 화면(#L1…) → 단계 화면(#단계 id), 프로그램 소개 장면 네 개
 import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261209d";
-import { current, signOut } from "./auth.js?v=1";
 import { PROBLEMS } from "./problems.js?v=20261209b";
 import { NOTES } from "./note-data.js?v=20261209b";
 import { linkText, CURRICULUM_BASIS } from "./curriculum.js?v=20261208d";
@@ -95,11 +94,4 @@ route();
   $("startMain").textContent = cur ? "이어서 하기" : "시작하기";
   $("startSub").textContent = cur ? `${cur.name} · ${done}편 마쳤어요` : "";
   $("startBtn").href = cur ? `./learn.html#${encodeURIComponent(p.key)}/${p.step || "film"}` : "./learn.html";
-})();
-
-// 로그인 표시(위 오른쪽)
-(() => {
-  const s = current(), box = $("authBox");
-  box.innerHTML = s ? `<span class="au-mail">${esc(s.email)}</span><button type="button" class="au-btn" id="auOut">로그아웃</button>` : `<a class="au-btn is-main" href="./login.html">로그인</a>`;
-  if (s) $("auOut").onclick = () => { signOut(); location.reload(); };
 })();
