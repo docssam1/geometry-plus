@@ -1,4 +1,4 @@
-// 이어서 공부 — 편마다 영상 → 교재 쪽 → 학습지가 한 화면에서 차례로 이어진다(원장 2026-12-08 「뭘 누르고 또 누르고 … 선물이라는 느낌이 안 들어」).
+// 이어서 공부 — 편마다 영상 → 교재 쪽 → 학습지가 한 화면에서 차례로 이어진다(원장 2026-12-08).
 import { STAGES, filmHref } from "./course.js?v=20261208j";
 import { PROBLEMS } from "./problems.js?v=20261208u";
 import { NOTES } from "./note-data.js?v=20261208m";
