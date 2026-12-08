@@ -216,3 +216,14 @@ html, body { margin: 0; background: var(--desk); color: var(--ink); font-family:
 
 html.embed .tb-bar > a:first-child { display: none; }
 html.embed .tb-bar { justify-content: flex-end; }
+
+/* 개념 노트 · 써 보기 */
+.tb-prs { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 6mm 7mm; margin-top: 4mm; }
+.tb-pr { display: flex; flex-direction: column; min-height: 0; }
+.tb-pr-q { margin: 0 0 2mm; font: 500 9.6pt/1.55 "GP Sans", sans-serif; color: var(--ink); display: flex; gap: 7px; }
+.tb-pr-q b { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--c1, #2a5ab0); color: #fff; font-size: 8.5pt; line-height: 18px; text-align: center; margin-top: 1px; }
+.tb-pr:nth-child(2) .tb-pr-q b { background: var(--c2); } .tb-pr:nth-child(3) .tb-pr-q b { background: var(--c3); } .tb-pr:nth-child(4) .tb-pr-q b { background: var(--c4); }
+.tb-pr-box { flex: 1; width: auto !important; min-height: 0; display: flex; align-items: center; }
+.tb-pr-box svg { width: 100%; height: auto; }
+.tb-pr-a { margin: 2.5mm 0 0; font-size: 9pt; color: var(--dim); display: flex; align-items: flex-end; gap: 8px; }
+.tb-pr-a i { flex: 1; border-bottom: 1px solid var(--line); height: 16px; }

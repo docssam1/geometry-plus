@@ -13,7 +13,6 @@ const X = (note, near) => ({ extra: note, near });   // 교과 외 + 가까운 �
 export const CURRICULUM_BASIS = "2022 개정 교육과정 기준 — 초등 단원 번호는 디딤돌 기본+응용 차례(중학교 학기는 학교 진도에 따라 다를 수 있음)";
 export const LINKS = {
   "basic1:1": [T("중1-2", "기본 도형")],
-  "basic1:2": [T("초3-1", "평면도형", 2), T("중1-2", "기본 도형")],
 
   "count:1": [X("사고력 세기")],
   "count:2": [X("사고력 세기")],

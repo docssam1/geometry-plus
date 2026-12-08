@@ -1,3 +1,4 @@
+import b11 from "./basic1-1.js";
 import n1 from "./s2-1.js";
 import n2 from "./s2-2.js";
 import n3 from "./s2-3.js";
@@ -13,6 +14,7 @@ import n14 from "./s2-14.js";
 import n15 from "./s2-15.js";
 import n16 from "./s2-16.js";
 export const MORE = {
+  "basic1:1": b11,
   "s2:1": n1,
   "s2:2": n2,
   "s2:3": n3,

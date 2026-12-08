@@ -1,5 +1,5 @@
 // 필기하며 정리 — 따라 그리고, 이유를 손으로 쓴다. 연필 하나(흑연색), 선은 두 번 겹쳐 긋고 손 떨림을 준다.
-import { NOTES } from "./note-data.js?v=20261209b";
+import { NOTES } from "./note-data.js?v=20261209c";
 const W = 640, H = 480, S = 2;                       // 종이 크기와 화면 배율
 const $ = (id) => document.getElementById(id);
 const key = new URLSearchParams(location.search).get("k") || "s2:7", note = NOTES[key];

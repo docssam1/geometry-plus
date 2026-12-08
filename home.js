@@ -1,8 +1,9 @@
 // Geometry Plus 첫 화면: 레벨 카드 → 레벨 화면(#L1…) → 단계 화면(#단계 id), 프로그램 소개 장면 네 개
-import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261209e";
-import { PROBLEMS } from "./problems.js?v=20261209g";
-import { NOTES } from "./note-data.js?v=20261209b";
-import { linkText, CURRICULUM_BASIS } from "./curriculum.js?v=20261208d";
+import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261209i";
+import { PROBLEMS } from "./problems.js?v=20261209i";
+import { NOTES } from "./note-data.js?v=20261209c";
+import { EXTRA } from "./note-extra.js?v=20261209c";
+import { linkText, CURRICULUM_BASIS } from "./curriculum.js?v=20261209i";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const $ = (id) => document.getElementById(id);
@@ -67,7 +68,7 @@ function showStage(id) {
   const items = s.items.map((i, n) => {
     const [name, ...rest] = i.title.split(" — "), pr = sheetOf(s, n);
     const tags = `<i>${esc(i.level)}</i>${i.build ? `<i class="is-build">작도</i>` : ""}${i.film ? "" : `<i class="is-soon">영상 준비 중</i>`}`;
-    const note = NOTES[`${s.id}:${n + 1}`] ? `<a class="sv-btn is-sub" href="./textbook.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">필기 교재</a>` : "";
+    const note = (NOTES[`${s.id}:${n + 1}`] || EXTRA[`${s.id}:${n + 1}`]?.conceptOnly) ? `<a class="sv-btn is-sub" href="./textbook.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">필기 교재</a>` : "";
     const film = `<a class="sv-btn is-main" href="./learn.html#${encodeURIComponent(`${s.id}:${n + 1}`)}/${i.film ? "film" : "note"}">▶ 시작하기</a>`;   // 3D 보기 → 판서 → 필기 → 학습지가 한 화면에서 이어진다
     const sheet = pr ? `<a class="sv-btn is-sub" href="./sheet.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">학습지</a>` : PROBLEMS[`${s.id}:${n + 1}`]?.none ? "" : `<span class="sv-btn is-off" title="${esc(PROBLEMS[`${s.id}:${n + 1}`]?.note || "")}">학습지 준비 중</span>`;
     return `<li class="sv-item${i.film ? " is-ready" : ""}"><span class="sv-no">${n + 1}</span><div class="sv-body">

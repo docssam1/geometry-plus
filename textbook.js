@@ -1,13 +1,15 @@
 // 교재 쪽 — 인쇄해서 종이에 필기한다(원장 2026-12-08: 태블릿이 아니라 교재를 내려받아 인쇄·필기·문제 풀이).
 // 1쪽: 미리 인쇄된 선분·각 + 컴퍼스 바늘 자리(○) + 단계 목록 + 이유 쓰는 줄 / 2쪽: 맞춰 보는 완성 그림과 정리.
-import { NOTES } from "./note-data.js?v=20261209b";
-import { EXTRA } from "./note-extra.js?v=20261209b";
-import { STAGES } from "./course.js?v=20261209e";
-import { linkText } from "./curriculum.js?v=20261208d";
+import { NOTES } from "./note-data.js?v=20261209c";
+import { EXTRA } from "./note-extra.js?v=20261209c";
+import { STAGES } from "./course.js?v=20261209i";
+import { linkText } from "./curriculum.js?v=20261209i";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208z";
 const $ = (id) => document.getElementById(id);
-const key = new URLSearchParams(location.search).get("k") || "s2:9", note = NOTES[key];
-const NAMES = { s1: "STEP 1 · 각과 평행", s2: "STEP 2 · 작도와 합동", s3: "STEP 3 · 넓이와 길이", s4: "STEP 4 · 닮음", s5: "STEP 5 · 삼각형의 중심", s6: "STEP 6 · 원" };
+const key = new URLSearchParams(location.search).get("k") || "s2:9", XC = EXTRA[key];
+// 작도가 없는 편(점·선·면 등)은 개념 노트만: 표지 · 개념 정리 · 써 보기
+const CONCEPT = !NOTES[key] && !!(XC && XC.conceptOnly), note = NOTES[key] || (CONCEPT ? { title: XC.title, steps: [], tb: { goal: XC.goal } } : null);
+const NAMES = { basic1: "BASIC · 기본 도형", count: "COUNT · 사고력 세기", s1: "STEP 1 · 각과 평행", s2: "STEP 2 · 작도와 합동", s3: "STEP 3 · 넓이와 길이", s4: "STEP 4 · 닮음", s5: "STEP 5 · 삼각형의 중심", s6: "STEP 6 · 원" };
 if (!note) { $("pages").innerHTML = '<p class="tb-missing">이 편의 교재 쪽은 아직 준비 중이에요.</p>'; throw new Error("no note"); }
 const [sid] = key.split(":"), esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 $("back").href = `./index.html#${sid}`; $("pdf").href = `./pdf/${key.replace(":", "-")}.pdf`;
@@ -62,12 +64,12 @@ function figure(done, second) {
 const svg = (done, second) => `<svg viewBox="110 14 420 316" role="img" aria-label="${done ? "완성 그림" : "그리는 칸"}">${figure(done, second)}</svg>`;
 
 // ── 쪽 ──
-const X = EXTRA[key] || {}, TOTAL = X.cover ? 4 : 2;
+const X = EXTRA[key] || {}, TOTAL = CONCEPT ? 3 : X.cover ? 4 : 2;
 const stepNo = (sid.replace(/\D/g, "") || "");
 const stepName = esc(NAMES[sid] || sid);
 // 큰 머리 띠(표지 쪽) · 얇은 머리줄(나머지 쪽)
 const band = `<header class="tb-band"><div class="tb-band-in"><div class="tb-band-top"><span class="tb-pill">GEOMETRY PLUS</span><span>${stepName}</span></div>
-  <div class="tb-band-title"><span class="tb-no">${esc(stepNo)}</span><h1>${esc(note.title)}</h1></div></div><span class="tb-band-r">GFIELD 지오메트리<b>${esc(String(key.split(":")[1]).padStart(2, "0"))}번째 작도</b></span><div class="tb-dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>`;
+  <div class="tb-band-title"><span class="tb-no">${esc(stepNo)}</span><h1>${esc(note.title)}</h1></div></div><span class="tb-band-r">GFIELD 지오메트리<b>${CONCEPT ? "개념 노트" : `${esc(String(key.split(":")[1]).padStart(2, "0"))}번째 작도`}</b></span><div class="tb-dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>`;
 const run = (kind) => `<header class="tb-run"><span>${stepName} · ${kind}</span><span class="tb-run-t">${esc(note.title)}<b class="tb-no tb-no-s">${esc(stepNo)}</b></span></header>`;
 const who = `<div class="tb-info"><span><b>연결</b>${esc(linkText(key))}</span><span class="tb-who"><span>이름<i></i></span><span>날짜<i></i></span></span></div>`;
 const steps = note.steps.map((st, i) => `<li><span class="no">${i + 1}</span><span><span class="hd">${esc((T.heads || [])[i] || "")}</span><span class="tx">${S((T.steps || [])[i] || st.short || st.say)}</span></span></li>`).join("");
@@ -80,7 +82,7 @@ const lines = (n) => Array.from({ length: n }, () => '<div class="tb-line"></div
 // 0쪽: 표지 — 그림 카드 + 도입 글 + 알아볼까요 + 차례 칩 + 플러스 노트
 function coverPage() {
   const c = X.cover;
-  const ill = `<svg viewBox="110 14 420 316" role="img" aria-label="선분의 수직이등분선 그림">${figure(true)}</svg>`;
+  const ill = c.heroSvg || `<svg viewBox="110 14 420 316" role="img" aria-label="선분의 수직이등분선 그림">${figure(true)}</svg>`;
   const body = `<div class="tb-cv">
     <div class="tb-cv-main">
       <div class="tb-hero"><div class="tb-hero-t"><b>${esc(c.figTitle)}</b><span>${esc(c.figSub)}</span></div><div class="tb-hero-f">${ill}</div></div>
@@ -131,7 +133,7 @@ function conceptPage() {
 
 // 실습 쪽(필기)
 const n1 = X.cover ? 3 : 1, n2 = n1 + 1;
-const p1 = wrap(run("필기 쪽"), `${who}${know}
+const p1 = CONCEPT ? "" : wrap(run("필기 쪽"), `${who}${know}
   <div class="tb-cols">
     <div class="tb-colL">
       <div class="tb-draw"><span class="tb-draw-tag">1 따라 그려요</span>${svg(false)}</div>
@@ -142,7 +144,7 @@ const p1 = wrap(run("필기 쪽"), `${who}${know}
       <div class="tb-side tb-why"><h2>왜 그럴까요?</h2>${lines(3)}</div>
     </div>
   </div>`, n1, "");
-const p2 = wrap(run("비교해 보기"), `
+const p2 = CONCEPT ? "" : wrap(run("비교해 보기"), `
   <div class="tb-fill"><div class="tb-row">
     <div class="tb-draw"><span class="tb-draw-tag">완성</span>${svg(true)}</div>
     <div class="tb-keyside"><h2>핵심 정리</h2><ul>${(T.key || []).map((t) => `<li><span>${S(t)}</span></li>`).join("")}</ul>
@@ -153,4 +155,11 @@ const p2 = wrap(run("비교해 보기"), `
     <div class="tb-side"><h2>스스로 확인해요</h2><ul class="tb-check">${checks}</ul>
       <h2>생각해 봐요</h2><ul class="tb-check tb-think">${(T.think || note.think || []).map((t) => `<li><b>Q</b><span>${S(t)}</span></li>`).join("")}</ul>${lines(2)}</div>
   </div></div>`, n2);
-$("pages").innerHTML = (X.cover ? coverPage() + conceptPage() : "") + p1 + p2;
+// 써 보기(개념 노트 3쪽): 미리 찍힌 점에 이어 그리고, 이름과 기호를 쓴다
+function practicePage() {
+  const boxes = (X.practice || []).map((q, i) => `<div class="tb-pr"><p class="tb-pr-q"><b>${i + 1}</b><span>${S(q.ask)}</span></p>
+    <div class="tb-draw tb-pr-box"><svg viewBox="0 0 300 170">${q.pts.map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${INK}"/><text x="${x}" y="${y + 24}" text-anchor="middle" font-size="17" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${n}</text>`).join("")}</svg></div>
+    <p class="tb-pr-a">이름과 기호 <i></i></p></div>`).join("");
+  return wrap(run("써 보기"), `${who}<div class="tb-prs">${boxes}</div>`, 3);
+}
+$("pages").innerHTML = CONCEPT ? coverPage() + conceptPage() + practicePage() : (X.cover ? coverPage() + conceptPage() : "") + p1 + p2;
