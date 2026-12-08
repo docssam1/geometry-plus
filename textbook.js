@@ -68,7 +68,7 @@ function coverPage() {
       <div class="tb-ask"><span class="tb-ask-tag">알아볼까요</span><h2>미리 생각하기</h2>
         ${c.pre.map((q, i) => `<div class="tb-q"><p>${i + 1}. ${S(q)}</p>${lines(3)}</div>`).join("")}
       </div>
-      <div class="tb-chips">${c.chips.map((t, i) => `<span><b>${i + 1}</b>${esc(t)}</span>`).join("")}<em>3D로 먼저 보기<br>${esc(note.title)} 영상</em></div>
+      <div class="tb-chips">${c.chips.map((t, i) => `<span><b>${i + 1}</b>${esc(t)}</span>`).join("")}</div>
     </div>
     <aside class="tb-cv-side"><div class="tb-plus"><span class="tb-plus-tag">플러스 노트</span>
       <h3>오늘의 질문</h3><p>${S(c.noteQ)}</p>
@@ -120,9 +120,8 @@ const p1 = wrap(run("필기 쪽"), `${who}${know}
       <div><span class="tb-tag">예제</span><ol class="tb-steps">${steps}</ol></div>
       <div class="tb-side tb-why"><h2>왜 그럴까요?</h2>${lines(3)}</div>
     </div>
-  </div>`, n1, `영상 · ${esc(note.title)} (3D로 설명)`);
+  </div>`, n1, "");
 const p2 = wrap(run("비교해 보기"), `
-  <p class="tb-lead" style="margin-top:10px">내가 그린 그림과 비교해 봐요. 호의 위치는 조금 달라도 괜찮아요.</p>
   <div class="tb-fill"><div class="tb-row">
     <div class="tb-draw"><span class="tb-draw-tag">완성</span>${svg(true)}</div>
     <div class="tb-keyside"><h2>핵심 정리</h2><ul>${(T.key || []).map((t) => `<li><span>${S(t)}</span></li>`).join("")}</ul>
