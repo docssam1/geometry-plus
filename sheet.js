@@ -3,7 +3,7 @@
 // 주소: sheet.html?k=<단계 id>:<편 번호>  (예 count:5)
 import { STAGES } from "./course.js?v=20261208i";
 import { PROBLEMS } from "./problems.js?v=20261208e";
-import { linkText } from "./curriculum.js?v=20261208b";
+import { linkText } from "./curriculum.js?v=20261208c";
 import { GP_TYPES } from "./gp-generators.js?v=20261208a";
 import { GENERATORS } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/generators.js?v=20261208m";
 import { typeById } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/source-data.js?v=20261208m";
