@@ -20,18 +20,24 @@ a { color: inherit; }
 .topbar-tools { padding: 8px 14px; border-radius: 999px; background: #efefef; color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
 
 /* 시작 장면: 지필드 로고 → Geometry Plus */
-.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: radial-gradient(70% 55% at 50% 48%, #fff 0%, #eceef5 55%, #d5d9e6 100%); animation: sp-out .6s ease 4.3s forwards; cursor: pointer; }
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: radial-gradient(70% 55% at 50% 48%, #fff 0%, #eceef5 55%, #d5d9e6 100%); animation: sp-out .6s ease 4.5s forwards; cursor: pointer; }
 .splash > * { grid-area: 1 / 1; }
-.sp-logo { position: relative; width: min(260px, 62vw); aspect-ratio: 357 / 122; opacity: 0; animation: sp-logo 2.3s ease .15s both; filter: drop-shadow(0 0 14px rgba(255,255,255,.95)) drop-shadow(0 6px 18px rgba(80,60,140,.18)); }
+.sp-logo { position: relative; width: min(260px, 62vw); aspect-ratio: 357 / 122; opacity: 0; animation: sp-logo 2s ease .15s both; filter: drop-shadow(0 0 14px rgba(255,255,255,.95)) drop-shadow(0 6px 18px rgba(80,60,140,.18)); }
 .sp-logo img { display: block; width: 100%; height: 100%; }
 .sp-logo::after { content: ""; position: absolute; inset: 0; -webkit-mask: url("./gfield-logo.png") center / 100% 100% no-repeat; mask: url("./gfield-logo.png") center / 100% 100% no-repeat; background: linear-gradient(100deg, transparent 38%, rgba(255,255,255,.95) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 130% 0; animation: sp-sheen 1.5s ease-in-out .7s both; pointer-events: none; }
 .sp-beam { position: absolute; left: -14%; right: -14%; top: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.98) 30%, #fff 50%, rgba(255,255,255,.98) 70%, transparent); box-shadow: 0 0 10px 2px rgba(255,255,255,.85), 0 0 26px 6px rgba(190,205,255,.45); opacity: 0; animation: sp-beam 1.3s ease-in-out .6s both; pointer-events: none; }
+.sp-word { display: flex; flex-wrap: nowrap; align-items: baseline; gap: .26em; font-size: clamp(40px, 11vw, 72px); font-weight: 900; letter-spacing: -.04em; white-space: nowrap; }
+.sp-w { display: inline-flex; }
+.sp-l { display: inline-block; opacity: 0; transform-origin: 50% 100%; animation: sp-bounce .95s cubic-bezier(.3,.7,.4,1) both; animation-delay: calc(1.95s + var(--i) * .06s); background: linear-gradient(180deg, #2b2b3a 0%, #0e0e16 48%, #4a4a63 52%, #14141c 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding: 0 .01em; }
+.sp-g .sp-l { background: linear-gradient(135deg, #ff9a3c, #e8481f 55%, #9b4dff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.sp-plus .sp-l { color: #e8481f; }
+.sp-star { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); filter: drop-shadow(0 0 6px rgba(255,255,255,1)) drop-shadow(0 0 10px rgba(150,170,255,.7)); opacity: 0; animation: sp-twinkle .9s ease-in-out both; animation-delay: var(--d); pointer-events: none; }
+@keyframes sp-logo { 0% { opacity: 0; transform: scale(.88); } 22% { opacity: 1; transform: scale(1); } 66% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 14px rgba(255,255,255,.95)) drop-shadow(0 6px 18px rgba(80,60,140,.18)); } 100% { opacity: 0; transform: scale(1.14); filter: blur(5px) drop-shadow(0 0 30px rgba(255,255,255,1)); } }
+@keyframes sp-twinkle { 0% { opacity: 0; transform: scale(0) rotate(0); } 45% { opacity: 1; transform: scale(1) rotate(45deg); } 100% { opacity: 0; transform: scale(.2) rotate(90deg); } }
+@keyframes sp-bounce { 0% { opacity: 0; transform: translateY(-1.5em) scale(.8, 1.25); } 35% { opacity: 1; transform: translateY(0) scale(1.18, .7); } 52% { transform: translateY(-.34em) scale(.94, 1.1); } 72% { transform: translateY(0) scale(1.07, .9); } 88% { transform: translateY(-.07em) scale(1); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sp-l { animation: none; opacity: 1; } .sp-star { display: none; } }
 @keyframes sp-sheen { from { background-position: 130% 0; } to { background-position: -30% 0; } }
 @keyframes sp-beam { 0% { top: -6%; opacity: 0; } 15% { opacity: .9; } 85% { opacity: .9; } 100% { top: 104%; opacity: 0; } }
-.sp-word { font-size: clamp(44px, 12vw, 74px); font-weight: 900; letter-spacing: -.045em; opacity: 0; animation: sp-word 1.8s ease 2.5s both; background: linear-gradient(180deg, #2b2b3a 0%, #0e0e16 48%, #4a4a63 52%, #14141c 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; }
-.sp-word span { background: linear-gradient(135deg, #ff9a3c, #e8481f 55%, #9b4dff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-@keyframes sp-logo { 0% { opacity: 0; transform: scale(.92); } 30% { opacity: 1; transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(1.03); } }
-@keyframes sp-word { 0% { opacity: 0; transform: translateY(10px); letter-spacing: -.02em; } 35% { opacity: 1; transform: none; letter-spacing: -.045em; } 100% { opacity: 1; } }
 @keyframes sp-out { to { opacity: 0; visibility: hidden; } }
 body.is-splashing { overflow: hidden; }
 
