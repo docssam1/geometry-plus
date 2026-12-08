@@ -80,7 +80,7 @@ export const STAGES = [
     F("마름모의 넓이는 왜 두 대각선의 곱 ÷ 2일까", "g4/rhombus-area", "초5"),
     F("대각선이 수직인 사각형의 넓이는 왜 두 대각선의 곱 ÷ 2일까", "g3/perpendicular-diagonals", "초5"),
     F("꼭짓점을 평행선 따라 옮기면 왜 넓이가 그대로일까", "g5/equal-area", "중2"),
-    N("넓이가 같은 삼각형으로 바꾸기", "중2", { build: true }),
+    F("넓이가 같은 삼각형으로 바꾸기", "gp/equal-area-triangle", "중2", { build: true }),
     F("사다리꼴의 대각선이 만드는 양옆 두 삼각형은 왜 넓이가 같을까", "c3/trapezoid-diagonals", "중2"),
     F("대각선 위의 점으로 나눈 두 직사각형은 왜 넓이가 같을까", "g4/diagonal-rectangles", "중2"),
     F("계단 모양으로 자르면 왜 정사각형이 될까", "g2/stair-square", "사고력"),
@@ -89,34 +89,34 @@ export const STAGES = [
     F("피타고라스의 정리는 왜 맞을까", "c3/pythagoras-rearrange", "중2"),
     F("30°, 60°, 90° 삼각형의 세 변은 왜 1 : √3 : 2일까", "c4g/special-triangle", "중3"),
     F("삼각자의 짧은 변은 왜 빗변의 반일까", "g4/set-square-half", "중3"),
-    N("길이 √2, √3, √5인 선분 그리기", "중3", { build: true })
+    F("길이 √2, √3, √5인 선분 그리기", "gp/sqrt-segments", "중3", { build: true })
   ] },
   { id: "s4", mark: "4", title: "닮음과 비", lead: "닮음을 먼저 세우고, 넓이 비·길이 비·무게중심·사영정리를 닮음 하나로 푼다", need: "3단계", items: [
     F("닮음비가 2배면 넓이는 왜 4배일까", "g5/similar-area", "중2"),
     F("변의 비로 넓이를 어떻게 구할까", "g5/ratio-twice", "중2"),
     F("밑변이 길면 높이는 왜 그만큼 짧을까", "g5/base-height-inverse", "중2"),
     F("평행선 하나는 왜 길이의 비를 정할까", "g5/pyramid-hourglass", "중2"),
-    N("선분을 셋·다섯으로 똑같이 나누기", "중2", { build: true }),
-    N("2배로 닮은 도형 그리기", "중2", { build: true }),
+    F("선분을 셋·다섯으로 똑같이 나누기", "gp/divide-segment", "중2", { build: true }),
+    F("2배로 닮은 도형 그리기", "gp/double-similar", "중2", { build: true }),
     F("작은 직사각형의 가로와 세로의 비는 어떻게 알까", "g2/ratio-rects", "중2"),
     F("직각삼각형의 사영정리는 왜 성립할까", "c4g/projection-theorem", "중3")
   ] },
   { id: "s5", mark: "5", title: "삼각형의 오심", lead: "작도로 다섯 점을 찾고, 왜 한 점에서 만나는지 증명한다", need: "2단계 · 4단계", items: [
-    N("외심 — 세 변의 수직이등분선과 외접원", "중2", { build: true }),
-    N("내심 — 세 각의 이등분선과 내접원", "중2", { build: true }),
+    F("외심 — 세 변의 수직이등분선과 외접원", "gp/circumcenter", "중2", { build: true }),
+    F("내심 — 세 각의 이등분선과 내접원", "gp/incenter", "중2", { build: true }),
     F("내심에서 본 각은 왜 90° + (꼭지각의 반)일까", "c4g/incenter-angle", "중2"),
     F("무게중심은 왜 중선을 2 : 1로 나눌까", "c4g/centroid-ratio", "중2", { build: true }),
-    N("수심 — 세 높이는 왜 한 점에서 만날까", "고등", { build: true }),
-    N("방심과 오일러 직선 — 이런 것도 있다", "소개")
+    F("수심 — 세 높이는 왜 한 점에서 만날까", "gp/orthocenter", "고등", { build: true }),
+    F("방심과 오일러 직선 — 이런 것도 있다", "gp/excenter-euler", "소개")
   ] },
   { id: "s6", mark: "6", title: "원", lead: "원주각을 먼저 배우고, 내접사각형·접선·방멱을 원주각과 닮음으로 푼다", need: "4단계", items: [
     F("원주각은 왜 중심각의 반일까", "g5/inscribed-angle", "중3"),
     F("지름을 바라보는 원주각은 왜 90°일까", "c3/thales-semicircle", "중3"),
     F("원에 내접하는 사각형의 마주 보는 두 각은 왜 합이 180°일까", "c3/cyclic-quadrilateral", "중3"),
     F("원 안에서 만나는 두 현의 곱은 왜 같을까", "c4g/chord-power", "중3"),
-    N("원의 중심 찾기", "중3", { build: true }),
-    N("원 밖의 점에서 접선 긋기", "중3", { build: true }),
-    N("정육각형·정사각형을 원에 그리기", "중1", { build: true })
+    F("원의 중심 찾기", "gp/circle-center", "중3", { build: true }),
+    F("원 밖의 점에서 접선 긋기", "gp/tangent-from-point", "중3", { build: true }),
+    F("정육각형·정사각형을 원에 그리기", "gp/inscribed-hexagon-square", "중1", { build: true })
   ] }
 ];
 
