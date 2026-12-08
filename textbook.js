@@ -72,5 +72,5 @@ const p2 = `<section class="tb-page">${title("비교해 보기")}
     <div class="tb-side"><h2>스스로 확인해요</h2><ul class="tb-check">${checks}</ul>
       <h2>생각해 봐요</h2><ul class="tb-check tb-think">${(T.think || note.think || []).map((t) => `<li><b>Q</b><span>${S(t)}</span></li>`).join("")}</ul><div class="tb-line"></div><div class="tb-line"></div></div>
   </div></div>
-  ${foot("다 했으면 학습지로 이어서 풀어요.", 2)}</section>`;
+  ${foot("", 2)}</section>`;
 $("pages").innerHTML = p1 + p2;
