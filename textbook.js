@@ -26,11 +26,16 @@ function figure(done, second) {
   g.names.forEach(([t, p]) => o.push(`<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${t}</text>`));
   if (second) return o.join("");
   if (!done) {                                                         // 바늘 자리: 번호 있는 ○
-    note.steps.forEach((st, i) => { if (st.pin) { const p = st.pin.at; o.push(`<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="${GREEN}" stroke-width="1.4"/><text x="${p.x}" y="${p.y - 18}" text-anchor="middle" font-size="14" font-weight="700" fill="${GREEN}" font-family="GP Sans, sans-serif">바늘 ${i + 1}</text>`); } });
+    const pins = {};                                                   // 같은 자리에 꽂는 단계는 한 ○에 모아 쓴다
+    note.steps.forEach((st, i) => { if (st.pin) { const k = `${st.pin.at.x},${st.pin.at.y}`; (pins[k] = pins[k] || { p: st.pin.at, n: [], name: st.pin.name }).n.push(i + 1); } });
+    Object.values(pins).forEach(({ p, n, name }) => o.push(`<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="${GREEN}" stroke-width="1.4"/><text x="${p.x}" y="${p.y - 18}" text-anchor="middle" font-size="14" font-weight="700" fill="${GREEN}" font-family="GP Sans, sans-serif">바늘 ${n.join("·")}${name ? ` (${name})` : ""}</text>`));
     return o.join("");
   }
   note.steps.forEach((st) => {
-    if (st.arcs) st.arcs.forEach((a, i) => { const pts = st.guide[st.arcs.indexOf(a)]; o.push(`<path d="${pathOf(pts)}" fill="none" stroke="${SOFT}" stroke-width="1"/>`); });
+    if (st.arcs) {
+      st.arcs.forEach((a, i) => { const pts = st.guide[st.arcs.indexOf(a)]; o.push(`<path d="${pathOf(pts)}" fill="none" stroke="${SOFT}" stroke-width="1"/>`); });
+      st.guide.slice(st.arcs.length).forEach((poly) => o.push(`<path d="${pathOf(poly)}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`));   // 호와 함께 긋는 선
+    }
     else if (st.guide) st.guide.forEach((poly) => o.push(`<path d="${pathOf(poly)}" fill="none" stroke="${INK}" stroke-width="${poly.length < 12 ? 1.1 : 1.5}" stroke-linejoin="round"/>`));
     (st.ticks || []).forEach((tk) => { const mx = (tk.a.x + tk.b.x) / 2, my = (tk.a.y + tk.b.y) / 2, L = Math.hypot(tk.b.x - tk.a.x, tk.b.y - tk.a.y), nx = -(tk.b.y - tk.a.y) / L, ny = (tk.b.x - tk.a.x) / L; o.push(`<line x1="${f(mx + nx * 7)}" y1="${f(my + ny * 7)}" x2="${f(mx - nx * 7)}" y2="${f(my - ny * 7)}" stroke="${INK}" stroke-width="1.4"/>`); });
     (st.dots || []).forEach((p) => o.push(`<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="${INK}"/>`));
@@ -101,7 +106,7 @@ function conceptPage() {
   const body = `<div class="tb-cs"><div class="tb-cs-main">
     <p class="tb-ck">CONCEPT · 개념</p><h2 class="tb-h2">개념 정리</h2>
     ${secs}
-    <div class="tb-chart"><h3>${esc(c.chartTitle)}</h3><div class="tb-chart-b"><div class="tb-chart-f">${chartSvg()}</div><ul>${c.chartNotes.map((t) => `<li>${S(t)}</li>`).join("")}</ul></div>
+    <div class="tb-chart"><h3>${esc(c.chartTitle)}</h3><div class="tb-chart-b"><div class="tb-chart-f">${c.chartSvg || chartSvg()}</div><ul>${c.chartNotes.map((t) => `<li>${S(t)}</li>`).join("")}</ul></div>
       <table><thead><tr>${tbl.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${tbl.rows.map((r) => `<tr>${r.map((d, i) => i ? `<td>${esc(d)}</td>` : `<th>${esc(d)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>
     <div class="tb-plusbox"><span>개념 더하기</span><h3>${esc(c.plusH)}</h3><p>${S(c.plusT)}</p></div>
   </div>${side}</div>`;
@@ -128,7 +133,7 @@ const p2 = wrap(run("비교해 보기"), `
     <h2>이유 예시</h2><p>${S(T.sample || note.steps[note.steps.length - 1].sample)}</p></div>
   </div>
   <div class="tb-row">
-    <div class="tb-draw"><span class="tb-draw-tag">3 비스듬한 선분도 해 봐요</span>${svg(false, 3)}</div>
+    <div class="tb-draw"><span class="tb-draw-tag">${T.third || "3 비스듬한 선분도 해 봐요"}</span>${svg(false, 3)}</div>
     <div class="tb-side"><h2>스스로 확인해요</h2><ul class="tb-check">${checks}</ul>
       <h2>생각해 봐요</h2><ul class="tb-check tb-think">${(T.think || note.think || []).map((t) => `<li><b>Q</b><span>${S(t)}</span></li>`).join("")}</ul>${lines(2)}</div>
   </div></div>`, n2);
