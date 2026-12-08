@@ -16,7 +16,7 @@ const CIRC = "①②③④⑤⑥⑦⑧⑨";
 const T = note.tb || {}, S = (t) => symHtml(esc(t));           // 점·선분·직선 기호가 있는 글
 
 // ── 그림(SVG) ──
-const INK = "#1b1815", SOFT = "#8c877d", GREEN = "#2f6b4a";
+const INK = "#1b1815", SOFT = "#8c877d", GREEN = "#2a5ab0";
 const f = (n) => Math.round(n * 10) / 10;
 const pathOf = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${f(p.x)} ${f(p.y)}`).join("");
 function figure(done, second) {
