@@ -125,12 +125,12 @@ const CUSTOM = { "g4/construct-sss": "sss", "g4/construct-perpendicular-bisector
 export const FILM_BASE = "https://lete-on.gfieldacademy.net/fields-classic/question-bank/concept-film/";
 export const filmHref = (film) => (CUSTOM[film] ? `${FILM_BASE}${CUSTOM[film]}.html` : `${FILM_BASE}proof-film.html?book=${film.split("/")[0]}&id=${film.split("/")[1]}`);
 
-// 레벨(원장 2026-12-08 「레벨을 구분해 · 베이직이 있으니 단계 만들어 봐」): 단계 아홉을 네 레벨로 묶는다. 첫 화면은 레벨 → 단계 → 편.
+// 레벨(원장 2026-12-08 「레벨을 구분해 · 베이직이 있으니 단계 만들어 봐」 → 「레벨 이름 멋나게 다시」): 단계 아홉을 네 레벨로 묶고, 이름은 그 레벨 내용을 연 수학자 — 탈레스(처음 따진 도형) · 유클리드(자와 컴퍼스, 평행) · 피타고라스(넓이와 길이) · 오일러(오심을 잇는 오일러 직선). 첫 화면은 레벨 → 단계 → 편.
 // 권장 대상은 선행 학습 기준의 어림(원장이 다른 기준을 주면 고친다).
 export const LEVELS = [
-  { id: "L1", no: "LEVEL 01", name: "BASIC", ko: "기초", desc: "점·선·면과 선의 종류, 사고력 세기, 위치와 도형", who: "7살 · 초1~3", stages: ["basic1", "count", "basic2"], color: "c-orange" },
-  { id: "L2", no: "LEVEL 02", name: "CORE", ko: "핵심", desc: "각과 평행, 작도와 합동", who: "초4 · 중1 선행", stages: ["s1", "s2"], color: "c-blue" },
-  { id: "L3", no: "LEVEL 03", name: "ADVANCED", ko: "발전", desc: "넓이와 등적·피타고라스, 닮음과 비", who: "초5~6 · 중2 선행", stages: ["s3", "s4"], color: "c-violet" },
-  { id: "L4", no: "LEVEL 04", name: "MASTER", ko: "심화", desc: "삼각형의 오심, 원", who: "중2~3 선행", stages: ["s5", "s6"], color: "c-slate" }
+  { id: "L1", no: "LEVEL 01", name: "THALES", ko: "탈레스", tag: "도형을 처음 따져 본 사람", desc: "점·선·면과 선의 종류, 사고력 세기, 위치와 도형", who: "7살 · 초1~3", stages: ["basic1", "count", "basic2"], color: "c-orange" },
+  { id: "L2", no: "LEVEL 02", name: "EUCLID", ko: "유클리드", tag: "자와 컴퍼스로 쌓아 올린 기하", desc: "각과 평행, 작도와 합동", who: "초4 · 중1 선행", stages: ["s1", "s2"], color: "c-blue" },
+  { id: "L3", no: "LEVEL 03", name: "PYTHAGORAS", ko: "피타고라스", tag: "넓이로 길이를 찾는 법", desc: "넓이와 등적·피타고라스, 닮음과 비", who: "초5~6 · 중2 선행", stages: ["s3", "s4"], color: "c-violet" },
+  { id: "L4", no: "LEVEL 04", name: "EULER", ko: "오일러", tag: "삼각형의 중심과 원을 꿰뚫는 눈", desc: "삼각형의 오심, 원", who: "중2~3 선행", stages: ["s5", "s6"], color: "c-slate" }
 ];
 export const levelOf = (stageId) => LEVELS.find((l) => l.stages.includes(stageId));

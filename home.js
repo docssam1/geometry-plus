@@ -1,5 +1,5 @@
 // Geometry Plus 첫 화면: 레벨 카드 → 레벨 화면(#L1…) → 단계 화면(#단계 id), 프로그램 소개 장면 네 개
-import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261208h";
+import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261208i";
 import { PROBLEMS } from "./problems.js?v=20261208e";
 import { linkText, CURRICULUM_BASIS } from "./curriculum.js?v=20261208a";
 
@@ -20,6 +20,7 @@ $("stages").innerHTML = LEVELS.map((l) => {
   return `<a class="stage-card level-card ${l.color}" role="listitem" href="#${l.id}">
     <span class="sc-no">${esc(l.no)} · ${esc(l.name)}</span>
     <span class="sc-name">${esc(l.ko)}</span>
+    <span class="sc-tag">${esc(l.tag)}</span>
     <span class="sc-desc">${esc(l.desc)}</span>
     <span class="sc-meta">${l.stages.length}단계 · ${c.n}편 · 권장 ${esc(l.who)}</span>
     <span class="sc-arrow" aria-hidden="true">→</span>
@@ -45,7 +46,7 @@ function showLevel(l) {
   const c = countOf(l.stages);
   view.innerHTML = `
     <div class="sv-head"><a class="sv-back" href="#">← 레벨 고르기</a>
-      <div class="sv-title"><p class="eyebrow">${esc(l.no)} · ${esc(l.name)}</p><h1>${esc(l.ko)}</h1><p>${esc(l.desc)}</p><span class="sv-need">권장 ${esc(l.who)} · ${l.stages.length}단계 · ${c.n}편 · 영상 ${c.f} · 학습지 ${c.w}</span></div></div>
+      <div class="sv-title"><p class="eyebrow">${esc(l.no)} · ${esc(l.name)}</p><h1>${esc(l.ko)}</h1><p class="sv-tag">${esc(l.tag)}</p><p>${esc(l.desc)}</p><span class="sv-need">권장 ${esc(l.who)} · ${l.stages.length}단계 · ${c.n}편 · 영상 ${c.f} · 학습지 ${c.w}</span></div></div>
     ${levelTabs(l.id)}
     <div class="stage-grid level-stages" role="list" aria-label="단계 선택">${l.stages.map((id) => stageCard(stageById(id))).join("")}</div>`;
   scrollTo(0, 0);
