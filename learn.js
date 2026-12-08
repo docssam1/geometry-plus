@@ -1,0 +1,58 @@
+// 이어서 공부 — 편마다 영상 → 교재 쪽 → 학습지가 한 화면에서 차례로 이어진다(원장 2026-12-08 「뭘 누르고 또 누르고 … 선물이라는 느낌이 안 들어」).
+import { STAGES, filmHref } from "./course.js?v=20261208j";
+import { PROBLEMS } from "./problems.js?v=20261208u";
+import { NOTES } from "./note-data.js?v=20261208m";
+const $ = (id) => document.getElementById(id);
+const NAMES = { basic1: "BASIC 1", count: "COUNT", basic2: "BASIC 2", s1: "STEP 1", s2: "STEP 2", s3: "STEP 3", s4: "STEP 4", s5: "STEP 5", s6: "STEP 6" };
+const LS = "gp.progress.v1";
+const load = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch { return {}; } };
+const save = (p) => { try { localStorage.setItem(LS, JSON.stringify(p)); } catch { /* 저장이 막힌 브라우저 */ } };
+
+// 모든 편을 한 줄로
+const LIST = STAGES.flatMap((s) => s.items.map((item, n) => {
+  const key = `${s.id}:${n + 1}`, pr = PROBLEMS[key];
+  const steps = [];
+  if (item.film) steps.push({ id: "film", label: "영상", src: filmHref(item.film) });
+  if (NOTES[key]) steps.push({ id: "note", label: "교재", src: `./textbook.html?k=${encodeURIComponent(key)}&embed=1` });
+  if (pr && pr.types.length) steps.push({ id: "sheet", label: "학습지", src: `./sheet.html?k=${encodeURIComponent(key)}&embed=1` });
+  return { key, stage: s, item, steps, name: item.title.split(" — ")[0] };
+})).filter((e) => e.steps.length);
+
+let at = 0, st = 0;
+const parse = () => {
+  const [k, s] = decodeURIComponent(location.hash.slice(1)).split("/");
+  let i = LIST.findIndex((e) => e.key === k);
+  if (i < 0) { const p = load(); i = Math.max(0, LIST.findIndex((e) => e.key === p.key)); st = Math.max(0, LIST[i].steps.findIndex((x) => x.id === p.step)); }
+  else st = Math.max(0, LIST[i].steps.findIndex((x) => x.id === s));
+  at = i;
+};
+function show() {
+  const e = LIST[at], step = e.steps[st], p = load();
+  $("lnWhere").textContent = `${NAMES[e.stage.id] || e.stage.mark} · ${at + 1} / ${LIST.length}`;
+  $("lnName").textContent = e.name;
+  $("lnSteps").innerHTML = e.steps.map((x, i) => `<li class="${i === st ? "is-on" : i < st ? "is-done" : ""}">${i < st ? "✓ " : ""}${x.label}</li>`).join("");
+  $("lnBar").style.width = `${Math.round(((at + (st + 1) / e.steps.length) / LIST.length) * 100)}%`;
+  const lastStep = st === e.steps.length - 1, nextE = LIST[at + 1];
+  $("lnNext").textContent = !lastStep ? `다음 · ${e.steps[st + 1].label}` : nextE ? `다음 편 · ${nextE.name}` : "끝까지 왔어요";
+  $("lnPrev").disabled = at === 0 && st === 0;
+  const fr = $("lnFrame"); if (fr.dataset.src !== step.src) { fr.dataset.src = step.src; fr.src = step.src; }
+  document.title = `${e.name} · Geometry Plus`;
+  save({ ...p, key: e.key, step: step.id });
+  history.replaceState(null, "", `#${encodeURIComponent(e.key)}/${step.id}`);
+}
+function toast(t) { const el = $("lnToast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2600); }
+$("lnNext").onclick = () => {
+  const e = LIST[at];
+  if (st < e.steps.length - 1) st += 1;
+  else {
+    const p = load(); p.done = { ...(p.done || {}), [e.key]: 1 }; save(p);
+    const nxt = LIST[at + 1];
+    if (!nxt) { toast("여기까지 모두 마쳤어요. 정말 잘했어요!"); return; }
+    if (nxt.stage.id !== e.stage.id) toast(`${e.stage.title} 단계를 마쳤어요`);
+    at += 1; st = 0;
+  }
+  show();
+};
+$("lnPrev").onclick = () => { if (st > 0) st -= 1; else if (at > 0) { at -= 1; st = LIST[at].steps.length - 1; } show(); };
+addEventListener("keydown", (ev) => { if (ev.target.closest("input,textarea")) return; if (ev.key === "ArrowRight") $("lnNext").click(); if (ev.key === "ArrowLeft") $("lnPrev").click(); });
+parse(); show();

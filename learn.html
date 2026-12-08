@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="./guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이어서 공부 · Geometry Plus</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="./fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./learn.css?v=1">
+</head>
+<body>
+<header class="ln-top">
+  <a class="ln-back" href="./index.html" aria-label="차례로">차례</a>
+  <div class="ln-title"><small id="lnWhere"></small><b id="lnName"></b></div>
+  <ol class="ln-steps" id="lnSteps" aria-label="이 편의 차례"></ol>
+</header>
+<div class="ln-bar"><i id="lnBar"></i></div>
+<main class="ln-main"><iframe id="lnFrame" title="공부 화면" allow="fullscreen"></iframe><div class="ln-toast" id="lnToast" role="status" hidden></div></main>
+<footer class="ln-foot">
+  <button type="button" class="ln-prev" id="lnPrev">이전</button>
+  <button type="button" class="ln-next" id="lnNext">다음</button>
+</footer>
+<script type="module" src="./learn.js?v=1"></script>
+</body>
+</html>

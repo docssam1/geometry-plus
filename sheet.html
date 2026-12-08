@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="./guard.js"></script>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>학습지 · 지오메트리 Plus</title>
 <link rel="icon" href="data:,">
@@ -74,6 +75,7 @@ body.show-key .gs-key { display: block; }
   body:not(.show-key) .gs-key { display: none; }
   .gs-type-head, .gs-key-type { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+html.embed .gs-bar a { display: none; }
 </style>
 </head>
 <body>

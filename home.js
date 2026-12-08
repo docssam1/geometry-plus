@@ -166,3 +166,13 @@ pause.addEventListener("click", () => {
   pi.classList.toggle("is-paused", on); if (on) clearTimeout(timer); else arm();
 });
 go(0); arm();
+
+// 「이어서 하기」 큰 단추 — 한 번 누르면 영상 → 교재 → 학습지가 차례로 이어진다
+(() => {
+  let p = {}; try { p = JSON.parse(localStorage.getItem("gp.progress.v1")) || {}; } catch { /* 저장이 막힌 브라우저 */ }
+  const all = STAGES.flatMap((s) => s.items.map((i, n) => ({ key: `${s.id}:${n + 1}`, name: i.title.split(" — ")[0] })));
+  const cur = all.find((e) => e.key === p.key), done = Object.keys(p.done || {}).length;
+  $("startMain").textContent = cur ? "이어서 하기" : "시작하기";
+  $("startSub").textContent = cur ? `${cur.name} · ${done}편 마쳤어요` : "점·선·면부터 차근차근";
+  $("startBtn").href = cur ? `./learn.html#${encodeURIComponent(p.key)}/${p.step || "film"}` : "./learn.html";
+})();

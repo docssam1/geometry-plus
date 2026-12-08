@@ -213,3 +213,6 @@ html, body { margin: 0; background: var(--desk); color: var(--ink); font-family:
 /* 그리는 칸 = 흐린 모눈(5mm) */
 .tb-draw { background-color: #fff; background-image: linear-gradient(#e3eaf6 1px, transparent 1px), linear-gradient(90deg, #e3eaf6 1px, transparent 1px); background-size: 5mm 5mm; background-position: -1px -1px; }
 .tb-hero-f { background-image: none; }
+
+html.embed .tb-bar > a:first-child { display: none; }
+html.embed .tb-bar { justify-content: flex-end; }

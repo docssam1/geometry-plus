@@ -60,7 +60,7 @@ export const NOTES = {
     done: "선분을 똑같이 둘로 나누고(이등분), 직각으로 만나는(수직) 선이에요."
   }
 };
-import { MORE } from "./notes/index.js?v=1";
+import { MORE } from "./notes/index.js?v=2";
 for (const [k, v] of Object.entries(MORE)) if (v.note) NOTES[k] = v.note;
 // 호 정보에서 점선 길잡이를 만든다
 Object.values(NOTES).forEach((n) => n.steps.forEach((st) => { if (st.arcs && !st.guide) st.guide = st.arcs.map((a) => arcPts(a.c, a.r, a.a0, a.a1)); }));
