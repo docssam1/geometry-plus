@@ -52,17 +52,17 @@ const p1 = `<section class="tb-page">${title("필기 쪽")}${who}${know}
   <div class="tb-cols">
     <div class="tb-colL">
       <div class="tb-draw"><span class="tb-draw-tag">1 따라 그려요</span>${svg(false)}</div>
-      <div class="tb-draw"><span class="tb-draw-tag">2 혼자 해 봐요</span>${svg(false, 2)}</div>
+      <div class="tb-draw"><span class="tb-draw-tag">2 혼자 해 봐요 <span class="tb-home">집에서 한 번 더</span></span>${svg(false, 2)}</div>
     </div>
     <div class="tb-colR">
-      <ol class="tb-steps">${steps}</ol>
+      <div><span class="tb-tag">예제</span><ol class="tb-steps">${steps}</ol></div>
       <div class="tb-side tb-why"><h2>왜 그럴까요?</h2><div class="tb-line"></div><div class="tb-line"></div><div class="tb-line"></div></div>
     </div>
   </div>
   ${foot(`영상 · ${esc(note.title)} (3D로 설명)`, 1)}</section>`;
 const p2 = `<section class="tb-page">${title("비교해 보기")}
   <p class="tb-lead" style="margin-top:10px">내가 그린 그림과 비교해 봐요. 호의 위치는 조금 달라도 괜찮아요.</p>
-  <div class="tb-row">
+  <div class="tb-fill"><div class="tb-row">
     <div class="tb-draw"><span class="tb-draw-tag">완성</span>${svg(true)}</div>
     <div class="tb-keyside"><h2>핵심 정리</h2><ul>${(T.key || []).map((t) => `<li><span>${S(t)}</span></li>`).join("")}</ul>
     <h2>이유 예시</h2><p>${S(T.sample || note.steps[note.steps.length - 1].sample)}</p></div>
@@ -71,6 +71,6 @@ const p2 = `<section class="tb-page">${title("비교해 보기")}
     <div class="tb-draw"><span class="tb-draw-tag">3 비스듬한 선분도 해 봐요</span>${svg(false, 3)}</div>
     <div class="tb-side"><h2>스스로 확인해요</h2><ul class="tb-check">${checks}</ul>
       <h2>생각해 봐요</h2><ul class="tb-check tb-think">${(T.think || note.think || []).map((t) => `<li><b>Q</b><span>${S(t)}</span></li>`).join("")}</ul><div class="tb-line"></div><div class="tb-line"></div></div>
-  </div>
+  </div></div>
   ${foot("다 했으면 학습지로 이어서 풀어요.", 2)}</section>`;
 $("pages").innerHTML = p1 + p2;
