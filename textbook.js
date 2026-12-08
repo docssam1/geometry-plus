@@ -1,6 +1,6 @@
 // 교재 쪽 — 인쇄해서 종이에 필기한다(원장 2026-12-08: 태블릿이 아니라 교재를 내려받아 인쇄·필기·문제 풀이).
 // 1쪽: 미리 인쇄된 선분·각 + 컴퍼스 바늘 자리(○) + 단계 목록 + 이유 쓰는 줄 / 2쪽: 맞춰 보는 완성 그림과 정리.
-import { NOTES } from "./note-data.js?v=20261208l";
+import { NOTES } from "./note-data.js?v=20261208m";
 import { STAGES } from "./course.js?v=20261208j";
 import { linkText } from "./curriculum.js?v=20261208d";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208z";
@@ -25,7 +25,7 @@ function figure(done, second) {
   g.names.forEach(([t, p]) => o.push(`<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${t}</text>`));
   if (second) return o.join("");
   if (!done) {                                                         // 바늘 자리: 번호 있는 ○
-    note.steps.forEach((st, i) => { if (st.pin) { const p = st.pin.at; o.push(`<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="${GREEN}" stroke-width="1.4"/><text x="${p.x}" y="${p.y - 18}" text-anchor="middle" font-size="14" font-weight="700" fill="${GREEN}" font-family="GP Sans, sans-serif">바늘 ${CIRC[i]}</text>`); } });
+    note.steps.forEach((st, i) => { if (st.pin) { const p = st.pin.at; o.push(`<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="${GREEN}" stroke-width="1.4"/><text x="${p.x}" y="${p.y - 18}" text-anchor="middle" font-size="14" font-weight="700" fill="${GREEN}" font-family="GP Sans, sans-serif">바늘 ${i + 1}</text>`); } });
     return o.join("");
   }
   note.steps.forEach((st) => {
@@ -40,34 +40,37 @@ function figure(done, second) {
 const svg = (done, second) => `<svg viewBox="110 14 420 316" role="img" aria-label="${done ? "완성 그림" : "그리는 칸"}">${figure(done, second)}</svg>`;
 
 // ── 쪽 ──
-const stage = STAGES.find((s) => s.id === sid), n = Number(key.split(":")[1]);
-const band = (kind) => `<div class="tb-band"><span>GEOMETRY PLUS</span><span>${esc(NAMES[sid] || sid)} · ${kind}</span></div>`;
-const head = (sub) => `<header class="tb-head">${band(sub)}<h1>${esc(note.title)}</h1><p class="tb-link"><b>교과 연결</b>${esc(linkText(key))}</p></header>`;
-const steps = note.steps.map((st, i) => `<li><span class="no">${CIRC[i]}</span><span>${st.pin ? `<span class="need">바늘: 점 ${esc(st.pin.name)}</span>` : ""}${S((T.steps || [])[i] || st.short || st.say)}</span></li>`).join("");
+const stepNo = (sid.replace(/\D/g, "") || "");
+const kicker = (kind) => `<div class="tb-kicker"><span>GEOMETRY PLUS</span><span>${esc(NAMES[sid] || sid)} · ${kind}</span></div>`;
+const title = (kind) => `${kicker(kind)}<header class="tb-title"><span class="tb-no">${esc(stepNo)}</span><h1>${esc(note.title)}</h1><p class="tb-goal"><b>학습 목표</b>${esc(T.goal || "")}</p></header>`;
+const who = `<div class="tb-info"><span><b>교과 연결</b>${esc(linkText(key))}</span><span class="tb-who"><span>이름<i></i></span><span>날짜<i></i></span></span></div>`;
+const steps = note.steps.map((st, i) => `<li><span class="no">${i + 1}</span><span><span class="hd">${esc((T.heads || [])[i] || "")}</span><span class="tx">${S((T.steps || [])[i] || st.short || st.say)}</span></span></li>`).join("");
 const checks = (T.check || note.check || []).map((t) => `<li><i></i><span>${S(t)}</span></li>`).join("");
-const p1 = `<section class="tb-page">${head("필기 쪽")}
-  <div class="tb-meta"><span>이름<i></i></span><span>날짜<i></i></span></div>
-  <p class="tb-how"><b>영상을 보며 순서대로 따라 그려요.</b> 컴퍼스와 눈금 없는 자를 써요. 초록 ○ 표시는 컴퍼스 <b>바늘을 꽂는 곳</b>이에요. 그린 호는 지우지 말고 남겨 둬요.<br><span class="tb-sym">${S(T.symbols || "")}</span></p>
-  <div class="tb-row">
-    <div class="tb-draw"><span class="tb-draw-tag">① 따라 그려요</span>${svg(false)}</div>
-    <ol class="tb-steps">${steps}</ol>
+const know = `<div class="tb-know"><h2>알아 둘 것</h2><ul>${(T.know || []).map((t) => `<li>${S(t)}</li>`).join("")}</ul></div>`;
+const foot = (txt, n) => `<div class="tb-foot"><span>${txt}</span><span>${n} / 2</span></div>`;
+const p1 = `<section class="tb-page">${title("필기 쪽")}${who}${know}
+  <div class="tb-cols">
+    <div class="tb-colL">
+      <div class="tb-draw"><span class="tb-draw-tag">1 따라 그려요</span>${svg(false)}</div>
+      <div class="tb-draw"><span class="tb-draw-tag">2 혼자 해 봐요</span>${svg(false, 2)}</div>
+    </div>
+    <div class="tb-colR">
+      <ol class="tb-steps">${steps}</ol>
+      <div class="tb-side tb-why"><h2>왜 그럴까요?</h2><div class="tb-line"></div><div class="tb-line"></div><div class="tb-line"></div></div>
+    </div>
   </div>
-  <div class="tb-row">
-    <div class="tb-draw"><span class="tb-draw-tag">② 한 번 더, 혼자 해 봐요</span>${svg(false, 2)}</div>
-    <div class="tb-side"><h2>스스로 확인해요</h2><ul class="tb-check">${checks}</ul>
-      <h2>왜 그럴까요? 이유를 써 봐요</h2><div class="tb-line"></div><div class="tb-line"></div><div class="tb-line"></div></div>
-  </div>
-  <div class="tb-row">
-    <div class="tb-draw"><span class="tb-draw-tag">③ 비스듬한 선분도 해 봐요</span>${svg(false, 3)}</div>
-    <div class="tb-side"><h2>생각해 봐요</h2><ul class="tb-check tb-think">${(T.think || note.think || []).map((t) => `<li><b>Q</b><span>${S(t)}</span></li>`).join("")}</ul><div class="tb-line"></div><div class="tb-line"></div></div>
-  </div>
-  <div class="tb-foot"><span>영상: ${esc(note.title)} (3D로 설명)</span><span>1 / 2</span></div></section>`;
-const p2 = `<section class="tb-page">${head("비교해 보기")}
-  <div class="tb-key"><h2>완성 그림</h2><p>내가 그린 그림과 비교해 봐요. 호의 위치는 조금 달라도 괜찮아요.</p></div>
+  ${foot(`영상 · ${esc(note.title)} (3D로 설명)`, 1)}</section>`;
+const p2 = `<section class="tb-page">${title("비교해 보기")}
+  <p class="tb-lead" style="margin-top:10px">내가 그린 그림과 비교해 봐요. 호의 위치는 조금 달라도 괜찮아요.</p>
   <div class="tb-row">
     <div class="tb-draw"><span class="tb-draw-tag">완성</span>${svg(true)}</div>
-    <div class="tb-key tb-keyside"><h2>핵심 정리</h2><ul>${(T.key || []).map((t) => `<li>${S(t)}</li>`).join("")}</ul>
+    <div class="tb-keyside"><h2>핵심 정리</h2><ul>${(T.key || []).map((t) => `<li><span>${S(t)}</span></li>`).join("")}</ul>
     <h2>이유 예시</h2><p>${S(T.sample || note.steps[note.steps.length - 1].sample)}</p></div>
   </div>
-  <div class="tb-foot"><span>다 했으면 학습지로 이어서 풀어요.</span><span>2 / 2</span></div></section>`;
+  <div class="tb-row">
+    <div class="tb-draw"><span class="tb-draw-tag">3 비스듬한 선분도 해 봐요</span>${svg(false, 3)}</div>
+    <div class="tb-side"><h2>스스로 확인해요</h2><ul class="tb-check">${checks}</ul>
+      <h2>생각해 봐요</h2><ul class="tb-check tb-think">${(T.think || note.think || []).map((t) => `<li><b>Q</b><span>${S(t)}</span></li>`).join("")}</ul><div class="tb-line"></div><div class="tb-line"></div></div>
+  </div>
+  ${foot("다 했으면 학습지로 이어서 풀어요.", 2)}</section>`;
 $("pages").innerHTML = p1 + p2;

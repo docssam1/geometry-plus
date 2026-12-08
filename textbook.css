@@ -1,53 +1,63 @@
-/* 지오메트리 Plus 교재 쪽 — 인쇄해서 종이에 필기한다. 종이 + 깊은 초록 하나, 문제·설명 글은 명조, 번호·안내는 Pretendard (gfield-textbook-design) */
-@font-face { font-family: "GP Sans"; src: url("./fonts/pretendard-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "GP Serif"; src: url("https://lete-on.gfieldacademy.net/fields-classic/question-bank/assets/fonts/noto-serif-kr-korean-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "GP Serif"; src: url("https://lete-on.gfieldacademy.net/fields-classic/question-bank/assets/fonts/noto-serif-kr-korean-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "GP Serif"; src: url("https://lete-on.gfieldacademy.net/fields-classic/question-bank/assets/fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "GP Serif"; src: url("https://lete-on.gfieldacademy.net/fields-classic/question-bank/assets/fonts/noto-serif-kr-latin-400-normal.woff2") format("woff2"); font-weight: 400; unicode-range: U+0000-00FF; font-display: swap; }
-:root { --paper: #fff; --desk: #f1ece1; --ink: #191511; --dim: #7a6f5c; --hair: #e2d9c6; --green: #2f6b4a; --green-d: #1e4631; --green-l: #e9f0e7; }
+/* 지오메트리 Plus 교재 쪽 — 인쇄해서 종이에 필기한다.
+   지필드 교재 규칙: 따뜻한 종이 + 깊은 초록 하나, 얇은 선·여백·정렬, 글꼴은 Pretendard 한 가지(100~700).
+   교재형 틀: 단원 번호 원 + 제목 + 학습 목표 → 개념 상자(옅은 초록, 왼쪽 띠) → 그리는 칸 + 단계 */
+@font-face { font-family: "GP Sans"; src: url("./fonts/pretendard-var.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+:root { --paper: #fff; --desk: #f1ece1; --ink: #25211b; --body: #4a443a; --dim: #8a8070; --hair: #e2d9c6; --line: #cfc7b4; --green: #2f6b4a; --green-d: #1e4631; --green-l: #eef3ea; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--desk); color: var(--ink); font-family: "GP Sans", system-ui, sans-serif; }
+html, body { margin: 0; background: var(--desk); color: var(--ink); font-family: "GP Sans", "Pretendard", system-ui, sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
 .tb-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #fdfbf5; border-bottom: 1px solid var(--hair); }
 .tb-bar > a:first-child { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; margin-right: auto; }
 .tb-btn { font: 600 14px "GP Sans", sans-serif; padding: 8px 14px; border-radius: 8px; border: 1px solid #c9bda2; background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
 .tb-btn.is-main { background: var(--green); border-color: var(--green); color: #fff; }
 #pages { padding: 24px 12px 60px; }
 .tb-missing { text-align: center; color: var(--dim); padding: 80px 16px; }
+
 /* 한 쪽 = A4 */
-.tb-page { width: 210mm; height: 297mm; margin: 0 auto 22px; padding: 10mm 15mm 9mm; background: var(--paper); box-shadow: 0 1px 0 var(--hair), 0 18px 40px -28px rgba(25,21,17,.5); display: flex; flex-direction: column; overflow: hidden; position: relative; }
-.tb-band { display: flex; justify-content: space-between; font-size: 9.5pt; font-weight: 700; letter-spacing: .12em; color: var(--green); padding-bottom: 5px; border-bottom: 1.4px solid var(--green); }
-.tb-band span:last-child { letter-spacing: .02em; color: var(--dim); font-weight: 600; }
-.tb-head h1 { margin: 9px 0 2px; font: 700 21pt/1.25 "GP Serif", serif; letter-spacing: -.02em; }
-.tb-link { margin: 0; font-size: 9pt; color: var(--dim); }
-.tb-link b { color: var(--green); margin-right: 6px; }
-.tb-meta { display: flex; gap: 16px; justify-content: flex-end; margin-top: 6px; font-size: 9.5pt; font-weight: 600; color: var(--dim); }
-.tb-meta i { display: inline-block; width: 26mm; border-bottom: 1px solid var(--ink); height: 12px; margin-left: 5px; }
-.tb-how { margin: 6px 0 5px; padding: 5px 10px; background: var(--green-l); border-left: 3px solid var(--green); font: 400 9.4pt/1.5 "GP Serif", serif; }
-.tb-how b { font-weight: 700; color: var(--green-d); }
-/* 그리는 칸 */
-.tb-row { display: flex; gap: 6mm; align-items: flex-start; margin: 3px 0 6px; }
-.tb-draw { position: relative; flex: none; width: 88mm; border: 1.2px solid #8c877d; border-radius: 3px; }
+.tb-page { width: 210mm; height: 297mm; margin: 0 auto 22px; padding: 12mm 16mm 10mm; background: var(--paper); box-shadow: 0 1px 0 var(--hair), 0 18px 40px -28px rgba(25,21,17,.5); display: flex; flex-direction: column; overflow: hidden; }
+.tb-kicker { display: flex; justify-content: space-between; font-size: 8.5pt; font-weight: 600; letter-spacing: .14em; color: var(--green); }
+.tb-kicker span:last-child { letter-spacing: .02em; color: var(--dim); font-weight: 500; }
+/* 제목: 단원 번호 원 + 제목 + 학습 목표 */
+.tb-title { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding-bottom: 9px; border-bottom: 1.6px solid var(--ink); }
+.tb-no { flex: none; width: 11mm; height: 11mm; border-radius: 50%; border: 1.4px solid var(--green); color: var(--green); font: 700 15pt/9.6mm "GP Sans", sans-serif; text-align: center; }
+.tb-title h1 { margin: 0; font: 700 18.5pt/1.25 "GP Sans", sans-serif; letter-spacing: -.03em; color: var(--ink); }
+.tb-goal { margin-left: auto; max-width: 62mm; font-size: 8.3pt; line-height: 1.55; color: var(--dim); }
+.tb-goal b { color: var(--green-d); font-weight: 600; margin-right: 4px; }
+.tb-info { display: flex; justify-content: space-between; align-items: center; margin: 6px 0 9px; font-size: 8.3pt; color: var(--dim); }
+.tb-info b { color: var(--green); font-weight: 600; margin-right: 6px; }
+.tb-who { display: flex; gap: 14px; font-weight: 500; }
+.tb-who i { display: inline-block; width: 24mm; border-bottom: 1px solid #9a9282; height: 11px; margin-left: 5px; }
+/* 개념 상자(옅은 초록 + 왼쪽 띠) */
+.tb-know { display: flex; gap: 12px; align-items: baseline; margin: 0 0 11px; padding: 8px 12px; background: var(--green-l); border-left: 3px solid var(--green); }
+.tb-know h2 { flex: none; margin: 0; font: 600 8.5pt "GP Sans", sans-serif; color: var(--green-d); }
+.tb-know ul { margin: 0; padding: 0; list-style: none; font-size: 8.8pt; line-height: 1.7; color: var(--body); }
+.tb-know li::before { content: "·"; margin-right: 6px; color: var(--green); font-weight: 700; }
+/* 그리는 칸 + 단계 */
+.tb-row { display: flex; gap: 8mm; align-items: flex-start; margin: 0 0 11px; }
+.tb-draw { position: relative; flex: none; width: 88mm; border: 1px solid #a49c8a; border-radius: 2px; }
 .tb-draw svg { display: block; width: 100%; height: auto; }
-.tb-draw-tag { position: absolute; left: 8px; top: 6px; font: 700 8.5pt "GP Sans", sans-serif; color: var(--green); letter-spacing: .06em; }
-/* 단계 */
-.tb-steps { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-.tb-steps li { display: flex; gap: 7px; align-items: flex-start; font: 400 9.4pt/1.62 "GP Sans", sans-serif; color: #2a2723; break-inside: avoid; }
-.tb-steps .no { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.3px solid var(--green); color: var(--green); font: 700 8.5pt/16px "GP Sans", sans-serif; text-align: center; margin-top: 2px; }
-.tb-steps .need { font: 700 8.5pt "GP Sans", sans-serif; color: var(--green-d); background: var(--green-l); border-radius: 3px; padding: 0 4px; margin-right: 3px; white-space: nowrap; }
-.tb-side { flex: 1; }
-.tb-side h2 { margin: 0 0 4px; font: 700 10pt "GP Sans", sans-serif; color: var(--green-d); }
-.tb-side h2 + .tb-line { margin-top: 2px; }
-.tb-check { list-style: none; margin: 0 0 10px; padding: 0; font: 400 9.4pt/1.6 "GP Sans", sans-serif; color: #2a2723; }
-.tb-check li { display: flex; gap: 6px; margin-bottom: 4px; }
-.tb-check i { flex: none; width: 3.2mm; height: 3.2mm; border: 1.2px solid var(--green); border-radius: 2px; margin-top: 3px; }
-.tb-why { margin-top: auto; padding-top: 8px; }
-.tb-why h2 { margin: 0 0 2px; font: 700 10pt "GP Sans", sans-serif; color: var(--green-d); }
-.tb-line { height: 8mm; border-bottom: 1px solid #b9b2a2; }
-.tb-foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 6px; font-size: 8pt; color: var(--dim); }
-/* 2쪽: 완성 그림 */
-.tb-key h2 { margin: 12px 0 4px; font: 700 12pt "GP Serif", serif; }
-.tb-key p { margin: 0 0 6px; font: 400 10pt/1.6 "GP Serif", serif; }
-.tb-key ul { margin: 4px 0 8px; padding-left: 18px; font: 400 10pt/1.7 "GP Serif", serif; }
+.tb-draw-tag { position: absolute; left: 8px; top: 6px; font: 600 8pt "GP Sans", sans-serif; color: var(--green); letter-spacing: .04em; }
+.tb-steps { list-style: none; margin: 2px 0 0; padding: 0; flex: 1; display: flex; flex-direction: column; gap: 9px; }
+.tb-steps li { display: flex; gap: 9px; align-items: flex-start; break-inside: avoid; }
+.tb-steps .no { flex: none; width: 17px; height: 17px; border-radius: 50%; background: var(--green); color: #fff; font: 600 8pt/17px "GP Sans", sans-serif; text-align: center; margin-top: 1px; }
+.tb-steps .hd { display: block; font: 650 9.6pt/1.4 "GP Sans", sans-serif; color: var(--ink); letter-spacing: -.01em; }
+.tb-steps .tx { display: block; margin-top: 1px; font: 400 8.8pt/1.65 "GP Sans", sans-serif; color: var(--body); }
+.tb-side { flex: 1; margin-top: 2px; }
+.tb-side h2 { margin: 0 0 5px; font: 650 9.6pt "GP Sans", sans-serif; color: var(--ink); }
+.tb-check { list-style: none; margin: 0 0 12px; padding: 0; font: 400 8.8pt/1.65 "GP Sans", sans-serif; color: var(--body); }
+.tb-check li { display: flex; gap: 7px; margin-bottom: 3px; }
+.tb-check i { flex: none; width: 3.1mm; height: 3.1mm; border: 1.1px solid var(--green); border-radius: 2px; margin-top: 4px; }
+.tb-think b { flex: none; color: var(--green); font: 650 8.5pt "GP Sans", sans-serif; margin-top: 1px; }
+.tb-line { height: 9mm; border-bottom: 1px solid var(--line); }
+.tb-foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 6px; font-size: 7.8pt; color: var(--dim); }
+/* 2쪽 */
+.tb-keyside { flex: 1; margin-top: 2px; }
+.tb-keyside h2 { margin: 0 0 5px; font: 650 9.6pt "GP Sans", sans-serif; color: var(--ink); }
+.tb-keyside ul { margin: 0 0 14px; padding: 0; list-style: none; font: 400 8.8pt/1.7 "GP Sans", sans-serif; color: var(--body); }
+.tb-keyside li { display: flex; gap: 7px; margin-bottom: 4px; }
+.tb-keyside li::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--green); margin-top: 8px; }
+.tb-keyside p { margin: 0; padding: 8px 10px; background: var(--green-l); border-left: 3px solid var(--green); font: 400 8.8pt/1.7 "GP Sans", sans-serif; color: var(--body); }
+.tb-lead { margin: 0 0 8px; font-size: 8.8pt; color: var(--body); }
+.gsym { font-size: inherit; }
 @page { size: A4; margin: 0; }
 @media print {
   html, body { background: #fff; }
@@ -56,10 +66,10 @@ html, body { margin: 0; background: var(--desk); color: var(--ink); font-family:
   .tb-page { margin: 0; box-shadow: none; break-after: page; }
   .tb-page:last-child { break-after: auto; }
 }
-@media (max-width: 800px) { .tb-page { width: 100%; height: auto; min-height: 0; } }
+@media (max-width: 800px) { .tb-page { width: 100%; height: auto; } }
 
-.tb-think b { flex: none; color: var(--green); font: 700 9pt "GP Sans", sans-serif; margin-top: 1px; }
-.tb-keyside { flex: 1; }
-.tb-keyside h2:first-child { margin-top: 0; }
-.tb-sym { display: inline-block; margin-top: 4px; font-size: 9pt; color: #3a3a3a; }
-.tb-steps .gsym, .tb-check .gsym, .tb-how .gsym, .tb-key .gsym { font-size: inherit; }
+.tb-cols { display: flex; gap: 8mm; align-items: flex-start; }
+.tb-colL { flex: none; width: 88mm; display: flex; flex-direction: column; gap: 9mm; }
+.tb-colR { flex: 1; display: flex; flex-direction: column; }
+.tb-colR .tb-steps { margin-top: 0; }
+.tb-why { margin-top: 12mm; }
