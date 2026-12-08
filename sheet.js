@@ -2,9 +2,9 @@
 // 문제는 문제은행 생성기가 그 자리에서 만든다(지어내지 않는다). 그림도 문제은행과 같은 그리기를 쓴다.
 // 주소: sheet.html?k=<단계 id>:<편 번호>  (예 count:5)
 import { STAGES } from "./course.js?v=20261208j";
-import { PROBLEMS } from "./problems.js?v=20261208e";
+import { PROBLEMS } from "./problems.js?v=20261208u";
 import { linkText } from "./curriculum.js?v=20261208d";
-import { GP_TYPES } from "./gp-generators.js?v=20261208a";
+import { GP_TYPES } from "./gp-generators.js?v=20261208u";
 import { GENERATORS } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/generators.js?v=20261208m";
 import { typeById } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/source-data.js?v=20261208m";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208u";
