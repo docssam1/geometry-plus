@@ -95,7 +95,7 @@ async function main() {
 
   let n = 0;
   const body = sections.map((s, si) => `
-    <section class="gs-type">
+    <section class="gs-type c${(si % 6) + 1}">
       <header class="gs-type-head"><span class="gs-type-no">유형 ${si + 1}</span><h2>${esc(s.type.label)}</h2><span class="gs-type-cat">${esc(s.type.middle || "")}</span></header>
       <div class="gs-grid">${s.list.map((p) => { n += 1; return `
         <article class="gs-q" data-type="${esc(s.type.id)}">
@@ -112,10 +112,13 @@ async function main() {
   root.innerHTML = `
     <div class="gs-paper">
       <header class="gs-head">
-        <div class="gs-band"><span>GEOMETRY PLUS</span><span>${esc(stage.mark)} · ${esc(stage.title)}</span></div>
-        <h1>${esc(title)}</h1>
-        ${item.title.includes(" — ") ? `<p class="gs-lead">${esc(item.title.split(" — ").slice(1).join(" — "))}</p>` : ""}
-        <p class="gs-link"><b>교과 연결</b>${esc(linkText(key))}</p>
+        <div class="gs-hero">
+          <div class="gs-band"><span>GEOMETRY PLUS · 학습지</span><span>${esc(stage.mark)} · ${esc(stage.title)}</span></div>
+          <h1>${esc(title)}</h1>
+          ${item.title.includes(" — ") ? `<p class="gs-lead">${esc(item.title.split(" — ").slice(1).join(" — "))}</p>` : ""}
+          <p class="gs-link"><b>교과 연결</b>${esc(linkText(key))}</p>
+        </div>
+        <div class="gs-dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="gs-meta"><span>이름<i></i></span><span>날짜<i></i></span><span>맞은 개수<i></i><em>/ ${n}</em></span></div>
         <ol class="gs-types">${sections.map((s, si) => `<li><b>유형 ${si + 1}</b>${esc(s.type.label)}<small>${s.list.length}문항</small></li>`).join("")}</ol>
       </header>

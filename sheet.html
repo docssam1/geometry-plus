@@ -78,12 +78,39 @@ body.show-key .gs-key { display: block; }
   .gs-type-head, .gs-key-type { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 html.embed .gs-bar a { display: none; }
+/* 교재 쪽과 같은 결(원장 2026-12-09 「학습지 디자인 기준 잡은 것도 고쳐야지」): 흰 종이 + 푸른 결, 유형마다 다른 색. 문제 글은 명조 그대로. */
+:root { --desk: #eaeff7; --paper: #fff; --hair: #dbe4f3; --rule: #b8c6e0; --green: #2a5ab0; --green-d: #1b3a78; --green-l: #e8eefa; --dim: #6b7390; --c1: #2a5ab0; --c2: #f08a24; --c3: #14a08c; --c4: #7b52c9; --c5: #e0527e; --c6: #e3a812; }
+.gs-bar { background: #fff; }
+html, body { background: var(--desk) !important; }
+.gs-paper { padding-top: 0; overflow: hidden; }
+.gs-hero { margin: 0 -14mm; padding: 9mm 14mm 7mm; background: linear-gradient(105deg, #1b3a78, #2f6bc9); color: #fff; }
+.gs-hero .gs-band { color: #fff; border-bottom-color: rgba(255,255,255,.45); }
+.gs-hero .gs-band span:last-child { color: rgba(255,255,255,.85); }
+.gs-hero h1 { color: #fff; }
+.gs-hero .gs-lead { color: rgba(255,255,255,.82); }
+.gs-hero .gs-link { color: rgba(255,255,255,.8); }
+.gs-hero .gs-link b { color: #ffd27a; }
+.gs-dash { display: flex; gap: 2mm; height: 1.6mm; margin: 0 -14mm 4mm; }
+.gs-dash i { flex: 1; } .gs-dash i:nth-child(6n+1) { background: var(--c2); } .gs-dash i:nth-child(6n+2) { background: var(--c6); } .gs-dash i:nth-child(6n+3) { background: var(--c3); } .gs-dash i:nth-child(6n+4) { background: var(--c5); } .gs-dash i:nth-child(6n+5) { background: var(--c4); } .gs-dash i:nth-child(6n) { background: #7fb2ff; }
+.gs-types { border-top: 0; padding-top: 2px; }
+.gs-types b { color: var(--c1); }
+.gs-type { --tc: var(--c1); --tl: #e8eefa; }
+.gs-type.c2 { --tc: var(--c2); --tl: #fdf0e1; } .gs-type.c3 { --tc: var(--c3); --tl: #e0f4f0; } .gs-type.c4 { --tc: var(--c4); --tl: #eee8fa; } .gs-type.c5 { --tc: var(--c5); --tl: #fbe8ee; } .gs-type.c6 { --tc: #c48f0a; --tl: #fdf5d8; }
+.gs-type-head { background: var(--tl); border-left-color: var(--tc); border-radius: 0 6px 6px 0; }
+.gs-type-no { color: #fff; background: var(--tc); padding: 2px 8px; border-radius: 99px; }
+.gs-q-no { color: #fff; background: var(--tc, var(--c1)); width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; left: 4px; }
+.gs-q-ans i { border-bottom-color: var(--rule); }
+.gs-key-type { background: var(--green-l); border-left-color: var(--c1); }
+.gs-key-list span { color: var(--c1); }
+@media print { .gs-hero, .gs-dash, .gs-type-no, .gs-q-no { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media (max-width: 640px) { .gs-hero { margin: 0 -14px; padding: 18px 14px; } .gs-dash { margin: 0 -14px 12px; } }
+
 </style>
 </head>
 <body>
 <nav class="gs-bar"><a href="./index.html">← 과정표</a><select id="level" aria-label="난이도"><option value="">보통</option><option value="easy">더 쉽게</option><option value="hard">더 어렵게</option></select><button type="button" id="again">새 문제로 더 풀기</button><button type="button" id="showKey">정답 보기</button><button type="button" id="print" class="is-main">인쇄</button></nav>
 <main id="sheet"><p class="gs-missing">학습지를 만들고 있어요…</p></main>
 <script src="https://lete-on.gfieldacademy.net/geometry/shared/question-bank.js?v=20260829g"></script>
-<script type="module" src="./sheet.js?v=20261209c"></script>
+<script type="module" src="./sheet.js?v=20261209d"></script>
 </body>
 </html>
