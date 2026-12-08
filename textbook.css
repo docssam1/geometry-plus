@@ -31,13 +31,13 @@ html, body { margin: 0; background: var(--desk); color: var(--ink); font-family:
 .tb-draw-tag { position: absolute; left: 8px; top: 6px; font: 700 8.5pt "GP Sans", sans-serif; color: var(--green); letter-spacing: .06em; }
 /* 단계 */
 .tb-steps { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-.tb-steps li { display: flex; gap: 7px; align-items: flex-start; font: 400 9.3pt/1.5 "GP Serif", serif; break-inside: avoid; }
+.tb-steps li { display: flex; gap: 7px; align-items: flex-start; font: 400 9.4pt/1.62 "GP Sans", sans-serif; color: #2a2723; break-inside: avoid; }
 .tb-steps .no { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.3px solid var(--green); color: var(--green); font: 700 8.5pt/16px "GP Sans", sans-serif; text-align: center; margin-top: 2px; }
 .tb-steps .need { font: 700 8.5pt "GP Sans", sans-serif; color: var(--green-d); background: var(--green-l); border-radius: 3px; padding: 0 4px; margin-right: 3px; white-space: nowrap; }
 .tb-side { flex: 1; }
 .tb-side h2 { margin: 0 0 4px; font: 700 10pt "GP Sans", sans-serif; color: var(--green-d); }
 .tb-side h2 + .tb-line { margin-top: 2px; }
-.tb-check { list-style: none; margin: 0 0 10px; padding: 0; font: 400 9.4pt/1.5 "GP Serif", serif; }
+.tb-check { list-style: none; margin: 0 0 10px; padding: 0; font: 400 9.4pt/1.6 "GP Sans", sans-serif; color: #2a2723; }
 .tb-check li { display: flex; gap: 6px; margin-bottom: 4px; }
 .tb-check i { flex: none; width: 3.2mm; height: 3.2mm; border: 1.2px solid var(--green); border-radius: 2px; margin-top: 3px; }
 .tb-why { margin-top: auto; padding-top: 8px; }
