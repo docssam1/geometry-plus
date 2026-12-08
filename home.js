@@ -1,6 +1,6 @@
 // Geometry Plus 첫 화면: 레벨 카드 → 레벨 화면(#L1…) → 단계 화면(#단계 id), 프로그램 소개 장면 네 개
 import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261209d";
-import { PROBLEMS } from "./problems.js?v=20261209b";
+import { PROBLEMS } from "./problems.js?v=20261209e";
 import { NOTES } from "./note-data.js?v=20261209b";
 import { linkText, CURRICULUM_BASIS } from "./curriculum.js?v=20261208d";
 
@@ -69,7 +69,7 @@ function showStage(id) {
     const tags = `<i>${esc(i.level)}</i>${i.build ? `<i class="is-build">작도</i>` : ""}${i.film ? "" : `<i class="is-soon">영상 준비 중</i>`}`;
     const note = NOTES[`${s.id}:${n + 1}`] ? `<a class="sv-btn is-sub" href="./textbook.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">교재 · 필기 쪽</a>` : "";
     const film = i.film ? `<a class="sv-btn is-main" href="${filmHref(i.film)}">▶ 3D로 설명</a>` : `<span class="sv-btn is-off">▶ 3D로 설명</span>`;
-    const sheet = pr ? `<a class="sv-btn is-sub" href="./sheet.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">학습지</a>` : `<span class="sv-btn is-off" title="${esc(PROBLEMS[`${s.id}:${n + 1}`]?.note || "")}">학습지 준비 중</span>`;
+    const sheet = pr ? `<a class="sv-btn is-sub" href="./sheet.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">학습지</a>` : PROBLEMS[`${s.id}:${n + 1}`]?.none ? "" : `<span class="sv-btn is-off" title="${esc(PROBLEMS[`${s.id}:${n + 1}`]?.note || "")}">학습지 준비 중</span>`;
     return `<li class="sv-item${i.film ? " is-ready" : ""}"><span class="sv-no">${n + 1}</span><div class="sv-body">
       <div class="sv-tags">${tags}</div><h3>${esc(name)}</h3>${rest.length ? `<p>${esc(rest.join(" — "))}</p>` : ""}${i.ask ? `<p>${esc(i.ask)}</p>` : ""}
       <p class="sv-link"><b>교과 연결</b>${esc(linkText(`${s.id}:${n + 1}`))}</p>

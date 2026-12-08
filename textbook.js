@@ -26,6 +26,8 @@ function figure(done, second) {
   g.names.forEach(([t, p]) => o.push(`<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${t}</text>`));
   if (second) return o.join("");
   if (!done) {                                                         // 바늘 자리: 번호 있는 ○
+    // 따라 그리는 길잡이: 흐린 점선만(완성 도형을 진하게 인쇄하지 않는다 — 원장 2026-12-09 「가이드는 있어도 도형이 있으면 안 돼」)
+    note.steps.forEach((st) => (st.guide || []).forEach((poly) => o.push(`<path d="${pathOf(poly)}" fill="none" stroke="#aab6cc" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>`)));
     const pins = {};                                                   // 같은 자리에 꽂는 단계는 한 ○에 모아 쓴다
     note.steps.forEach((st, i) => { if (st.pin) { const k = `${st.pin.at.x},${st.pin.at.y}`; (pins[k] = pins[k] || { p: st.pin.at, n: [], name: st.pin.name }).n.push(i + 1); } });
     Object.values(pins).forEach(({ p, n, name }) => o.push(`<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="${GREEN}" stroke-width="1.4"/><text x="${p.x}" y="${p.y - 18}" text-anchor="middle" font-size="14" font-weight="700" fill="${GREEN}" font-family="GP Sans, sans-serif">바늘 ${n.join("·")}${name ? ` (${name})` : ""}</text>`));
