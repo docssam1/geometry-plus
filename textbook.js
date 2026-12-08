@@ -158,8 +158,8 @@ const p2 = CONCEPT ? "" : wrap(run("비교해 보기"), `
 // 써 보기(개념 노트 3쪽): 미리 찍힌 점에 이어 그리고, 이름과 기호를 쓴다
 function practicePage() {
   const boxes = (X.practice || []).map((q, i) => `<div class="tb-pr"><p class="tb-pr-q"><b>${i + 1}</b><span>${S(q.ask)}</span></p>
-    <div class="tb-draw tb-pr-box"><svg viewBox="0 0 300 170">${q.pts.map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${INK}"/><text x="${x}" y="${y + 24}" text-anchor="middle" font-size="17" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${n}</text>`).join("")}</svg></div>
-    <p class="tb-pr-a">이름과 기호 <i></i></p></div>`).join("");
+    <div class="tb-draw tb-pr-box"><svg viewBox="0 0 300 170">${q.svg || ""}${(q.pts || []).map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${INK}"/><text x="${x}" y="${y + 24}" text-anchor="middle" font-size="17" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${n}</text>`).join("")}</svg></div>
+    <p class="tb-pr-a">${esc(q.ans || "이름과 기호")} <i></i></p></div>`).join("");
   return wrap(run("써 보기"), `${who}<div class="tb-prs">${boxes}</div>`, 3);
 }
 $("pages").innerHTML = CONCEPT ? coverPage() + conceptPage() + practicePage() : (X.cover ? coverPage() + conceptPage() : "") + p1 + p2;

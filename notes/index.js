@@ -1,3 +1,11 @@
+import c1 from "./count-1.js";
+import c2 from "./count-2.js";
+import c3 from "./count-3.js";
+import c4 from "./count-4.js";
+import c5 from "./count-5.js";
+import c6 from "./count-6.js";
+import c7 from "./count-7.js";
+import c8 from "./count-8.js";
 import b11 from "./basic1-1.js";
 import n1 from "./s2-1.js";
 import n2 from "./s2-2.js";
@@ -14,6 +22,15 @@ import n14 from "./s2-14.js";
 import n15 from "./s2-15.js";
 import n16 from "./s2-16.js";
 export const MORE = {
+  "count:1": c1,
+  "count:2": c2,
+  "count:3": c3,
+  "count:4": c4,
+  "count:5": c5,
+  "count:6": c6,
+  "count:7": c7,
+  "count:8": c8,
+
   "basic1:1": b11,
   "s2:1": n1,
   "s2:2": n2,
