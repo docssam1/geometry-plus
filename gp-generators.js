@@ -272,8 +272,9 @@ add(T("gp-line-position", "평행한 직선이 섞여 있을 때 생기는 교�
   const k = pick([3, 4, 5]), M = rnd(6, 9), cnt = M * (M - 1) / 2 - k * (k - 1) / 2;
   const g2 = [k, ...Array(M - k).fill(1)];
   // 묶음이 많으면 방향이 모자라니 방향을 고르게 나눠 쓴다
-  const dirs = Array.from({ length: g2.length }, (_, i) => 5 + i * (170 / g2.length)); const lines3 = []; g2.forEach((c, gi) => { for (let t = 0; t < c; t += 1) lines3.push({ g: gi, ang: dirs[gi], off: (t - (c - 1) / 2) * 1.3 + (Math.random() - 0.5) * 2.5 }); });
-  const c3 = crossPoints(lines3); if (c3.pairs !== c3.distinct) return null;
+  const dirs = Array.from({ length: g2.length }, (_, i) => 5 + i * (170 / g2.length)); let lines3 = [], c3 = null;
+  for (let tr = 0; tr < 40; tr += 1) { lines3 = []; g2.forEach((c, gi) => { for (let t = 0; t < c; t += 1) lines3.push({ g: gi, ang: dirs[gi], off: (t - (c - 1) / 2) * 1.3 + (Math.random() - 0.5) * 2.5 }); }); c3 = crossPoints(lines3); if (c3.pairs === c3.distinct) break; c3 = null; }
+  if (!c3) return null;
   return { prompt: `평면 위에 직선 ${M}개를 그었더니 교점이 ${cnt}개 생겼습니다. 어느 세 직선도 한 점에서 만나지 않고, 평행한 직선은 서로 평행한 한 묶음뿐입니다. 평행한 직선은 몇 개인가요?`, answer: `${k}개`, visual: null, model: { groups: g2, lines: lines3 } };
 }, (p) => {
   const { lines } = p.model, cp = crossPoints(lines), v = nums(p.answer)[0];
@@ -436,13 +437,13 @@ add(T("gp-polyhedron-count", "정다면체의 면·모서리·꼭짓점의 수 (
 
 // ── s2:1 선분 옮기기 / s2:2 각 옮기기 ──
 add(T("gp-segment-copy", "컴퍼스로 선분의 길이를 옮겨 이어 붙이기", "작도 결과", ({ difficulty = 2 }) => {
-  const a = rnd(2, 7), b = pick([...Array(8).keys()].map((i) => i + 2).filter((v) => v !== a));
+  const a = rnd(2, 7); let b = pick([...Array(8).keys()].map((i) => i + 2).filter((v) => v !== a));
   if (difficulty >= 3 && Math.random() < 0.45) return orderProblem("선분 ㄱㄴ과 같은 길이의 선분 ㅇㅅ을 반직선 ㅇㅈ 위에 컴퍼스로 옮겨 그리려고 합니다. 작도 순서를 바르게 나열한 것을 고르세요.", ["컴퍼스를 선분 ㄱㄴ의 양 끝에 맞춰 길이만큼 벌린다", "점 ㅇ에 컴퍼스의 침을 꽂고 반직선 ㅇㅈ 위에 호를 그려 만나는 점을 ㅅ이라 한다", "자로 반직선 ㅇㅈ을 긋고 그 위에 점 ㅇ을 잡는다", "선분 ㅇㅅ이 선분 ㄱㄴ과 같은 길이임을 확인한다"], [[2, 1], [0, 1], [1, 3]]);
   // 앞으로 i번, (d3) 뒤로 j번 옮긴 점의 위치를 따라가 본다
   let steps; // {len, dir}
   if (difficulty <= 1) { const k = rnd(2, 4); steps = Array(k).fill({ len: a, dir: 1, name: "ㄱㄴ" }); }
   else if (difficulty === 2) { steps = [{ len: a, dir: 1, name: "ㄱㄴ" }, ...(Math.random() < 0.5 ? [{ len: a, dir: 1, name: "ㄱㄴ" }] : []), { len: b, dir: 1, name: "ㄷㄹ" }]; }
-  else { const i = rnd(2, 4), j = rnd(1, 2); steps = [...Array(i).fill({ len: a, dir: 1, name: "ㄱㄴ" }), ...Array(j).fill({ len: b, dir: -1, name: "ㄷㄹ" })]; if (a * i - b * j <= 0) return null; }
+  else { const i = rnd(2, 4), j = rnd(1, 2); const okB = [...Array(8).keys()].map((v) => v + 2).filter((v) => v !== a && a * i - v * j > 0); if (!okB.length) return null; b = pick(okB); steps = [...Array(i).fill({ len: a, dir: 1, name: "ㄱㄴ" }), ...Array(j).fill({ len: b, dir: -1, name: "ㄷㄹ" })]; if (a * i - b * j <= 0) return null; }
   const pos = [0]; steps.forEach((s) => pos.push(pos[pos.length - 1] + s.len * s.dir));
   const lo = Math.min(0, ...pos), hi = Math.max(...pos), u = Math.min(30, 230 / Math.max(hi - lo, a, b)), x0 = 25 + (-lo) * u + 8;
   const X = (v) => x0 + v * u, Y = 126, nm = "ㅇㅅㅈㅊㅋㅌㅍ";
