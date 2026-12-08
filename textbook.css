@@ -95,3 +95,87 @@ html, body { margin: 0; background: var(--desk); color: var(--ink); font-family:
 .tb-fill .tb-row:last-child { flex: 1; align-items: stretch; }
 .tb-fill .tb-row:last-child .tb-draw { min-height: 70mm; }
 .tb-fill .tb-row:last-child .tb-draw svg { height: 100%; }
+
+/* ───── 교재형 개편(2026-12-09): 머리 띠 · 플러스 노트 · 빈칸 개념 정리 ───── */
+.tb-page { padding: 0; }
+.tb-in { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 7mm 15mm 8mm; }
+.tb-band { position: relative; flex: none; background: linear-gradient(105deg, var(--green-d), var(--green)); color: #fff; padding: 9mm 15mm 0; }
+.tb-band-in { display: flex; flex-direction: column; gap: 4mm; padding-bottom: 7mm; }
+.tb-band-top { display: flex; gap: 10px; align-items: center; font-size: 8.5pt; font-weight: 500; opacity: .95; padding-left: 21mm; }
+.tb-pill { padding: 1px 9px; border: 1px solid rgba(255,255,255,.7); border-radius: 99px; font-weight: 700; letter-spacing: .12em; font-size: 7.5pt; }
+.tb-band-title { display: flex; align-items: center; gap: 4mm; }
+.tb-band .tb-no { width: 17mm; height: 17mm; border: 1.6px solid #fff; color: #fff; font: 700 22pt/15mm "GP Sans", sans-serif; }
+.tb-band h1 { margin: 0; font: 700 25pt/1.2 "GP Serif", serif; color: #fff; letter-spacing: -.02em; }
+.tb-band-r { position: absolute; right: 15mm; top: 9mm; text-align: right; font-size: 8pt; line-height: 1.4; opacity: .9; }
+.tb-band-r b { display: block; font-size: 15pt; font-weight: 700; }
+.tb-dash { display: flex; gap: 2mm; height: 1.6mm; margin: 0 -15mm; }
+.tb-dash i { flex: 1; background: #a9cdb4; }
+.tb-run { flex: none; display: flex; justify-content: space-between; align-items: center; margin: 0 15mm; padding: 8mm 0 3mm; border-bottom: 1.6px solid var(--green); font-size: 8.3pt; color: var(--dim); }
+.tb-run-t { display: flex; align-items: center; gap: 8px; font: 700 11pt "GP Serif", serif; color: var(--ink); }
+.tb-no-s { width: 7mm; height: 7mm; border: 0; background: var(--green); color: #fff; font: 700 10pt/7mm "GP Sans", sans-serif; }
+.tb-foot { padding-top: 5px; }
+.tb-foot b { margin-left: 6px; color: var(--green); font-size: 10pt; }
+/* 표지 */
+.tb-cv { flex: 1; display: grid; grid-template-columns: 1fr 40mm; gap: 7mm; min-height: 0; }
+.tb-cv-main { display: flex; flex-direction: column; gap: 4.5mm; min-height: 0; }
+.tb-hero { display: flex; align-items: center; gap: 6mm; padding: 6mm 7mm; border-radius: 3mm; background: #1e3a2c; color: #fff; }
+.tb-hero-t { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+.tb-hero-t b { font: 700 14pt/1.3 "GP Serif", serif; }
+.tb-hero-t span { font-size: 8pt; line-height: 1.6; opacity: .8; }
+.tb-hero-f { flex: none; width: 62mm; background: #f7f3e8; border-radius: 2mm; padding: 2mm; }
+.tb-hero-f svg { display: block; width: 100%; height: auto; }
+.tb-lead1 { margin: 0; font: 600 10.4pt/1.75 "GP Sans", sans-serif; color: var(--ink); }
+.tb-drop { float: left; margin: 1px 6px 0 0; font: 700 28pt/1 "GP Serif", serif; color: var(--green); }
+.tb-lead2 { margin: 0; font: 400 9.4pt/1.8 "GP Sans", sans-serif; color: var(--body); }
+.tb-ask { flex: 1; position: relative; display: flex; flex-direction: column; padding: 7mm 6mm 4mm; border-left: 3px solid var(--green); border-radius: 0 3mm 3mm 0; background: var(--green-l); min-height: 0; }
+.tb-ask-tag { position: absolute; left: 6mm; top: -3mm; padding: 1px 9px; border-radius: 99px; background: var(--green); color: #fff; font: 600 8pt "GP Sans", sans-serif; }
+.tb-ask h2 { margin: 0 0 3mm; font: 700 11.5pt "GP Sans", sans-serif; color: var(--green-d); }
+.tb-q { flex: 1; display: flex; flex-direction: column; }
+.tb-q p { margin: 0 0 1mm; font: 500 9.4pt/1.6 "GP Sans", sans-serif; color: var(--ink); }
+.tb-q .tb-line { height: 8mm; border-bottom-color: #b9c8b3; }
+.tb-chips { flex: none; display: grid; grid-template-columns: repeat(4, 1fr) 30mm; gap: 2.5mm; }
+.tb-chips span { display: flex; gap: 6px; align-items: center; padding: 2.6mm 3mm; border-radius: 2mm; background: #eef1e9; font: 600 8.3pt/1.3 "GP Sans", sans-serif; color: var(--ink); }
+.tb-chips span b { flex: none; width: 5mm; height: 5mm; border-radius: 1.2mm; background: var(--green); color: #fff; font-size: 8pt; line-height: 5mm; text-align: center; }
+.tb-chips em { grid-row: 1 / 3; grid-column: 5; align-self: center; font: 400 7.5pt/1.5 "GP Sans", sans-serif; color: var(--dim); text-align: center; font-style: normal; }
+/* 플러스 노트 */
+.tb-plus { padding: 4mm 3.5mm; border-radius: 3mm; background: #f1f4ec; font-size: 8pt; line-height: 1.6; color: var(--body); }
+.tb-plus-tag { display: inline-block; padding: 1px 9px; border-radius: 3px; background: var(--green-d); color: #fff; font: 600 8pt "GP Sans", sans-serif; margin-bottom: 3mm; }
+.tb-plus h3 { margin: 3mm 0 1mm; padding-left: 8px; position: relative; font: 700 8.6pt "GP Sans", sans-serif; color: var(--ink); }
+.tb-plus h3::before { content: ""; position: absolute; left: 0; top: .55em; width: 4px; height: 4px; border-radius: 50%; background: var(--green); }
+.tb-plus p { margin: 0 0 2mm; }
+.tb-plus p b { color: var(--green-d); }
+/* 개념 정리 */
+.tb-cs { flex: 1; display: grid; grid-template-columns: 1fr 36mm; gap: 7mm; min-height: 0; }
+.tb-cs-main { display: flex; flex-direction: column; justify-content: space-between; gap: 3.2mm; min-height: 0; }
+.tb-cs-side { display: flex; flex-direction: column; justify-content: space-between; }
+.tb-ck { margin: 0; font: 600 7.8pt "GP Sans", sans-serif; letter-spacing: .12em; color: var(--green); }
+.tb-h2 { margin: -2.5mm 0 0; padding-bottom: 2mm; border-bottom: 1.6px solid var(--ink); font: 700 17pt/1.2 "GP Serif", serif; }
+.tb-sec h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 1.5mm; font: 700 11.5pt "GP Sans", sans-serif; color: var(--ink); }
+.tb-sec h2 b { width: 6mm; height: 6mm; border-radius: 1.2mm; background: var(--green); color: #fff; font-size: 9.5pt; line-height: 6mm; text-align: center; }
+.tb-sec ol { margin: 0; padding: 0 0 0 5mm; font: 400 9pt/2 "GP Sans", sans-serif; color: var(--body); }
+.tb-sec li::marker { font-weight: 700; color: var(--green-d); }
+.tb-bl { display: inline-block; min-width: 15mm; border-bottom: 1px solid var(--green); margin: 0 1px; text-align: left; line-height: 1.2; }
+.tb-bl i { font-style: normal; font-size: 8pt; color: var(--green); }
+.tb-flow { display: flex; align-items: stretch; gap: 3mm; }
+.tb-flow > div { flex: 1; text-align: center; padding: 2.4mm 2mm; border: 1px solid var(--green); border-top-width: 3px; border-radius: 2.5mm; background: #fff; display: flex; flex-direction: column; gap: 1px; }
+.tb-flow b { font: 700 10pt "GP Sans", sans-serif; color: var(--green-d); }
+.tb-flow strong { font: 600 8.3pt "GP Sans", sans-serif; color: var(--ink); }
+.tb-flow small { font-size: 7.3pt; color: var(--dim); }
+.tb-arr { align-self: center; color: var(--green); font-weight: 700; }
+.tb-chart { padding: 3.5mm 4mm; border: 1px solid var(--hair); border-top: 3px solid var(--green); border-radius: 2.5mm; }
+.tb-chart h3 { margin: 0 0 2mm; font: 700 9.6pt "GP Sans", sans-serif; }
+.tb-chart-b { display: flex; gap: 5mm; align-items: center; margin-bottom: 3mm; }
+.tb-chart-f { flex: none; width: 52mm; }
+.tb-chart-f svg { display: block; width: 100%; height: auto; }
+.tb-chart ul { margin: 0; padding-left: 4.5mm; font: 400 8.5pt/1.7 "GP Sans", sans-serif; color: var(--body); }
+.tb-chart table { width: 100%; border-collapse: collapse; font-size: 8.3pt; text-align: center; }
+.tb-chart th, .tb-chart td { padding: 1.4mm 2mm; border: 1px solid var(--hair); }
+.tb-chart thead th { background: var(--green-l); color: var(--green-d); font-weight: 600; }
+.tb-chart tbody th { background: #f6f3ea; font-weight: 600; }
+.tb-plusbox { position: relative; padding: 5mm 4.5mm 3.5mm; border-radius: 2.5mm; background: #f1f4ec; border-bottom: 2px solid var(--green); }
+.tb-plusbox > span { position: absolute; left: 4mm; top: -2.6mm; padding: 1px 9px; border-radius: 99px; background: var(--green); color: #fff; font: 600 7.5pt "GP Sans", sans-serif; }
+.tb-plusbox h3 { margin: 0 0 1mm; font: 700 9.6pt "GP Sans", sans-serif; }
+.tb-plusbox p { margin: 0; font: 400 8.6pt/1.75 "GP Sans", sans-serif; color: var(--body); }
+.tb-ans { margin: 0; font-size: 7.3pt; line-height: 1.7; color: var(--dim); }
+.tb-ans span { display: inline-block; margin-right: 4px; }
+.tb-ans i { font-style: normal; color: var(--green); }
