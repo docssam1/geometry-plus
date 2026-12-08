@@ -2,7 +2,7 @@
 // 1쪽: 미리 인쇄된 선분·각 + 컴퍼스 바늘 자리(○) + 단계 목록 + 이유 쓰는 줄 / 2쪽: 맞춰 보는 완성 그림과 정리.
 import { NOTES } from "./note-data.js?v=20261208m";
 import { EXTRA } from "./note-extra.js?v=20261209a";
-import { STAGES } from "./course.js?v=20261209a";
+import { STAGES } from "./course.js?v=20261209b";
 import { linkText } from "./curriculum.js?v=20261208d";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208z";
 const $ = (id) => document.getElementById(id);

@@ -1,5 +1,5 @@
 // 이어서 공부 — 편마다 영상 → 교재 쪽 → 학습지가 한 화면에서 차례로 이어진다(원장 2026-12-08).
-import { STAGES, filmHref } from "./course.js?v=20261209a";
+import { STAGES, filmHref } from "./course.js?v=20261209b";
 import { PROBLEMS } from "./problems.js?v=20261208u";
 import { NOTES } from "./note-data.js?v=20261208m";
 const $ = (id) => document.getElementById(id);
@@ -55,4 +55,11 @@ $("lnNext").onclick = () => {
 };
 $("lnPrev").onclick = () => { if (st > 0) st -= 1; else if (at > 0) { at -= 1; st = LIST[at].steps.length - 1; } show(); };
 addEventListener("keydown", (ev) => { if (ev.target.closest("input,textarea")) return; if (ev.key === "ArrowRight") $("lnNext").click(); if (ev.key === "ArrowLeft") $("lnPrev").click(); });
+// 영상이 끝나면 저절로 다음 걸음으로 넘어간다(영상 쪽이 끝을 알려 준다)
+addEventListener("message", (ev) => {
+  const d = ev.data; if (!d || d.type !== "concept-film" || d.event !== "done") return;
+  if (LIST[at].steps[st].id !== "film" || st >= LIST[at].steps.length - 1) return;
+  const from = `${at}:${st}`; toast("다음으로 넘어가요");
+  setTimeout(() => { if (`${at}:${st}` === from) $("lnNext").click(); }, 1400);
+});
 parse(); show();

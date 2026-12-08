@@ -123,8 +123,8 @@ const ALL_STAGES = [
     F("정육각형·정사각형을 원에 그리기", "gp/inscribed-hexagon-square", "중1", { build: true })
   ] }
 ];
-// 기본 도형(BASIC 1·2)은 교재·학습지가 부실하다는 판단으로 화면에서 뺐다(원장 2026-12-09). 자료는 그대로 두었으니 이름을 빼면 다시 나온다.
-const HIDDEN = new Set(["basic1", "basic2"]);
+// 핵심만 남긴다(원장 2026-12-09 「너무 대상을 넓게 할 필요 없다」): 사고력 세기 + STEP 2 작도와 합동. 나머지는 화면에서만 뺐다. 자료는 그대로 두었으니 이름을 빼면 다시 나온다.
+const HIDDEN = new Set(["basic1", "basic2", "s1", "s3", "s4", "s5", "s6"]);
 export { ALL_STAGES };
 export const STAGES = ALL_STAGES.filter((s) => !HIDDEN.has(s.id));
 
@@ -135,10 +135,11 @@ export const filmHref = (film) => (CUSTOM[film] ? `${FILM_BASE}${CUSTOM[film]}.h
 
 // 레벨(원장 2026-12-08 「레벨을 구분해 · 베이직이 있으니 단계 만들어 봐」 → 「레벨 이름 멋나게 다시」): 단계 아홉을 네 레벨로 묶고, 이름은 그 레벨 내용을 연 수학자 — 탈레스(처음 따진 도형) · 유클리드(자와 컴퍼스, 평행) · 피타고라스(넓이와 길이) · 오일러(오심을 잇는 오일러 직선). 첫 화면은 레벨 → 단계 → 편.
 // 권장 대상은 선행 학습 기준의 어림(원장이 다른 기준을 주면 고친다).
-export const LEVELS = [
+const ALL_LEVELS = [
   { id: "L1", no: "LEVEL 01", name: "THALES", ko: "탈레스", tag: "세어서 규칙 찾기", desc: "교점·영역·선·각·삼각형·사각형의 개수를 하나씩 늘려 가며 세기", who: "7살 · 초1~3", stages: ["count"], color: "c-orange" },
-  { id: "L2", no: "LEVEL 02", name: "EUCLID", ko: "유클리드", tag: "자와 컴퍼스로 쌓아 올린 기하", desc: "각과 평행, 작도와 합동", who: "초4 · 중1 선행", stages: ["s1", "s2"], color: "c-blue" },
+  { id: "L2", no: "LEVEL 02", name: "EUCLID", ko: "유클리드", tag: "자와 컴퍼스로 쌓아 올린 기하", desc: "작도와 합동", who: "초4 · 중1 선행", stages: ["s1", "s2"], color: "c-blue" },
   { id: "L3", no: "LEVEL 03", name: "PYTHAGORAS", ko: "피타고라스", tag: "넓이로 길이를 찾는 법", desc: "넓이와 등적·피타고라스, 닮음과 비", who: "초5~6 · 중2 선행", stages: ["s3", "s4"], color: "c-violet" },
   { id: "L4", no: "LEVEL 04", name: "EULER", ko: "오일러", tag: "삼각형의 중심과 원을 꿰뚫는 눈", desc: "삼각형의 오심, 원", who: "중2~3 선행", stages: ["s5", "s6"], color: "c-slate" }
 ];
+export const LEVELS = ALL_LEVELS.map((l) => ({ ...l, stages: l.stages.filter((id) => !HIDDEN.has(id)) })).filter((l) => l.stages.length);
 export const levelOf = (stageId) => LEVELS.find((l) => l.stages.includes(stageId));
