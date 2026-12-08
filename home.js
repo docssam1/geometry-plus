@@ -80,8 +80,7 @@ function showStage(id) {
     <div class="sv-head"><a class="sv-back" href="#${levelOf(s.id)?.id || ""}">← ${esc(levelOf(s.id)?.ko || "레벨")} 단계 고르기</a>
       <div class="sv-title"><p class="eyebrow">${esc(levelOf(s.id)?.no || "")} ${esc(levelOf(s.id)?.ko || "")} · ${esc(NAMES[s.id] || s.mark)}</p><h1>${esc(s.title)}</h1><p>${esc(s.lead)}</p><span class="sv-need">먼저 알아야 할 것 · ${esc(s.need)}</span></div></div>
     <nav class="sv-tabs" aria-label="다른 단계">${STAGES.filter((x) => levelOf(x.id) === levelOf(s.id)).map((x) => `<a href="#${x.id}"${x.id === s.id ? ' aria-current="page"' : ""}>${esc(NAMES[x.id] || x.mark)} ${esc(x.title)}</a>`).join("")}</nav>
-    <ol class="sv-list">${items}</ol>
-    <p class="sv-count">${s.items.length}편 가운데 ${films}편을 영상으로 볼 수 있어요. 교과 연결은 ${CURRICULUM_BASIS}이에요.</p>`;
+    <ol class="sv-list">${items}</ol>`;
   scrollTo(0, 0);
 }
 addEventListener("hashchange", route);
