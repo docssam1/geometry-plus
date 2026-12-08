@@ -58,7 +58,7 @@ const ALL_STAGES = [
   { id: "s2", mark: "2", title: "작도와 합동", lead: "컴퍼스와 자로 그리고, 왜 그렇게 그리면 되는지 합동으로 증명한다", need: "1단계", items: [
     F("작도란 — 눈금 없는 자와 컴퍼스로 그리기", "gp/construct-intro", "중1", { build: true }),
     F("같은 길이의 선분 옮기기", "gp/copy-segment", "중1", { build: true }),
-    F("같은 크기의 각 옮기기", "gp/copy-angle", "중1", { build: true }),
+    F("같은 크기의 각 만들기", "gp/copy-angle", "중1", { build: true }),
     F("세 변의 길이로 삼각형 작도하기", "g4/construct-sss", "중1", { build: true }),
     F("두 변과 끼인각으로 삼각형 그리기", "gp/triangle-sas", "중1", { build: true }),
     F("한 변과 양 끝 각으로 삼각형 그리기", "gp/triangle-asa", "중1", { build: true }),
