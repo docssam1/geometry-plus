@@ -67,7 +67,7 @@ function showStage(id) {
   const items = s.items.map((i, n) => {
     const [name, ...rest] = i.title.split(" — "), pr = sheetOf(s, n);
     const tags = `<i>${esc(i.level)}</i>${i.build ? `<i class="is-build">작도</i>` : ""}${i.film ? "" : `<i class="is-soon">영상 준비 중</i>`}`;
-    const note = NOTES[`${s.id}:${n + 1}`] ? `<a class="sv-btn is-sub" href="./note.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">✎ 필기하며 정리</a>` : "";
+    const note = NOTES[`${s.id}:${n + 1}`] ? `<a class="sv-btn is-sub" href="./textbook.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">교재 · 필기 쪽</a>` : "";
     const film = i.film ? `<a class="sv-btn is-main" href="${filmHref(i.film)}">▶ 3D로 설명</a>` : `<span class="sv-btn is-off">▶ 3D로 설명</span>`;
     const sheet = pr ? `<a class="sv-btn is-sub" href="./sheet.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">학습지</a>` : `<span class="sv-btn is-off" title="${esc(PROBLEMS[`${s.id}:${n + 1}`]?.note || "")}">학습지 준비 중</span>`;
     return `<li class="sv-item${i.film ? " is-ready" : ""}"><span class="sv-no">${n + 1}</span><div class="sv-body">

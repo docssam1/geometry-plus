@@ -1,0 +1,52 @@
+/* 지오메트리 Plus 교재 쪽 — 인쇄해서 종이에 필기한다. 종이 + 깊은 초록 하나, 문제·설명 글은 명조, 번호·안내는 Pretendard (gfield-textbook-design) */
+@font-face { font-family: "GP Sans"; src: url("./fonts/pretendard-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "GP Serif"; src: url("https://lete-on.gfieldacademy.net/fields-classic/question-bank/assets/fonts/noto-serif-kr-korean-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "GP Serif"; src: url("https://lete-on.gfieldacademy.net/fields-classic/question-bank/assets/fonts/noto-serif-kr-korean-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "GP Serif"; src: url("https://lete-on.gfieldacademy.net/fields-classic/question-bank/assets/fonts/noto-serif-kr-korean-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "GP Serif"; src: url("https://lete-on.gfieldacademy.net/fields-classic/question-bank/assets/fonts/noto-serif-kr-latin-400-normal.woff2") format("woff2"); font-weight: 400; unicode-range: U+0000-00FF; font-display: swap; }
+:root { --paper: #fff; --desk: #f1ece1; --ink: #191511; --dim: #7a6f5c; --hair: #e2d9c6; --green: #2f6b4a; --green-d: #1e4631; --green-l: #e9f0e7; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--desk); color: var(--ink); font-family: "GP Sans", system-ui, sans-serif; }
+.tb-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #fdfbf5; border-bottom: 1px solid var(--hair); }
+.tb-bar > a:first-child { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; margin-right: auto; }
+.tb-btn { font: 600 14px "GP Sans", sans-serif; padding: 8px 14px; border-radius: 8px; border: 1px solid #c9bda2; background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
+.tb-btn.is-main { background: var(--green); border-color: var(--green); color: #fff; }
+#pages { padding: 24px 12px 60px; }
+.tb-missing { text-align: center; color: var(--dim); padding: 80px 16px; }
+/* 한 쪽 = A4 */
+.tb-page { width: 210mm; height: 297mm; margin: 0 auto 22px; padding: 13mm 15mm 12mm; background: var(--paper); box-shadow: 0 1px 0 var(--hair), 0 18px 40px -28px rgba(25,21,17,.5); display: flex; flex-direction: column; overflow: hidden; position: relative; }
+.tb-band { display: flex; justify-content: space-between; font-size: 9.5pt; font-weight: 700; letter-spacing: .12em; color: var(--green); padding-bottom: 5px; border-bottom: 1.4px solid var(--green); }
+.tb-band span:last-child { letter-spacing: .02em; color: var(--dim); font-weight: 600; }
+.tb-head h1 { margin: 9px 0 2px; font: 700 21pt/1.25 "GP Serif", serif; letter-spacing: -.02em; }
+.tb-link { margin: 0; font-size: 9pt; color: var(--dim); }
+.tb-link b { color: var(--green); margin-right: 6px; }
+.tb-meta { display: flex; gap: 16px; justify-content: flex-end; margin-top: 6px; font-size: 9.5pt; font-weight: 600; color: var(--dim); }
+.tb-meta i { display: inline-block; width: 26mm; border-bottom: 1px solid var(--ink); height: 12px; margin-left: 5px; }
+.tb-how { margin: 9px 0 6px; padding: 7px 10px; background: var(--green-l); border-left: 3px solid var(--green); font: 400 10pt/1.55 "GP Serif", serif; }
+.tb-how b { font-weight: 700; color: var(--green-d); }
+/* 그리는 칸 */
+.tb-draw { position: relative; border: 1.2px solid #8c877d; border-radius: 3px; margin: 4px 0 8px; flex: none; }
+.tb-draw svg { display: block; width: 100%; height: auto; }
+.tb-draw-tag { position: absolute; left: 8px; top: 6px; font: 700 8.5pt "GP Sans", sans-serif; color: var(--green); letter-spacing: .06em; }
+/* 단계 */
+.tb-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; }
+.tb-steps li { display: flex; gap: 7px; align-items: flex-start; font: 400 9.6pt/1.5 "GP Serif", serif; break-inside: avoid; }
+.tb-steps .no { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.3px solid var(--green); color: var(--green); font: 700 8.5pt/16px "GP Sans", sans-serif; text-align: center; margin-top: 2px; }
+.tb-steps .need { font: 700 8.5pt "GP Sans", sans-serif; color: var(--green-d); background: var(--green-l); border-radius: 3px; padding: 0 4px; margin-right: 3px; white-space: nowrap; }
+.tb-why { margin-top: auto; padding-top: 8px; }
+.tb-why h2 { margin: 0 0 2px; font: 700 10pt "GP Sans", sans-serif; color: var(--green-d); }
+.tb-line { height: 9.2mm; border-bottom: 1px solid #b9b2a2; }
+.tb-foot { display: flex; justify-content: space-between; margin-top: 6px; font-size: 8pt; color: var(--dim); }
+/* 2쪽: 완성 그림 */
+.tb-key h2 { margin: 12px 0 4px; font: 700 12pt "GP Serif", serif; }
+.tb-key p { margin: 0 0 6px; font: 400 10pt/1.6 "GP Serif", serif; }
+.tb-key ul { margin: 4px 0 8px; padding-left: 18px; font: 400 10pt/1.7 "GP Serif", serif; }
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  .tb-bar { display: none; }
+  #pages { padding: 0; }
+  .tb-page { margin: 0; box-shadow: none; break-after: page; }
+  .tb-page:last-child { break-after: auto; }
+}
+@media (max-width: 800px) { .tb-page { width: 100%; height: auto; min-height: 0; } }
