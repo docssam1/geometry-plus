@@ -187,49 +187,75 @@ const T = (id, label, middle, generator, verify) => ({ id, label, middle, genera
 
 const add = (t) => { GP_TYPES[t.id] = t; return t; };
 
-// ── basic1:1 점·선·면 ──
-add(T("gp-point-line-plane", "점이 움직이면 선, 선이 움직이면 면 — 지나간 자리의 길이·넓이·부피", "점·선·면", ({ difficulty = 2 }) => {
-  const a = rnd(3, 9), b = rnd(2, 8), c = rnd(2, 6);
-  if (difficulty <= 1) {
-    const pts = [P(0, 0), P(a, 0), P(a, b), P(0, b)], m = fit(pts, 250, 170, { pad: 34 }), q = pts.map(m);
-    const mid = lerp(q[0], q[1], 0.5), top = lerp(q[3], q[2], 0.5);
-    const body = poly(q, { dash: "5 4", w: 1.4, c: SOFT }) + seg(q[0], q[1], { w: 3.2 }) + arrow(P(mid.x, mid.y - 8), P(top.x, top.y + 12), { w: 1.6, c: SOFT }) + dot(q[0]) + dot(q[1])
-      + dirName(q[0], "ㄱ", -1, 1, 14) + dirName(q[1], "ㄴ", 1, 1, 14) + dimArc(q[0], q[1], 16, `${a}cm`) + dimArc(q[1], q[2], 16, `${b}cm`);
-    return { prompt: `그림의 선분 ㄱㄴ(길이 ${a} cm)을 선분과 수직인 방향으로 곧게 ${b} cm 움직였습니다. 선분이 지나간 자리는 직사각형이 됩니다. 이 직사각형의 넓이는 몇 cm²인가요?`, answer: `${a * b}cm²`, visual: fig(frame(250, 170, body)), model: { kind: "area", a, b } };
+// ── basic1:1 점·선·면 ── (개념: 점이 움직이면 선, 선이 움직이면 면, 면이 움직이면 입체 / 꼭짓점·모서리·면)
+const MOVE = [["점", "곧게 움직이면", "선분", 0], ["선분", "그 선분과 수직인 방향으로 움직이면", "직사각형(면)", 1], ["직사각형 모양의 면", "그 면과 수직인 방향으로 움직이면", "직육면체(입체)", 2]];
+const KIND = ["선", "면", "입체"];
+// 기둥·뿔의 꼭짓점·모서리·면 수를 모양을 직접 이어 세어 구한다(공식으로 쓰지 않는다)
+function countSolid(kind, n) {
+  const base = Array.from({ length: n }, (_, i) => i), edges = new Set(), faces = [];
+  if (kind === "prism") {
+    const top = base.map((i) => i + n); let v = 2 * n;
+    base.forEach((i) => { edges.add(`${i}-${(i + 1) % n}`); edges.add(`${top[i]}-${top[(i + 1) % n]}`); edges.add(`${i}-${top[i]}`); });
+    faces.push("b", "t"); base.forEach(() => faces.push("s"));
+    return { v, e: edges.size, f: faces.length };
   }
-  if (difficulty === 2) return { prompt: `점 ㄱ을 곧게 ${a} cm 움직이면 선분 ㄱㄴ이 됩니다. 이 선분을 선분과 수직인 방향으로 ${b} cm 움직이면 직사각형이 만들어집니다. 이 직사각형의 둘레는 몇 cm인가요?`, answer: `${2 * (a + b)}cm`, visual: null, model: { kind: "perimeter", a, b } };
-  return { prompt: `점을 곧게 ${a} cm 움직여 선분을 만들고, 그 선분을 수직으로 ${b} cm 움직여 직사각형을 만들었습니다. 이 직사각형을 다시 면과 수직인 방향으로 ${c} cm 움직이면 직육면체가 됩니다. 직육면체의 부피는 몇 ㎤인가요?`, answer: `${a * b * c}㎤`, visual: null, model: { kind: "volume", a, b, c } };
+  let v = n + 1;
+  base.forEach((i) => { edges.add(`${i}-${(i + 1) % n}`); edges.add(`${i}-apex`); });
+  faces.push("b"); base.forEach(() => faces.push("s"));
+  return { v, e: edges.size, f: faces.length };
+}
+add(T("gp-point-line-plane", "점·선·면 — 움직여 만들고, 꼭짓점·모서리·면 세기", "점·선·면", ({ difficulty = 2 }) => {
+  if (difficulty <= 1) {
+    const q = pick([0, 0, 1, 1, 2]), m = MOVE[q], opts = ["선", "면", "입체"], ansNo = opts.indexOf(KIND[q]);
+    // 만들어지는 것을 세 가지 중에서 고른다
+    const ask = q === 0 ? "점이 곧게 움직이면 무엇이 만들어지나요?" : q === 1 ? "선분이 그 선분과 수직인 방향으로 움직이면 무엇이 만들어지나요?" : "직사각형 모양의 면이 그 면과 수직인 방향으로 움직이면 무엇이 만들어지나요?";
+    return { prompt: `${ask}\n① 선　② 면　③ 입체`, answer: `${"①②③"[ansNo]} ${opts[ansNo]}`, visual: null, model: { kind: "move", q } };
+  }
+  const n = difficulty === 2 ? pick([3, 4, 5, 6]) : pick([5, 6, 7, 8, 9]), kind = pick(["prism", "pyramid"]);
+  const c = countSolid(kind, n), name = kind === "prism" ? `${n}각기둥` : `${n}각뿔`;
+  if (difficulty === 2) {
+    const ask = pick(["v", "e", "f"]), nm = { v: "꼭짓점", e: "모서리", f: "면" }[ask];
+    return { prompt: `${name}의 ${nm}은 모두 몇 개인가요?`, answer: `${c[ask]}개`, visual: null, model: { kind: "solid", solid: kind, n, ask } };
+  }
+  // 거꾸로: 센 개수로 어떤 입체인지 맞힌다
+  const ask = pick(["v", "e"]), nm = { v: "꼭짓점이", e: "모서리가" }[ask];
+  return { prompt: `${kind === "prism" ? "각기둥" : "각뿔"}의 ${nm} ${c[ask]}개입니다. 밑면은 몇 각형인가요?`, answer: `${n}각형`, visual: null, model: { kind: "back", solid: kind, n, ask } };
 }, (p) => {
-  const { kind, a, b, c } = p.model, v = nums(p.answer)[0];
-  let cnt = 0;   // 단위 칸을 하나하나 센다
-  if (kind === "area") { for (let i = 0; i < a; i += 1) for (let j = 0; j < b; j += 1) cnt += 1; return cnt === v; }
-  if (kind === "perimeter") { for (let i = 0; i < a; i += 1) cnt += 2; for (let j = 0; j < b; j += 1) cnt += 2; return cnt === v; }
-  for (let i = 0; i < a; i += 1) for (let j = 0; j < b; j += 1) for (let k = 0; k < c; k += 1) cnt += 1; return cnt === v;
+  const m = p.model;
+  if (m.kind === "move") return p.answer.endsWith(KIND[m.q]);
+  const c = countSolid(m.solid, m.n);
+  if (m.kind === "solid") return nums(p.answer)[0] === c[m.ask];
+  // back: 같은 개수가 되는 밑면은 하나뿐인지 본다
+  const target = c[m.ask], hits = []; for (let k = 3; k <= 12; k += 1) if (countSolid(m.solid, k)[m.ask] === target) hits.push(k);
+  return hits.length === 1 && hits[0] === nums(p.answer)[0];
 }));
 
-// ── basic1:2 선의 종류 ──
-add(T("gp-line-kind", "한 직선 위의 점으로 만드는 선분·반직선·직선의 개수", "점·선·면", ({ difficulty = 2 }) => {
-  const n = difficulty <= 1 ? rnd(3, 4) : difficulty === 2 ? rnd(4, 6) : rnd(5, 8);
-  const kind = difficulty <= 1 ? "seg" : difficulty === 2 ? pick(["ray", "seg"]) : pick(["sum", "back"]);
-  let prompt, answer, visual = null;
-  const names = POINTS.slice(0, n).split("");
+// ── basic1:2 선의 종류 ── (개념: 선분·반직선·직선의 끝점과 이름, 같은 선인지 가려내기)
+const LINE_NAMES = ["ㄱ", "ㄴ", "ㄷ", "ㄹ"];
+const rayOf = (pos, a, b) => `${pos[a]}:${Math.sign(pos[b] - pos[a])}`;
+add(T("gp-line-kind", "선분·반직선·직선 — 끝점과 이름, 같은 선인지 가리기", "점·선·면", ({ difficulty = 2 }) => {
   if (difficulty <= 1) {
-    const pts = names.map((_, i) => P(i * 2 + (i ? 0.3 * i : 0), 0)), m = fit(pts, 280, 90, { pad: 28, maxScale: 40 }), q = pts.map(m);
-    visual = fig(frame(280, 90, seg(P(8, 45), P(272, 45), { w: 1.6 }) + q.map((p, i) => dot(p) + text(p.x, 68, names[i])).join("")));
-    prompt = `직선 위에 점 ${n}개 ${names.join(", ")}이 차례로 놓여 있습니다. 이 중 두 점을 끝점으로 하는 서로 다른 선분은 모두 몇 개인가요?`; answer = `${n * (n - 1) / 2}개`;
-  } else if (kind === "seg") { prompt = `한 직선 위에 점이 ${n}개 있습니다. 이 점들 중 두 점을 끝점으로 하는 서로 다른 선분은 모두 몇 개인가요?`; answer = `${n * (n - 1) / 2}개`; }
-  else if (kind === "ray") { prompt = `한 직선 위에 점이 ${n}개 있습니다. 이 점들 중 한 점에서 출발해 다른 점을 지나는 서로 다른 반직선은 모두 몇 개인가요? (같은 직선 위에서 출발점과 방향이 같으면 같은 반직선입니다.)`; answer = `${2 * (n - 1)}개`; }
-  else if (kind === "sum") { prompt = `한 직선 위에 점이 ${n}개 있습니다. 두 점으로 만드는 서로 다른 선분의 수와 서로 다른 반직선의 수의 합은 몇 개인가요?`; answer = `${n * (n - 1) / 2 + 2 * (n - 1)}개`; }
-  else { const m = n * (n - 1) / 2; prompt = `한 직선 위에 점을 몇 개 찍었더니 두 점을 끝점으로 하는 서로 다른 선분이 ${m}개였습니다. 점은 몇 개 찍었나요?`; answer = `${n}개`; }
-  return { prompt, answer, visual, model: { n, kind: difficulty <= 1 ? "seg" : kind } };
+    const q = pick([0, 1, 2]), def = ["두 점을 곧게 이은 선", "한 점에서 시작하여 한쪽으로 끝없이 늘인 곧은 선", "양쪽으로 끝없이 늘인 곧은 선"][q], nm = ["선분", "반직선", "직선"];
+    if (Math.random() < 0.5) return { prompt: `${def}을 무엇이라고 하나요?\n① 선분　② 반직선　③ 직선`, answer: `${"①②③"[q]} ${nm[q]}`, visual: null, model: { kind: "def", q } };
+    return { prompt: `${nm[q]}의 끝점은 몇 개인가요? (끝없이 늘어나는 쪽은 끝점이 없습니다)`, answer: `${[2, 1, 0][q]}개`, visual: null, model: { kind: "end", q } };
+  }
+  // 한 직선 위의 점 세 개: 반직선·선분이 같은지 가린다
+  const xs = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, 3), pos = { ㄱ: xs[0], ㄴ: xs[1], ㄷ: xs[2] };
+  const fig3 = (() => { const lo = Math.min(...xs), hi = Math.max(...xs), x = (v) => 40 + ((v - lo) / (hi - lo)) * 200; return fig(frame(280, 90, seg(P(10, 40), P(270, 40), { w: 1.6 }) + ["ㄱ", "ㄴ", "ㄷ"].map((k) => dot(P(x(pos[k]), 40)) + text(x(pos[k]), 66, k)).join(""))); })();
+  const pairs = [["ㄱ", "ㄴ", "ㄱ", "ㄷ"], ["ㄴ", "ㄱ", "ㄴ", "ㄷ"], ["ㄷ", "ㄱ", "ㄷ", "ㄴ"]], pr = pick(pairs);
+  const same = rayOf(pos, pr[0], pr[1]) === rayOf(pos, pr[2], pr[3]);
+  if (difficulty === 2) return { prompt: `직선 위에 점 ㄱ, ㄴ, ㄷ이 그림과 같이 있습니다. 반직선 ${pr[0]}${pr[1]}과 반직선 ${pr[2]}${pr[3]}은 같은 반직선인가요?\n① 같다　② 다르다`, answer: same ? "① 같다" : "② 다르다", visual: fig3, model: { kind: "ray", pos, pr } };
+  const a = pick(["선분", "반직선", "직선"]), b = pick(["ㄱㄴ", "ㄴㄱ"]);
+  return { prompt: `${a} ${b}과 ${a} ${b.split("").reverse().join("")}은 같은 도형인가요?\n① 같다　② 다르다`, answer: a === "반직선" ? "② 다르다" : "① 같다", visual: null, model: { kind: "same", a, b } };
 }, (p) => {
-  const { n, kind } = p.model, v = nums(p.answer).pop();
-  const segs = new Set(), rays = new Set();
-  for (let i = 0; i < n; i += 1) for (let j = 0; j < n; j += 1) if (i !== j) { segs.add(`${Math.min(i, j)}-${Math.max(i, j)}`); rays.add(`${i}:${Math.sign(j - i)}`); }
-  const ns = segs.size, nr = rays.size;
-  if (kind === "seg" || kind === "back") return (kind === "seg" ? ns : n) === v;
-  if (kind === "ray") return nr === v;
-  return ns + nr === v;
+  const m = p.model;
+  if (m.kind === "def") return p.answer.endsWith(["선분", "반직선", "직선"][m.q]);
+  if (m.kind === "end") return nums(p.answer)[0] === [2, 1, 0][m.q];
+  if (m.kind === "ray") return p.answer.startsWith(rayOf(m.pos, m.pr[0], m.pr[1]) === rayOf(m.pos, m.pr[2], m.pr[3]) ? "①" : "②");
+  // same: 끝점 집합과 방향으로 따진다
+  const [x, y] = m.b.split(""), pos = { [x]: 0, [y]: 1 };
+  const eq = m.a === "반직선" ? rayOf(pos, x, y) === rayOf(pos, y, x) : true;
+  return p.answer.startsWith(eq ? "①" : "②");
 }));
 
 // ── basic2:2 두 직선의 위치 관계 ──
