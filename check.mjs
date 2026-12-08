@@ -6,7 +6,6 @@ const LETEON = pathToFileURL(resolve(process.env.LETEON_DIR || new URL("../lete-
 const have = new Set();
 for (const b of ["g1", "g2", "g3", "g4", "g5", "c3", "c4g", "gp"]) { const { PROOFS } = await import(`${LETEON}fields-classic/question-bank/course2-proofs/${b}.js`); for (const p of PROOFS) have.add(`${b}/${p.id}`); }
 const used = new Set(); let bad = 0;
-for (const s of STAGES) for (const i of s.items) for (const f of (i.films || []).filter((x) => x !== i.film)) { if (!have.has(f)) { bad += 1; console.log("없는 영상:", s.id, f); } if (used.has(f)) { bad += 1; console.log("두 번 쓴 영상:", f); } used.add(f); }
 for (const s of STAGES) for (const i of s.items) if (i.film) { if (!have.has(i.film)) { bad += 1; console.log("없는 영상:", s.id, i.film); } if (used.has(i.film)) { bad += 1; console.log("두 번 쓴 영상:", i.film); } used.add(i.film); }
 // 표기 검사(원장 2026-12-08 「정확한 수학 수식 기호와 표현」): 지오메트리 Plus 글에 빗금 분수(3/4)를 쓰지 않는다
 const { PROOFS: GP } = await import(`${LETEON}fields-classic/question-bank/course2-proofs/gp.js`);

@@ -1,6 +1,6 @@
 // 이어서 공부 — 편마다 영상 → 교재 쪽 → 학습지가 한 화면에서 차례로 이어진다(원장 2026-12-08).
-import { STAGES, filmHref } from "./course.js?v=20261209f";
-import { PROBLEMS } from "./problems.js?v=20261209h";
+import { STAGES, filmHref } from "./course.js?v=20261209e";
+import { PROBLEMS } from "./problems.js?v=20261209g";
 import { NOTES } from "./note-data.js?v=20261209b";
 const $ = (id) => document.getElementById(id);
 const NAMES = { basic1: "BASIC 1", count: "COUNT", basic2: "BASIC 2", s1: "STEP 1", s2: "STEP 2", s3: "STEP 3", s4: "STEP 4", s5: "STEP 5", s6: "STEP 6" };
@@ -14,13 +14,8 @@ const LIST = STAGES.flatMap((s) => s.items.map((item, n) => {
   const key = `${s.id}:${n + 1}`, pr = PROBLEMS[key];
   const steps = [];
   // 3D는 눈으로 보는 것, 공부는 판서(개념 강의)와 필기(원장 2026-12-09 「3d는 학습보다는 눈으로 보는거고 실제는 판서 필기가 학습」)
-  // 영상이 여럿인 편(도형의 개수 구하기)은 3D 보기 → 판서를 영상마다 차례로
-  const films = item.films || (item.film ? [item.film] : []), many = films.length > 1, mark = (k) => (many ? ` ${"①②③④⑤"[k]}` : "");
-  films.forEach((f, k) => {
-    const [b, id] = f.split("/");
-    steps.push({ id: `film${k}`, label: `3D 보기${mark(k)}`, src: filmHref(f) });
-    steps.push({ id: `board${k}`, label: `판서${mark(k)}`, src: `${BOARD_BASE}proof.html?book=${b}&id=${id}&embed=1` });
-  });
+  if (item.film) steps.push({ id: "film", label: "3D 보기", src: filmHref(item.film) });
+  if (item.film) { const [b, id] = item.film.split("/"); steps.push({ id: "board", label: "판서", src: `${BOARD_BASE}proof.html?book=${b}&id=${id}&embed=1` }); }
   if (NOTES[key]) steps.push({ id: "note", label: "필기", src: `./textbook.html?k=${encodeURIComponent(key)}&embed=1` });
   if (pr && pr.types.length) steps.push({ id: "sheet", label: "학습지", src: `./sheet.html?k=${encodeURIComponent(key)}&embed=1` });
   return { key, stage: s, item, steps, name: item.title.split(" — ")[0] };
@@ -66,7 +61,7 @@ addEventListener("keydown", (ev) => { if (ev.target.closest("input,textarea")) r
 // 영상이 끝나면 저절로 다음 걸음으로 넘어간다(영상 쪽이 끝을 알려 준다)
 addEventListener("message", (ev) => {
   const d = ev.data; if (!d || d.type !== "concept-film" || d.event !== "done") return;
-  if (!LIST[at].steps[st].id.startsWith("film") || st >= LIST[at].steps.length - 1) return;
+  if (LIST[at].steps[st].id !== "film" || st >= LIST[at].steps.length - 1) return;
   const from = `${at}:${st}`; toast("다음으로 넘어가요");
   setTimeout(() => { if (`${at}:${st}` === from) $("lnNext").click(); }, 1400);
 });
