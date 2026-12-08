@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="./guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>필기하며 정리 · Geometry Plus</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./note.css?v=20261208b">
+</head>
+<body>
+<header class="nt-bar"><a id="back" href="./index.html">← 돌아가기</a><b id="ttl">필기하며 정리</b><span class="nt-count" id="count"></span></header>
+<main class="nt-main">
+  <section class="nt-paper" id="paper" aria-label="공책">
+    <canvas id="guide" width="1280" height="960"></canvas>
+    <canvas id="ink" width="1280" height="960"></canvas>
+    <div class="nt-lines" id="lines" hidden></div>
+  </section>
+  <aside class="nt-side">
+    <p class="nt-kicker">이제 필기하며 정리해 볼까요?</p>
+    <p class="nt-say" id="say"></p>
+    <p class="nt-hint" id="hint"></p>
+    <p class="nt-fb" id="fb" role="status"></p>
+    <div class="nt-tools" role="toolbar" aria-label="연필 도구">
+      <button type="button" id="tPen" class="is-on">연필</button><button type="button" id="tEraser">지우개</button><button type="button" id="tUndo">되돌리기</button><button type="button" id="tClear">이 단계 지우기</button>
+    </div>
+    <div class="nt-nav"><button type="button" id="prev">‹ 앞으로</button><button type="button" id="peek" hidden>예시 보기</button><button type="button" id="next" class="is-main">다음 ›</button></div>
+  </aside>
+</main>
+<script type="module" src="./note.js?v=20261208b"></script>
+</body>
+</html>
