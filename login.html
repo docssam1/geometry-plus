@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="./guard.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>로그인 · Geometry Plus</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="./fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./login.css?v=1">
+</head>
+<body>
+<main class="lg">
+  <a class="lg-brand" href="./index.html"><span class="lg-mark">G<em>+</em></span><b>Geometry Plus</b></a>
+  <h1>로그인</h1>
+  <p class="lg-sub">이메일로 인증번호를 받아 들어와요. 무료예요.</p>
+  <form id="f1" class="lg-form" novalidate>
+    <label>이메일<input id="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required></label>
+    <label class="lg-agree"><input id="agree" type="checkbox"><span>개인정보 수집·이용에 동의해요. <button type="button" id="why" class="lg-link">내용 보기</button></span></label>
+    <p class="lg-why" id="whyText" hidden>수집 항목: 이메일 주소. 이용 목적: 로그인 확인, 이용자 수 집계, 문의 응대. 보유 기간: 탈퇴를 요청할 때까지. 탈퇴·삭제는 카카오톡 상담으로 요청할 수 있어요.</p>
+    <button class="lg-btn" id="send" type="submit">인증번호 받기</button>
+  </form>
+  <form id="f2" class="lg-form" hidden novalidate>
+    <label>메일로 받은 인증번호<input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" spellcheck="false"></label>
+    <button class="lg-btn" id="verify" type="submit">확인하고 들어가기</button>
+    <button class="lg-ghost" id="again" type="button">이메일 다시 입력</button>
+  </form>
+  <p class="lg-msg" id="msg" role="status"></p>
+</main>
+<a class="kakao-fab" href="https://open.kakao.com/me/gfield" target="_blank" rel="noopener">카카오톡 상담문의</a>
+<script type="module" src="./login.js?v=1"></script>
+</body>
+</html>

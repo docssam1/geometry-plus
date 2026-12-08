@@ -1,0 +1,23 @@
+@font-face { font-family: "Pretendard"; src: url("./fonts/pretendard-var.woff2") format("woff2"); font-weight: 45 920; font-display: swap; }
+:root { --ink: #1a1a1a; --dim: #6f6f6f; --line: #e3e7ef; --blue: #2a5ab0; --blue-d: #1b3a78; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #f7f7f7; color: var(--ink); font-family: "Pretendard", system-ui, sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+.lg { max-width: 420px; margin: 0 auto; padding: 56px 20px 90px; }
+.lg-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; margin-bottom: 36px; }
+.lg-mark { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 11px; background: #111; color: #fff; font-weight: 900; }
+.lg-mark em { font-style: normal; color: #f08a24; }
+h1 { margin: 0; font-size: 30px; letter-spacing: -.04em; }
+.lg-sub { margin: 8px 0 24px; color: var(--dim); }
+.lg-form { display: grid; gap: 14px; padding: 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 14px 30px -24px rgba(0,0,0,.4); }
+.lg-form[hidden] { display: none; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+input[type=email], input[inputmode=numeric] { font: 500 17px "Pretendard", sans-serif; padding: 13px 14px; border: 1px solid #cfd6e4; border-radius: 12px; }
+input:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+.lg-agree { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13.5px; }
+.lg-link { border: 0; background: none; color: var(--blue); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.lg-why { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--dim); }
+.lg-btn { font: 700 16px "Pretendard", sans-serif; padding: 14px; border: 0; border-radius: 12px; background: var(--blue); color: #fff; cursor: pointer; }
+.lg-btn:disabled { opacity: .5; cursor: default; }
+.lg-ghost { border: 0; background: none; color: var(--dim); cursor: pointer; font: 600 14px "Pretendard", sans-serif; }
+.lg-msg { min-height: 22px; margin: 14px 4px 0; font-size: 14px; color: #c2452d; }
+.kakao-fab { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 12px 18px; border-radius: 99px; background: #fee500; color: #191919; font: 700 14px "Pretendard", sans-serif; text-decoration: none; box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); }

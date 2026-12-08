@@ -2,7 +2,9 @@
 import { STAGES, filmHref } from "./course.js?v=20261209b";
 import { PROBLEMS } from "./problems.js?v=20261208u";
 import { NOTES } from "./note-data.js?v=20261208m";
+import { refresh } from "./auth.js?v=1";
 const $ = (id) => document.getElementById(id);
+refresh().then((s) => { if (!s) location.replace(`./login.html?next=${encodeURIComponent("learn.html" + location.hash)}`); });
 const NAMES = { basic1: "BASIC 1", count: "COUNT", basic2: "BASIC 2", s1: "STEP 1", s2: "STEP 2", s3: "STEP 3", s4: "STEP 4", s5: "STEP 5", s6: "STEP 6" };
 const LS = "gp.progress.v1";
 const load = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch { return {}; } };
