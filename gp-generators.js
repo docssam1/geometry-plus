@@ -962,3 +962,357 @@ add(T("gp-inscribed-polygon", "원에 내접하는 정육각형(한 변 = 반지
   return close(shoelace(sq), p.model.area, 1e-9) && close(dist(O0(sq), sq[0]), v, 1e-9);
 }));
 function O0(sq) { return P((sq[0].x + sq[2].x) / 2, (sq[0].y + sq[2].y) / 2); }
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// 새 편 4개(원장 2026-12-09): s2:1 작도란 · s2:7 삼각형이 하나로 정해지는 조건 · s2:15 작도할 수 없는 각 · s2:16 삼각형의 합동 조건과 대응 순서.
+// 작도 그림을 그리게 하지 않는다 — 개념을 보기로 고르거나, 값·개수를 구한다. 답은 모형(좌표·집합)에서 따로 다시 계산해 verify 한다.
+const NO5 = "①②③④⑤";
+const dec = (v) => String(Math.round(v * 1000) / 1000);
+const optLines = (texts, inline) => texts.map((t, i) => `${NO5[i]} ${t}`).join(inline ? "　" : "\n");
+// 정답 하나 + 오답을 섞어 n개 보기 → { opts: [{ t, ok }], no }
+function mc(correct, wrongs, n) { const opts = shuffle([{ t: correct, ok: true }, ...shuffle(wrongs).slice(0, n - 1).map((t) => ({ t, ok: false }))]); return { opts, no: opts.findIndex((o) => o.ok) }; }
+const ansOf = (no, t) => (String(t).length <= 26 ? `${NO5[no]} ${t}` : NO5[no]);
+const mcProblem = (head, m, inline, model, visual = null) => ({ prompt: `${head}\n${optLines(m.opts.map((o) => o.t), inline)}`, answer: ansOf(m.no, m.opts[m.no].t), visual, model });
+// 「옳은 것을 모두 고르기」: 문장마다 (가)(나)… 를 붙이고, 보기는 그 번호들의 묶음. 정답 묶음은 하나
+function subsetChoice(n, truth) {
+  const key = (s) => [...s].sort((a, b) => a - b).join(","), name = (s) => [...s].sort((a, b) => a - b).map((i) => `(${KO[i]})`).join(", ");
+  const seen = new Set([key(truth)]), wrong = [];
+  const consider = (s) => { if (s.size && !seen.has(key(s))) { seen.add(key(s)); wrong.push(s); } };
+  for (const i of shuffle([...Array(n).keys()])) { const s = new Set(truth); if (s.has(i)) s.delete(i); else s.add(i); consider(s); }
+  for (let t = 0; t < 40 && wrong.length < 6; t += 1) consider(new Set([...Array(n).keys()].filter(() => Math.random() < 0.5)));
+  const opts = shuffle([truth, ...wrong.slice(0, 3)]);
+  return { opts, no: opts.findIndex((s) => s === truth), names: opts.map(name), name };
+}
+const labelsOfAnswer = (ans) => new Set([...String(ans).matchAll(/\((.)\)/g)].map((m) => KO.indexOf(m[1])));
+const sameSet = (a, b) => a.size === b.size && [...a].every((v) => b.has(v));
+
+// ── s2:1 작도란 — 눈금 없는 자와 컴퍼스가 하는 일 ──
+const TOOL_DO = {
+  ruler: ["두 점을 곧게 이어 선분을 긋는다", "두 점을 지나는 직선을 긋는다", "선분을 양쪽으로 길게 늘여 직선을 긋는다"],
+  compass: ["한 점을 중심으로 원이나 호를 그린다", "선분의 양 끝에 맞춰 벌려 같은 길이를 다른 곳에 옮긴다", "한 점에서 같은 거리에 있는 점을 표시한다"]
+};
+const TOOL_NOT = ["자의 눈금을 읽어 선분의 길이를 잰다", "각도기로 각의 크기를 잰다", "각도기로 원하는 크기의 각을 그린다", "삼각자의 직각을 이용해 수선을 긋는다"];
+const CONSTRUCT_YES = ["눈금 없는 자와 컴퍼스만 써서 선분 ㄱㄴ과 길이가 같은 선분을 그린다", "눈금 없는 자로 두 점 ㅇ, ㅈ을 지나는 직선을 긋는다", "컴퍼스로 점 ㅇ을 중심으로 하는 원을 그린다", "컴퍼스로 선분 ㄱㄴ의 길이를 옮겨 직선 위에 점 ㄷ을 잡는다", "눈금 없는 자와 컴퍼스만 써서 각의 이등분선을 긋는다"];
+const CONSTRUCT_NO = [() => `자의 눈금을 읽어 ${rnd(3, 9)} cm인 선분을 긋는다`, () => `각도기로 ${pick([30, 40, 50, 70, 80])}°인 각을 그린다`, () => "삼각자의 직각을 이용해 수선을 긋는다", () => "자의 눈금으로 선분 ㄱㄴ의 길이를 재어 같은 길이의 선분을 그린다", () => "각도기로 ∠ㄱㅇㄴ의 크기를 재어 같은 크기의 각을 그린다"];
+const usesOtherTool = (t) => /각도기|삼각자|눈금을|눈금으로/.test(t);   // 자·컴퍼스 밖의 도구나 눈금을 쓰면 작도가 아니다
+const TOOL_TASKS = [["두 점을 지나는 직선을 긋는다", "눈금 없는 자"], ["두 점을 곧게 이어 선분을 긋는다", "눈금 없는 자"], ["점 ㅇ을 중심으로 하는 원을 그린다", "컴퍼스"], ["선분의 길이를 다른 곳에 똑같이 옮긴다", "컴퍼스"]];
+const toolOfTask = (t) => (/원|옮/.test(t) ? "컴퍼스" : "눈금 없는 자");
+// 원 위의 점들: 중심 ㅇ, 점마다 반지름 표시. chord=[i, j, 글자]면 현도 긋고 길이를 단다
+function circleSpokes(r, degs, names, { label, chord, W = 250, H = 215 } = {}) {
+  const O = P(0, 0), pts = degs.map((d) => polar(O, r, d)), m = fit([P(-r, -r), P(r, r)], W, H, { pad: 32 }), q = pts.map(m), o = m(O);
+  let body = circ(o, r * m.s, { w: 1.7 }) + q.map((p) => seg(o, p, { w: 1.6 }) + tick(o, p)).join("") + dot(o, 3) + dirName(o, "ㅇ", 0.3, 1, 13) + q.map((p, i) => dot(p, 2.6) + nameAt(p, names[i], o, 13)).join("");
+  if (label) { const others = q.slice(1), c = others.length ? P(others.reduce((s, p) => s + p.x, 0) / others.length, others.reduce((s, p) => s + p.y, 0) / others.length) : o; body += dimOut(o, q[0], c, label, 12); }
+  if (chord) body += seg(q[chord[0]], q[chord[1]], { w: 1.8 }) + dimOut(q[chord[0]], q[chord[1]], o, chord[2], 13);
+  return frame(W, H, body);
+}
+// 직선 위의 점 ㄱ을 중심으로 컴퍼스를 선분 ㅁㅂ(a cm)만큼 벌려 양쪽에 호를 그어 점 ㄷ, ㄹ을 잡은 그림
+function armsFigure(a, refLabel, spanLabel) {
+  const W = 310, H = 165, u = Math.min(17, 190 / (2 * a)), cx = 155, Y = 118, L = P(cx - a * u, Y), R = P(cx + a * u, Y), C = P(cx, Y);
+  let body = seg(P(12, Y), P(298, Y), { w: 1.6 }) + arcAt(C, a * u, 0, 26, { w: 1.4, c: "#6b6354" }) + arcAt(C, a * u, 180, 26, { w: 1.4, c: "#6b6354" });
+  body += seg(P(14, 30), P(14 + a * u, 30), { w: 2.4 }) + dot(P(14, 30), 2.8) + dot(P(14 + a * u, 30), 2.8) + text(6, 18, "ㅁ", { size: 13 }) + text(14 + a * u + 8, 18, "ㅂ", { size: 13 }) + text(14 + a * u / 2, 45, refLabel, { size: 12.5, weight: 500 });
+  body += dot(L, 3) + dot(R, 3) + dot(C, 3.2) + text(L.x, Y + 17, "ㄷ", { size: 14 }) + text(C.x, Y + 17, "ㄱ", { size: 14 }) + text(R.x, Y + 17, "ㄹ", { size: 14 }) + dimArc(L, R, -17, spanLabel);
+  return frame(W, H, body);
+}
+add(T("gp-construct-tools", "작도 — 눈금 없는 자와 컴퍼스가 하는 일, 같은 거리의 점", "작도 결과", ({ difficulty = 2 }) => {
+  if (difficulty <= 1) {
+    if (Math.random() < 0.5) {
+      const tool = pick(["ruler", "compass"]), other = tool === "ruler" ? "compass" : "ruler", name = tool === "ruler" ? "눈금 없는 자" : "컴퍼스";
+      const good = pick(TOOL_DO[tool]), m = mc(good, [pick(TOOL_DO[other]), pick(TOOL_NOT)], 3);
+      return mcProblem(`작도에서 ${name}로 할 수 있는 일은 어느 것인가요?`, m, false, { kind: "tool", tool, opts: m.opts.map((o) => o.t), no: m.no });
+    }
+    const [task, tool] = pick(TOOL_TASKS), m = mc(tool, ["눈금 없는 자", "컴퍼스", "각도기"].filter((t) => t !== tool), 3);
+    return mcProblem(`작도에서 「${task}」 일은 어느 도구로 하나요?`, m, true, { kind: "task", task, tool, opts: m.opts.map((o) => o.t), no: m.no });
+  }
+  if (difficulty === 2) {
+    if (Math.random() < 0.55) {
+      const ask = pick(["yes", "no"]), yes = shuffle(CONSTRUCT_YES).slice(0, ask === "yes" ? 1 : 3), no = shuffle(CONSTRUCT_NO).slice(0, ask === "yes" ? 3 : 1).map((f) => f());
+      const texts = [...yes, ...no], want = ask === "yes" ? yes[0] : no[0], m = { opts: shuffle(texts).map((t) => ({ t, ok: t === want })), no: 0 }; m.no = m.opts.findIndex((o) => o.ok);
+      return mcProblem(ask === "yes" ? "다음 중 작도에 해당하는 것은 어느 것인가요?" : "다음 중 작도가 아닌 것은 어느 것인가요?", m, false, { kind: "yesno", ask, opts: m.opts.map((o) => o.t), no: m.no });
+    }
+    const n = rnd(3, 5), a = rnd(3, 9), degs = (() => { for (;;) { const d = Array.from({ length: n }, () => rnd(0, 359)).sort((x, y) => x - y); if (d.every((v, i) => (i < n - 1 ? d[i + 1] - v : d[0] + 360 - v) >= 50)) return d; } })();
+    const names = ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ"].slice(0, n), list = names.map((s) => `ㅇ${s}`).join(", ");
+    return { prompt: `점 ㅇ을 중심으로 컴퍼스를 ${a} cm만큼 벌려 원을 그리고, 이 원 위에 점 ${names.join(", ")}을 잡았습니다. 선분 ${list}의 길이를 모두 더하면 몇 cm인가요?`, answer: `${n * a}cm`, visual: fig(circleSpokes(a, degs, names, { label: `${a}cm` })), model: { kind: "spokes", n, a, degs } };
+  }
+  if (Math.random() < 0.5) {
+    const r = rnd(5, 13), c = rnd(Math.ceil(r * 0.8), Math.min(2 * r - 1, Math.floor(r * 1.9))), th = 2 * Math.asin(c / (2 * r)) / RAD, top = rnd(40, 140);
+    const degs = [top, 270 - th / 2, 270 + th / 2];
+    return { prompt: `점 ㅇ을 중심으로 컴퍼스를 선분 ㅇㄱ(${r} cm)의 길이만큼 벌려 원을 그리고, 원 위에 두 점 ㄴ, ㄷ을 잡았더니 선분 ㄴㄷ의 길이가 ${c} cm였습니다. 삼각형 ㅇㄴㄷ의 둘레는 몇 cm인가요?`, answer: `${2 * r + c}cm`, visual: fig(circleSpokes(r, degs, ["ㄱ", "ㄴ", "ㄷ"], { label: `${r}cm`, chord: [1, 2, `${c}cm`], H: 225 })), model: { kind: "tri", r, c, degs } };
+  }
+  const a = rnd(3, 9), ask = pick(["len", "open"]);
+  if (ask === "len") return { prompt: `컴퍼스를 선분 ㅁㅂ(${a} cm)의 길이만큼 벌려 직선 위의 점 ㄱ에 침을 꽂고 양쪽으로 호를 그려, 직선과 만나는 점을 ㄷ, ㄹ이라 했습니다. 선분 ㄷㄹ의 길이는 몇 cm인가요?`, answer: `${2 * a}cm`, visual: fig(armsFigure(a, `${a}cm`, "?")), model: { kind: "arms", a, ask } };
+  return { prompt: `컴퍼스의 침을 직선 위의 점 ㄱ에 꽂고 양쪽으로 호를 그려, 직선과 만나는 점을 ㄷ, ㄹ이라 했더니 선분 ㄷㄹ의 길이가 ${2 * a} cm였습니다. 이때 컴퍼스를 벌린 길이(선분 ㅁㅂ)는 몇 cm인가요?`, answer: `${a}cm`, visual: fig(armsFigure(a, "?", `${2 * a}cm`)), model: { kind: "arms", a, ask } };
+}, (p) => {
+  const m = p.model;
+  if (m.kind === "tool") { const good = m.opts.filter((t) => TOOL_DO[m.tool].includes(t)); return good.length === 1 && m.opts[m.no] === good[0] && p.answer.startsWith(NO5[m.no]); }
+  if (m.kind === "task") return m.opts.filter((t) => t === toolOfTask(m.task)).length === 1 && m.opts[m.no] === toolOfTask(m.task) && m.opts[m.no] === m.tool && m.opts.includes("각도기");
+  if (m.kind === "yesno") { const isCon = (t) => !usesOtherTool(t), good = m.ask === "yes" ? m.opts.filter(isCon) : m.opts.filter((t) => !isCon(t)); return good.length === 1 && m.opts[m.no] === good[0] && p.answer.startsWith(NO5[m.no]); }
+  if (m.kind === "spokes") { const O = P(0, 0), pts = m.degs.map((d) => polar(O, m.a, d)); return pts.every((q) => close(dist(O, q), m.a, 1e-9)) && close(pts.reduce((s, q) => s + dist(O, q), 0), nums(p.answer)[0], 1e-9); }
+  if (m.kind === "tri") { const O = P(0, 0), A = polar(O, m.r, m.degs[0]), B = polar(O, m.r, m.degs[1]), C = polar(O, m.r, m.degs[2]); return close(dist(B, C), m.c, 1e-6) && close(dist(A, O), m.r, 1e-9) && close(dist(O, B) + dist(O, C) + dist(B, C), nums(p.answer)[0], 1e-6); }
+  // arms: 점 ㄱ에서 같은 거리 a 인 직선 위의 두 점
+  const G = P(0, 0), D = P(-m.a, 0), Rr = P(m.a, 0); return close(dist(G, D), dist(G, Rr), 1e-9) && close(dist(D, Rr), 2 * m.a, 1e-9) && close(m.ask === "len" ? dist(D, Rr) : dist(G, Rr), nums(p.answer)[0], 1e-9);
+}));
+
+// ── 삼각형이 하나로 정해지는지: 조건으로 만들 수 있는 서로 다른(합동이 아닌) 삼각형을 좌표로 직접 만들어 센다 ──
+// 꼭짓점 0·1·2(ㄱㄴㄷ), 변 i = 꼭짓점 i와 i+1 사이, 각 i = 꼭짓점 i 의 각. items: ["s", 변 번호, 길이] · ["a", 꼭짓점 번호, 도]
+const VN = ["ㄱ", "ㄴ", "ㄷ"];
+const sideNm = (i) => VN[i] + VN[(i + 1) % 3];
+const angNm = (i) => `∠${VN[(i + 2) % 3]}${VN[i]}${VN[(i + 1) % 3]}`;
+const itemText = ([t, i, v]) => (t === "s" ? `변 ${sideNm(i)} = ${v} cm` : `${angNm(i)} = ${v}°`);
+function solveTri(items) {
+  const S = {}, A = {}; items.forEach(([t, i, v]) => { (t === "s" ? S : A)[i] = v; });
+  const sk = Object.keys(S).map(Number), ak = Object.keys(A).map(Number), none = { tris: [], many: false }, many = { tris: [], many: true };
+  const asa = (i, l, a0, a1) => { if (a0 + a1 >= 180 - 1e-9 || a0 <= 0 || a1 <= 0) return null; const sn = Math.sin((a0 + a1) * RAD), T = []; T[i] = P(0, 0); T[(i + 1) % 3] = P(l, 0); T[(i + 2) % 3] = P(l * Math.sin(a1 * RAD) * Math.cos(a0 * RAD) / sn, l * Math.sin(a0 * RAD) * Math.sin(a1 * RAD) / sn); return T; };
+  if (sk.length + ak.length < 3) return many;
+  if (sk.length === 3) {
+    const [l0, l1, l2] = [S[0], S[1], S[2]];
+    if (!(l0 + l1 > l2 + 1e-9 && l1 + l2 > l0 + 1e-9 && l2 + l0 > l1 + 1e-9)) return none;
+    const x = (l0 * l0 + l2 * l2 - l1 * l1) / (2 * l0);
+    return { tris: [[P(0, 0), P(l0, 0), P(x, Math.sqrt(l2 * l2 - x * x))]], many: false };
+  }
+  if (ak.length === 3) { if (!close(A[0] + A[1] + A[2], 180, 1e-9)) return none; const T = asa(0, 5, A[0], A[1]); return { tris: [T, T.map((p) => P(p.x * 1.7, p.y * 1.7))], many: true }; }
+  if (sk.length === 2 && ak.length === 1) {
+    const k = ak[0], [i, j] = sk, com = [i, (i + 1) % 3].find((v) => v === j || v === (j + 1) % 3);
+    if (k === com) { const T = []; T[k] = P(0, 0); T[(k + 1) % 3] = P(S[k], 0); T[(k + 2) % 3] = polar(P(0, 0), S[(k + 2) % 3], A[k]); return { tris: [T], many: false }; }
+    // 두 변과 끼인각이 아닌 각: 각 k 에 붙은 변 b 와 마주 보는 변 a 로 만든다
+    const adjIsK = S[k] != null, b = adjIsK ? S[k] : S[(k + 2) % 3], m = adjIsK ? (k + 1) % 3 : (k + 2) % 3, n = adjIsK ? (k + 2) % 3 : (k + 1) % 3, a = S[(k + 1) % 3], Bp = polar(P(0, 0), b, A[k]), disc = a * a - Bp.y * Bp.y;
+    if (disc < -1e-9 || Math.sin(A[k] * RAD) < 1e-9) return none;
+    const roots = disc < 1e-9 ? [Bp.x] : [Bp.x - Math.sqrt(disc), Bp.x + Math.sqrt(disc)], tris = [];
+    for (const x of roots) if (x > 1e-9) { const T = []; T[k] = P(0, 0); T[m] = Bp; T[n] = P(x, 0); tris.push(T); }
+    return { tris, many: false };
+  }
+  if (sk.length === 1 && ak.length === 2) {
+    const i = sk[0], third = 180 - A[ak[0]] - A[ak[1]], ang = { ...A }; ang[[0, 1, 2].find((v) => !ak.includes(v))] = third;
+    if (third <= 1e-9) return none;
+    const T = asa(i, S[i], ang[i], ang[(i + 1) % 3]); return T ? { tris: [T], many: false } : none;
+  }
+  return many;
+}
+// 같다(주어졌다)고 한 요소들의 묶음이 어떤 합동·결정 조건인지 — 변 i = 꼭짓점 i·i+1 사이, 각 i = 꼭짓점 i
+function classifyEq(eq) {
+  const s = eq.filter((e) => e[0] === "s").map((e) => e[1]), a = eq.filter((e) => e[0] === "a").map((e) => e[1]);
+  if (s.length === 3 && !a.length) return "SSS";
+  if (s.length === 2 && a.length === 1) { const [i, j] = s, com = [i, (i + 1) % 3].find((v) => v === j || v === (j + 1) % 3); return a[0] === com ? "SAS" : "SSA"; }
+  if (s.length === 1 && a.length === 2) { const ends = [s[0], (s[0] + 1) % 3]; return a.every((v) => ends.includes(v)) ? "ASA" : "AAS"; }
+  if (a.length === 3 && !s.length) return "AAA";
+  return "?";
+}
+const tcount = (items) => { const r = solveTri(items); return r.many ? Infinity : r.tris.length; };
+const SINS = [30, 40, 50, 60, 70, 80, 100, 110, 120], AAA3 = [[40, 60, 80], [30, 50, 100], [35, 55, 90], [45, 55, 80], [50, 60, 70], [25, 65, 90], [35, 65, 80]];
+const STMT = {
+  sss: () => { for (;;) { const a = rnd(3, 9), b = rnd(3, 9), c = rnd(Math.abs(a - b) + 1, a + b - 1); if (c >= 2) return shuffle([a, b, c]).map((v, i) => ["s", i, v]); } },
+  sss0: () => { const a = rnd(3, 8), b = rnd(3, 8), c = a + b + pick([0, 0, 1, 2]); return shuffle([a, b, c]).map((v, i) => ["s", i, v]); },
+  sas: () => { const r = rnd(0, 2); return shuffle([["s", r, rnd(3, 10)], ["s", (r + 1) % 3, rnd(3, 10)], ["a", (r + 1) % 3, pick(SINS)]]); },
+  asa: () => { const r = rnd(0, 2); return shuffle([["a", r, pick([40, 50, 60, 70, 80])], ["s", r, rnd(4, 10)], ["a", (r + 1) % 3, pick([30, 40, 50, 60, 70])]]); },
+  aaa: () => shuffle(pick(AAA3)).map((v, i) => ["a", i, v]),
+  ssa: () => { for (let t = 0; t < 40; t += 1) { const r = rnd(0, 2), b = rnd(5, 12), A = rnd(25, 55), lo = b * Math.sin(A * RAD), a = rnd(Math.ceil(lo + 0.06), b - 1); if (a > lo + 0.06 && a < b) return [["s", r, b], ["s", (r + 1) % 3, a], ["a", r, A]]; } return null; },
+  under: () => { const t = rnd(0, 3), r = rnd(0, 2); return t === 0 ? [["s", r, rnd(3, 10)], ["a", rnd(0, 2), pick(SINS)]] : t === 1 ? [["s", r, rnd(3, 10)], ["s", (r + 1) % 3, rnd(3, 10)]] : t === 2 ? [["a", 0, pick([40, 50, 60])], ["a", 1, pick([50, 60, 70])]] : [["s", r, rnd(3, 10)]]; }
+};
+const stmtOf = (kind) => { for (let t = 0; t < 20; t += 1) { const v = STMT[kind](); if (v) return v; } return null; };
+add(T("gp-determine-triangle", "삼각형이 하나로 정해지는 조건 — SSS·SAS·ASA와 정해지지 않는 경우", "작도 결과", ({ difficulty = 2 }) => {
+  const head = "삼각형 ㄱㄴㄷ에서";
+  if (difficulty <= 1) {
+    const good = pick(["sss", "sas", "asa"]), wr = shuffle(["aaa", "ssa", "sss0", "under"]).slice(0, 2), stmts = [good, ...wr].map(stmtOf);
+    if (stmts.some((s) => !s)) return null;
+    const m = { opts: shuffle(stmts.map((s, i) => ({ s, ok: i === 0, t: s.map(itemText).join(", ") }))), no: 0 }; m.no = m.opts.findIndex((o) => o.ok);
+    return { prompt: `${head} 다음과 같은 조건이 주어졌습니다. 삼각형이 하나로 정해지는 것은 어느 것인가요?\n${optLines(m.opts.map((o) => o.t))}`, answer: NO5[m.no], visual: null, model: { kind: "one", opts: m.opts.map((o) => o.s), no: m.no } };
+  }
+  if (difficulty === 2) {
+    const k = rnd(1, 3), kinds = [...shuffle(["sss", "sas", "asa"]).slice(0, k), ...shuffle(["aaa", "ssa", "sss0", "under"]).slice(0, 4 - k)], stmts = shuffle(kinds).map(stmtOf);
+    if (stmts.some((s) => !s)) return null;
+    const truth = new Set(stmts.map((s, i) => { const c = classifyEq(s); return (c === "SSS" && tcount(s) === 1) || c === "SAS" || c === "ASA" ? i : -1; }).filter((i) => i >= 0));
+    if (!truth.size) return null;
+    const ch = subsetChoice(4, truth), lines = stmts.map((s, i) => `(${KO[i]}) ${s.map(itemText).join(", ")}`).join("\n");
+    return { prompt: `${head} 다음 (가)~(라)의 조건이 각각 주어졌을 때, 삼각형이 하나로 정해지는 것을 모두 고르세요.\n${lines}\n${optLines(ch.names, true)}`, answer: `${NO5[ch.no]} ${ch.names[ch.no]}`, visual: null, model: { kind: "multi", stmts, no: ch.no, names: ch.names } };
+  }
+  if (Math.random() < 0.5) {
+    const a = rnd(3, 9), b = rnd(3, 9), r = rnd(0, 2), cnt = 2 * Math.min(a, b) - 1;
+    return { prompt: `${head} 변 ${sideNm(r)} = ${a} cm, 변 ${sideNm((r + 1) % 3)} = ${b} cm이고, 나머지 한 변 ${sideNm((r + 2) % 3)}의 길이는 자연수(cm)입니다. 세 변의 길이로 삼각형이 하나로 정해지는 경우는 모두 몇 가지인가요?`, answer: `${cnt}가지`, visual: null, model: { kind: "third", a, b, r } };
+  }
+  const items = (() => { for (let t = 0; t < 30; t += 1) { const r = rnd(0, 2), b = rnd(5, 12), obtuse = Math.random() < 0.25, A = obtuse ? pick([110, 120, 130]) : rnd(25, 70), a = rnd(3, 14), lo = b * Math.sin(A * RAD); if (Math.abs(a - lo) < 0.05) continue; return { r, b, A, a, items: [["s", r, b], ["s", (r + 1) % 3, a], ["a", r, A]] }; } return null; })();
+  if (!items) return null;
+  const { b, A, a } = items, lo = b * Math.sin(A * RAD), cnt = A < 90 ? (a >= b ? 1 : a > lo ? 2 : 0) : (a > b ? 1 : 0);
+  return { prompt: `${head} ${items.items.map(itemText).join(", ")}입니다. (${angNm(items.r)}은 두 변 ${sideNm(items.r)}, ${sideNm((items.r + 1) % 3)}의 끼인각이 아닙니다.) 이 조건에 맞게 그릴 수 있는 삼각형은 모양이 서로 다른 것이 모두 몇 가지인가요?`, answer: cnt === 0 ? "0가지(그릴 수 없다)" : `${cnt}가지`, visual: null, model: { kind: "ssa", items: items.items } };
+}, (p) => {
+  const m = p.model;
+  if (m.kind === "one") return m.opts.filter((s) => tcount(s) === 1).length === 1 && tcount(m.opts[m.no]) === 1 && p.answer.startsWith(NO5[m.no]);
+  if (m.kind === "multi") { const want = new Set(m.stmts.map((s, i) => (tcount(s) === 1 ? i : -1)).filter((i) => i >= 0)); return want.size > 0 && sameSet(labelsOfAnswer(p.answer), want) && p.answer.startsWith(NO5[m.no]) && m.names.filter((n) => sameSet(labelsOfAnswer(n), want)).length === 1; }
+  if (m.kind === "third") { let n = 0; for (let c = 1; c <= 60; c += 1) { const it = [["s", m.r, m.a], ["s", (m.r + 1) % 3, m.b], ["s", (m.r + 2) % 3, c]]; if (tcount(it) === 1) n += 1; } return n === nums(p.answer)[0]; }
+  return tcount(m.items) === nums(p.answer)[0];
+}));
+
+// ── s2:15 작도할 수 없는 각 ──
+// 60°와 90°에서 시작해 「이등분 · 더하기 · 빼기」를 되풀이해 만들 수 있는 각(0° 초과 180° 이하)과, 그 각을 만드는 데 든 걸음 수
+function reachableAngles(rounds = 4) {
+  const best = new Map([[60, 0], [90, 0]]);
+  for (let r = 1; r <= rounds; r += 1) {
+    const all = [...best.keys()], put = (v) => { v = Math.round(v * 1000) / 1000; if (v > 0 && v <= 180 && !best.has(v)) best.set(v, r); };
+    for (const x of all) { put(x / 2); for (const y of all) { put(x + y); put(Math.abs(x - y)); } }
+  }
+  return best;
+}
+const REACH = reachableAngles(4);
+// 정수 도 중 작도할 수 있는 각은 3°의 배수뿐(알려진 사실) — 3의 배수가 아닌 정수 도는 작도할 수 없다
+const CAN_ANG = [...REACH.keys()].filter((v) => Number.isInteger(v) && v % 15 === 0 && v !== 180);
+const CANNOT_ANG = [10, 20, 40, 50, 70, 80, 100, 110, 130, 140, 160, 170];
+const halfText = (b, k) => (k === 0 ? `${b}°인 각` : `${b}°를 ${k === 1 ? "한" : "두"} 번 이등분한 각`);
+add(T("gp-constructible-angle", "작도할 수 있는 각(60°·90°의 이등분·합·차)과 작도할 수 없는 각", "작도 결과", ({ difficulty = 2 }) => {
+  if (difficulty <= 1) {
+    if (Math.random() < 0.5) {
+      const good = pick(CAN_ANG.filter((v) => v !== 60 && v !== 90)), m = mc(`${good}°`, shuffle(CANNOT_ANG).slice(0, 3).map((v) => `${v}°`), 4);
+      return mcProblem("눈금 없는 자와 컴퍼스로 60°와 90°를 작도할 수 있습니다. 이 각들을 이등분하거나 더하거나 빼서 만들 수 있는 각은 어느 것인가요?", m, true, { kind: "pick", ask: "yes", opts: m.opts.map((o) => parseInt(o.t, 10)), no: m.no });
+    }
+    const b = pick([60, 90, 120]), t = b / 2;
+    return { prompt: `눈금 없는 자와 컴퍼스로 ${b}°인 각을 이등분했습니다. 이등분선이 만든 각 하나는 몇 도인가요?`, answer: `${dec(t)}°`, visual: null, model: { kind: "half", b, n: 1 } };
+  }
+  if (difficulty === 2) {
+    if (Math.random() < 0.5) {
+      const bad = pick(CANNOT_ANG), m = mc(`${bad}°`, shuffle(CAN_ANG.filter((v) => v !== 180)).slice(0, 3).map((v) => `${v}°`), 4);
+      return mcProblem("60°와 90°에서 시작해 이등분하거나 더하거나 빼서 만들 수 없는 각은 어느 것인가요? (20°처럼 60°의 삼등분이 필요한 각은 작도할 수 없습니다.)", m, true, { kind: "pick", ask: "no", opts: m.opts.map((o) => parseInt(o.t, 10)), no: m.no });
+    }
+    const b = pick([60, 90, 120]), n = b === 90 ? rnd(1, 3) : rnd(1, 3), t = b / 2 ** n;
+    return { prompt: `${b}°인 각을 이등분하고, 얻은 각 하나를 다시 이등분하는 일을 되풀이합니다. 이등분을 모두 ${n}번 했을 때 마지막으로 얻은 각은 몇 도인가요?`, answer: `${dec(t)}°`, visual: null, model: { kind: "half", b, n } };
+  }
+  const roll = Math.random();
+  if (roll < 0.4) {
+    for (let t = 0; t < 40; t += 1) {
+      const b1 = pick([60, 90]), b2 = pick([60, 90]), k1 = rnd(0, 2), k2 = rnd(0, 2), plus = Math.random() < 0.55, p = b1 / 2 ** k1, q = b2 / 2 ** k2;
+      if (p === q && !plus) continue;
+      const r = plus ? p + q : Math.abs(p - q); if (r <= 0 || r > 180) continue;
+      const bigFirst = p >= q, big = bigFirst ? halfText(b1, k1) : halfText(b2, k2), small = bigFirst ? halfText(b2, k2) : halfText(b1, k1);
+      const ask = plus ? `${halfText(b1, k1)}과 ${halfText(b2, k2)}을 이어 붙여 하나의 각으로 만들었습니다. 만든 각은 몇 도인가요?` : `${big}에서 ${small}을 겹쳐 뺐을 때 남는 각은 몇 도인가요?`;
+      return { prompt: `눈금 없는 자와 컴퍼스로 작도한 각입니다. ${ask}`, answer: `${dec(r)}°`, visual: null, model: { kind: "combo", b1, k1, b2, k2, plus } };
+    }
+    return null;
+  }
+  if (roll < 0.7) {
+    const [b, n] = pick([[60, 3], [60, 6], [120, 3], [120, 6], [150, 3], [150, 6]]), t = b / n;
+    return { prompt: `${b}°인 각을 똑같이 몇 개로 나누면 ${dec(t)}°인 각이 되나요? 이 각을 작도하려면 이등분만으로는 안 되고, 이렇게 나누는 일이 필요합니다.`, answer: `${n}등분`, visual: null, model: { kind: "div", b, n } };
+  }
+  const b = pick([60, 90, 120]), n = rnd(b === 120 ? 2 : 1, 3 + (b === 120 ? 1 : 0)), t = b / 2 ** n;
+  return { prompt: `${b}°인 각을 이등분하고, 얻은 각 하나를 다시 이등분하는 일을 되풀이했더니 ${dec(t)}°인 각이 되었습니다. 이등분을 모두 몇 번 했나요?`, answer: `${n}번`, visual: null, model: { kind: "times", b, t } };
+}, (p) => {
+  const m = p.model, v = nums(p.answer)[0];
+  if (m.kind === "pick") { const can = (d) => REACH.has(d), notCan = (d) => d % 3 !== 0 && !can(d), want = m.ask === "yes" ? m.opts.filter(can) : m.opts.filter(notCan); return want.length === 1 && m.opts[m.no] === want[0] && (m.ask === "yes" ? m.opts.filter((d) => !can(d)).every(notCan) : m.opts.filter(can).length === 3) && p.answer.startsWith(NO5[m.no]); }
+  if (m.kind === "half") { let x = m.b; for (let i = 0; i < m.n; i += 1) x /= 2; return close(x, v, 1e-9) && (m.n > 0) && REACH.has(Math.round(x * 1000) / 1000); }
+  if (m.kind === "combo") { const p1 = m.b1 / 2 ** m.k1, q1 = m.b2 / 2 ** m.k2, r = m.plus ? p1 + q1 : Math.abs(p1 - q1); return close(r, v, 1e-9) && REACH.has(Math.round(r * 1000) / 1000); }
+  if (m.kind === "div") { const t = m.b / m.n; return Number.isInteger(m.n) && close(t * m.n, m.b, 1e-9) && close(m.n, v) && t % 3 !== 0 && !REACH.has(t); }
+  let x = m.b, n = 0; while (x > m.t + 1e-9) { x /= 2; n += 1; } return close(x, m.t, 1e-9) && n === v;
+}));
+
+// ── s2:16 삼각형의 합동 조건과 대응 순서 ──
+const CN = "ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ".split("");
+const sideOf = (n, k) => n[k] + n[(k + 1) % 3];
+const angOf = (n, k) => `∠${n[(k + 2) % 3]}${n[k]}${n[(k + 1) % 3]}`;
+const triSidesOf = (T) => [dist(T[0], T[1]), dist(T[1], T[2]), dist(T[2], T[0])];
+const triAnglesOf = (T) => [angDeg(T[0], T[1], T[2]), angDeg(T[1], T[2], T[0]), angDeg(T[2], T[0], T[1])];
+const rotPts = (T, deg, flip) => T.map((p) => { const x = flip ? -p.x : p.x, c = Math.cos(deg * RAD), s = Math.sin(deg * RAD); return P(x * c - p.y * s, x * s + p.y * c); });
+const SC_SIDES = [[4, 5, 6], [5, 6, 7], [5, 7, 8], [6, 7, 9], [4, 6, 7], [6, 8, 9], [5, 6, 9], [7, 8, 10], [4, 7, 9], [3, 5, 7], [5, 8, 9], [6, 9, 10], [7, 9, 11], [4, 5, 8]];
+const SC_ANGS = [[35, 60, 85], [40, 55, 85], [45, 60, 75], [35, 65, 80], [40, 65, 75], [45, 55, 80], [40, 60, 80], [50, 60, 70], [35, 55, 90]];
+// 변·각이 모두 서로 다른 삼각형(대응을 모양으로 가려내려면 필요): 변 길이로 or 각으로 만든다
+function scaleneTri(by) {
+  for (let t = 0; t < 30; t += 1) {
+    let T;
+    if (by === "side") { const l = shuffle(pick(SC_SIDES)); T = solveTri(l.map((v, i) => ["s", i, v])).tris[0]; }
+    else { const a = shuffle(pick(SC_ANGS)); T = solveTri([["a", 0, a[0]], ["a", 1, a[1]], ["s", 0, 6]]).tris[0]; }
+    const S = triSidesOf(T).slice().sort((x, y) => x - y), A = triAnglesOf(T).slice().sort((x, y) => x - y);
+    if (S[1] - S[0] > 0.4 && S[2] - S[1] > 0.4 && A[1] - A[0] > 4 && A[2] - A[1] > 4) return T;
+  }
+  return null;
+}
+// 두 삼각형(왼쪽 T1, 오른쪽 T2)을 같은 배율로 나란히. 점 이름 n1·n2, 길이 글자 lab[ti].s[k], 각 글자 lab[ti].a[k], 같은 표시 mark.s[k]·mark.a[k](개수)
+function triPair(T1, T2, n1, n2, { lab = [{}, {}], mark = {} } = {}) {
+  const W = 370, H = 195, pad = 32, ext = (T) => { const xs = T.map((p) => p.x), ys = T.map((p) => p.y); return { w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys), cx: (Math.max(...xs) + Math.min(...xs)) / 2, cy: (Math.max(...ys) + Math.min(...ys)) / 2 }; };
+  const e1 = ext(T1), e2 = ext(T2), s = Math.min(42, (W / 2 - pad * 1.5) / Math.max(e1.w, e2.w), (H - pad * 2) / Math.max(e1.h, e2.h));
+  const put = (T, e, cx) => T.map((p) => P(cx + (p.x - e.cx) * s, H / 2 - (p.y - e.cy) * s));
+  let body = `<line x1="${W / 2}" y1="14" x2="${W / 2}" y2="${H - 14}" stroke="#d8cfba" stroke-width="1" stroke-dasharray="3 4"/>`;
+  [[put(T1, e1, W / 4), n1], [put(T2, e2, W * 3 / 4), n2]].forEach(([q, nm], ti) => {
+    const cen = P((q[0].x + q[1].x + q[2].x) / 3, (q[0].y + q[1].y + q[2].y) / 3), L = lab[ti] || {}, ls = L.s || {}, la = L.a || {};
+    body += poly(q, { w: 1.9 }) + q.map((p) => dot(p, 2.6)).join("");
+    for (let k = 0; k < 3; k += 1) {
+      const a = q[k], b = q[(k + 1) % 3], c = q[(k + 2) % 3];
+      if (ls[k] != null) body += dimOut(a, b, cen, ls[k], 12);
+      if (mark.s && mark.s[k]) body += tick(a, b, mark.s[k]);
+      const cnt = mark.a && mark.a[k] ? mark.a[k] : 0;
+      for (let u = 0; u < cnt; u += 1) body += arcMark(a, b, c, 16 + u * 3.6);
+      if (la[k] != null) body += arcMark(a, b, c, 24) + angText(a, b, c, 24, la[k], [b, c], String(la[k]).length <= 1 ? 38 : 46);
+    }
+    body += q.map((p, i) => nameAt(p, nm[i], cen, 14)).join("");
+  });
+  return frame(W, H, body);
+}
+const newNames = () => { const nm = shuffle(CN).slice(0, 6); return [nm.slice(0, 3), nm.slice(3)]; };
+const eqText = (n1, n2, [t, i]) => (t === "s" ? `변 ${sideOf(n1, i)} = 변 ${sideOf(n2, i)}` : `${angOf(n1, i)} = ${angOf(n2, i)}`);
+const markFor = (eq) => { const mark = { s: {}, a: {} }; eq.forEach(([t, i], u) => { mark[t][i] = u + 1; }); return mark; };
+add(T("gp-congruence-order", "합동 기호 △ㄱㄴㄷ ≡ △ㄹㅁㅂ — 대응 순서와 합동 조건(SSS·SAS·ASA)", "작도 결과", ({ difficulty = 2 }) => {
+  const [n1, n2] = newNames();
+  if (difficulty <= 1) {
+    const T = scaleneTri(Math.random() < 0.5 ? "side" : "ang"); if (!T) return null;
+    const T1 = rotPts(T, rnd(0, 359), false), T2 = rotPts(T, rnd(0, 359), Math.random() < 0.5), what = pick(["pt", "side", "ang"]), k = rnd(0, 2), j3 = [0, 1, 2];
+    const [ask, good, wrongs] = what === "pt" ? [`점 ${n1[k]}`, `점 ${n2[k]}`, j3.filter((j) => j !== k).map((j) => `점 ${n2[j]}`)] : what === "side" ? [`변 ${sideOf(n1, k)}`, `변 ${sideOf(n2, k)}`, j3.filter((j) => j !== k).map((j) => `변 ${sideOf(n2, j)}`)] : [angOf(n1, k), angOf(n2, k), j3.filter((j) => j !== k).map((j) => angOf(n2, j))];
+    const m = mc(good, wrongs, 3);
+    return mcProblem(`△${n1.join("")} ≡ △${n2.join("")}입니다. ${ask}에 대응하는 ${what === "pt" ? "점" : what === "side" ? "변" : "각"}은 어느 것인가요?`, m, true, { kind: "map", T1, T2, n1, n2, what, k, opts: m.opts.map((o) => o.t), no: m.no }, fig(triPair(T1, T2, n1, n2)));
+  }
+  if (difficulty === 2) {
+    const kind = pick(["side", "ang", "perim", "third"]);
+    if (kind === "side" || kind === "ang") {
+      const T = scaleneTri(kind); if (!T) return null;
+      const T1 = rotPts(T, rnd(0, 359), false), T2 = rotPts(T, rnd(0, 359), Math.random() < 0.5), k = rnd(0, 2), V = kind === "side" ? triSidesOf(T).map((v) => Math.round(v)) : triAnglesOf(T).map((v) => Math.round(v));
+      const lab1 = { s: {}, a: {} }, lab2 = { s: {}, a: {} };
+      if (kind === "side") { [0, 1, 2].forEach((i) => { lab1.s[i] = `${V[i]}cm`; }); lab2.s[k] = "?"; } else { [0, 1, 2].forEach((i) => { lab1.a[i] = `${V[i]}°`; }); lab2.a[k] = "?"; }
+      return { prompt: `△${n1.join("")} ≡ △${n2.join("")}이고, 그림에 △${n1.join("")}의 ${kind === "side" ? "세 변의 길이" : "세 각의 크기"}가 적혀 있습니다. ${kind === "side" ? `변 ${sideOf(n2, k)}의 길이는 몇 cm인가요?` : `${angOf(n2, k)}의 크기는 몇 도인가요?`}`, answer: kind === "side" ? `${V[k]}cm` : `${V[k]}°`, visual: fig(triPair(T1, T2, n1, n2, { lab: [lab1, lab2] })), model: { kind, T, T1, T2, n1, n2, k, V } };
+    }
+    if (kind === "perim") {
+      const T = scaleneTri("side"); if (!T) return null;
+      const V = triSidesOf(T).map((v) => Math.round(v)), T1 = rotPts(T, rnd(0, 359), false), T2 = rotPts(T, rnd(0, 359), Math.random() < 0.5), j3 = rnd(0, 2), [ja, jb] = [0, 1, 2].filter((v) => v !== j3), lab1 = { s: { [ja]: `${V[ja]}cm`, [jb]: `${V[jb]}cm` } }, lab2 = { s: { [j3]: `${V[j3]}cm` } };
+      return { prompt: `△${n1.join("")} ≡ △${n2.join("")}입니다. 변 ${sideOf(n1, ja)} = ${V[ja]} cm, 변 ${sideOf(n1, jb)} = ${V[jb]} cm, 변 ${sideOf(n2, j3)} = ${V[j3]} cm일 때, △${n1.join("")}의 둘레는 몇 cm인가요?`, answer: `${V[0] + V[1] + V[2]}cm`, visual: fig(triPair(T1, T2, n1, n2, { lab: [lab1, lab2] })), model: { kind: "perim", T, T1, T2, n1, n2, V, j3, ja, jb } };
+    }
+    const T = scaleneTri("ang"); if (!T) return null;
+    const V = triAnglesOf(T).map((v) => Math.round(v)), T1 = rotPts(T, rnd(0, 359), false), T2 = rotPts(T, rnd(0, 359), Math.random() < 0.5), [ja, jb, jc] = shuffle([0, 1, 2]), lab1 = { a: { [ja]: `${V[ja]}°`, [jc]: "?" } }, lab2 = { a: { [jb]: `${V[jb]}°` } };
+    return { prompt: `△${n1.join("")} ≡ △${n2.join("")}입니다. ${angOf(n1, ja)} = ${V[ja]}°, ${angOf(n2, jb)} = ${V[jb]}°일 때, ${angOf(n1, jc)}의 크기는 몇 도인가요?`, answer: `${V[jc]}°`, visual: fig(triPair(T1, T2, n1, n2, { lab: [lab1, lab2] })), model: { kind: "third", T, T1, T2, n1, n2, V, ja, jb, jc } };
+  }
+  // 어려움: 합동 조건 가리기 / 합동이 되기 위해 더 있어야 하는 조건
+  if (Math.random() < 0.6) {
+    const kind = pick(["SSS", "SAS", "ASA", "AAA", "SSA"]), r = rnd(0, 2);
+    let eq, T1, T2;
+    if (kind === "SSS") { const T = scaleneTri("side"); if (!T) return null; eq = shuffle([["s", 0], ["s", 1], ["s", 2]]); T1 = rotPts(T, rnd(0, 359), false); T2 = rotPts(T, rnd(0, 359), Math.random() < 0.5); }
+    else if (kind === "SAS") { const T = solveTri([["s", r, rnd(4, 9)], ["s", (r + 1) % 3, rnd(4, 9)], ["a", (r + 1) % 3, pick([40, 50, 60, 70, 100, 110])]]).tris[0]; eq = shuffle([["s", r], ["a", (r + 1) % 3], ["s", (r + 1) % 3]]); T1 = rotPts(T, rnd(0, 359), false); T2 = rotPts(T, rnd(0, 359), Math.random() < 0.5); }
+    else if (kind === "ASA") { const T = solveTri([["a", r, pick([40, 50, 60, 70])], ["s", r, rnd(4, 9)], ["a", (r + 1) % 3, pick([40, 50, 60, 70])]]).tris[0]; eq = shuffle([["a", r], ["s", r], ["a", (r + 1) % 3]]); T1 = rotPts(T, rnd(0, 359), false); T2 = rotPts(T, rnd(0, 359), Math.random() < 0.5); }
+    else if (kind === "AAA") { const a = shuffle(pick(SC_ANGS)), T = solveTri([["a", 0, a[0]], ["a", 1, a[1]], ["a", 2, a[2]]]).tris[0], U = T.map((p) => P(p.x * 1.35, p.y * 1.35)); eq = shuffle([["a", 0], ["a", 1], ["a", 2]]); T1 = rotPts(T, rnd(0, 359), false); T2 = rotPts(U, rnd(0, 359), Math.random() < 0.5); }
+    else { const it = stmtOf("ssa"); if (!it) return null; const sol = solveTri(it); if (sol.tris.length !== 2) return null; eq = shuffle(it.map(([t, i]) => [t, i])); T1 = rotPts(sol.tris[0], rnd(0, 359), false); T2 = rotPts(sol.tris[1], rnd(0, 359), false); }
+    const mark = markFor(eq), cls = classifyEq(eq), can = ["SSS", "SAS", "ASA"].includes(cls), texts = ["SSS 합동(세 변의 길이가 각각 같다)", "SAS 합동(두 변의 길이와 그 끼인각의 크기가 각각 같다)", "ASA 합동(한 변의 길이와 그 양 끝각의 크기가 각각 같다)", "합동이라고 할 수 없다"], no = can ? ["SSS", "SAS", "ASA"].indexOf(cls) : 3;
+    return { prompt: `그림의 △${n1.join("")}과 △${n2.join("")}에서 같은 표시를 한 부분은 크기가 같습니다. (${eq.map((e) => eqText(n1, n2, e)).join(", ")}) 두 삼각형이 합동인지 알 수 있는 조건은 어느 것인가요?\n${optLines(texts)}`, answer: NO5[no], visual: fig(triPair(T1, T2, n1, n2, { mark })), model: { kind: "classify", eq, T1, T2, no, vals: eq.map(([t, i]) => [t, i, t === "s" ? triSidesOf(T1)[i] : triAnglesOf(T1)[i]]) } };
+  }
+  const base = pick(["twoSides", "sideAngle"]), r = rnd(0, 2);
+  let eq0, extras;
+  if (base === "twoSides") { eq0 = [["s", r], ["s", (r + 1) % 3]]; extras = [["s", (r + 2) % 3], ["a", (r + 1) % 3], ["a", r], ["a", (r + 2) % 3]]; }
+  else { eq0 = [["s", r], ["a", r]]; extras = [["a", (r + 1) % 3], ["s", (r + 2) % 3], ["s", (r + 1) % 3]]; }
+  const ex = shuffle(extras), truth = new Set(ex.map((e, i) => (["SSS", "SAS", "ASA"].includes(classifyEq([...eq0, e])) ? i : -1)).filter((i) => i >= 0));
+  if (!truth.size || truth.size === ex.length) return null;
+  const ch = subsetChoice(ex.length, truth), lines = ex.map((e, i) => `(${KO[i]}) ${eqText(n1, n2, e)}`).join("\n");
+  return { prompt: `△${n1.join("")}과 △${n2.join("")}에서 ${eq0.map((e) => eqText(n1, n2, e)).join(", ")}입니다. 다음 중 하나를 더하면 두 삼각형이 반드시 합동이 되는 것(SSS·SAS·ASA 합동)을 모두 고르세요.\n${lines}\n${optLines(ch.names, true)}`, answer: `${NO5[ch.no]} ${ch.names[ch.no]}`, visual: null, model: { kind: "extra", eq0, ex, no: ch.no, names: ch.names } };
+}, (p) => {
+  const m = p.model, ang = (T, i) => triAnglesOf(T)[i], sid = (T, i) => triSidesOf(T)[i], v = nums(p.answer)[0];
+  const sameFig = (A, B) => close(sid(A, 0), sid(B, 0), 1e-6) && close(sid(A, 1), sid(B, 1), 1e-6) && close(sid(A, 2), sid(B, 2), 1e-6);
+  if (m.kind === "map") {
+    const { T1, T2, n1, n2, what, k } = m;
+    // 모양으로: T1 의 k번째 각(변)과 크기가 같은 T2 의 각(변)을 찾아 그 이름이 답과 같은지 본다
+    const jj = what === "side" ? [0, 1, 2].filter((j) => close(sid(T2, j), sid(T1, k), 1e-6)) : [0, 1, 2].filter((j) => close(ang(T2, j), ang(T1, k), 1e-6));
+    if (jj.length !== 1) return false;
+    const want = what === "pt" ? `점 ${n2[jj[0]]}` : what === "side" ? `변 ${sideOf(n2, jj[0])}` : angOf(n2, jj[0]);
+    return m.opts[m.no] === want && p.answer.startsWith(NO5[m.no]);
+  }
+  if (m.kind === "side" || m.kind === "ang") {
+    const { T1, T2, k } = m, tr = (T, f) => [0, 1, 2].filter((j) => close(f(T, j), f(T1, k), 1e-6)); const f = m.kind === "side" ? sid : ang;
+    return sameFig(T1, T2) && tr(T2, f).length === 1 && close(Math.round(f(T2, tr(T2, f)[0])), v);
+  }
+  if (m.kind === "perim") return sameFig(m.T1, m.T2) && close(sid(m.T2, m.j3), sid(m.T1, m.j3), 1e-6) && v === Math.round(sid(m.T1, 0)) + Math.round(sid(m.T1, 1)) + Math.round(sid(m.T1, 2)) && v === m.V[0] + m.V[1] + m.V[2];
+  if (m.kind === "third") return close(ang(m.T1, m.jc), 180 - ang(m.T1, m.ja) - ang(m.T2, m.jb), 1e-6) && Math.round(ang(m.T1, m.jc)) === v;
+  if (m.kind === "classify") {
+    const sol = solveTri(m.vals), n = sol.many ? Infinity : sol.tris.length, ns = m.eq.filter((e) => e[0] === "s").length, na = m.eq.length - ns;
+    if (n === 1) return p.answer === NO5[m.no] && ((ns === 3 && m.no === 0) || (ns === 2 && na === 1 && m.no === 1) || (ns === 1 && na === 2 && m.no === 2));
+    return p.answer === NO5[3] && n > 1;
+  }
+  // extra: 같은 요소를 더하면 합동이 되는지 — 확실히 정해지는 세 가지 꼴(SSS·SAS·ASA)만 합동 조건
+  const want = new Set(m.ex.map((e, i) => { const c = classifyEq([...m.eq0, e]), n = (c === "SSS" || c === "SAS" || c === "ASA"); return n ? i : -1; }).filter((i) => i >= 0));
+  return want.size > 0 && sameSet(labelsOfAnswer(p.answer), want) && m.names.filter((nm) => sameSet(labelsOfAnswer(nm), want)).length === 1 && p.answer.startsWith(NO5[m.no]);
+}));
