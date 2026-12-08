@@ -19,8 +19,22 @@ const T = note.tb || {}, S = (t) => symHtml(esc(t));           // 점·선분·�
 const INK = "#1b1815", SOFT = "#8c877d", GREEN = "#2a5ab0";
 const f = (n) => Math.round(n * 10) / 10;
 const pathOf = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${f(p.x)} ${f(p.y)}`).join("");
+// 「혼자 해 봐요」는 따라 그린 것과 다른 모양이어야 한다(원장 2026-12-09): 주어진 것을 통째로 돌리고, 칸(110~530 × 14~330)에 들어가게 줄여 가운데에 놓는다
+// 선분이 한두 개뿐이면(선분 하나·직선과 점) 비스듬히 돌리고, 여러 개면(길이 막대·각·삼각형) 좌우를 뒤집는다 — 막대는 가로 그대로 두고 각의 방향이 바뀐다
+function turn(g) {
+  const pts = [...g.segs.flat(), ...g.dots, ...g.names.map(([, p]) => p)];
+  if (!pts.length) return g;
+  const cx = pts.reduce((a, p) => a + p.x, 0) / pts.length, cy = pts.reduce((a, p) => a + p.y, 0) / pts.length;
+  const flip = g.segs.length > 2, r = 24 * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r);
+  const rot = flip ? (p) => ({ x: 2 * cx - p.x, y: p.y }) : (p) => ({ x: cx + (p.x - cx) * c - (p.y - cy) * sn, y: cy + (p.x - cx) * sn + (p.y - cy) * c });
+  const all = pts.map(rot), xs = all.map((p) => p.x), ys = all.map((p) => p.y);
+  const w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys), k = Math.min(1, 380 / (w || 1), 270 / (h || 1));
+  const mx = (Math.max(...xs) + Math.min(...xs)) / 2, my = (Math.max(...ys) + Math.min(...ys)) / 2;
+  const T = (p) => { const q = rot(p); return { x: 320 + (q.x - mx) * k, y: 172 + (q.y - my) * k }; };
+  return { segs: g.segs.map(([a, b]) => [T(a), T(b)]), dots: g.dots.map(T), names: g.names.map(([t, p]) => [t, T(p)]) };
+}
 function figure(done, second) {
-  const o = [], g = second === 3 ? note.given3 : second ? note.given2 : note.given;
+  const o = [], g = second === 3 ? note.given3 : second ? turn(note.given2) : note.given;
   g.segs.forEach(([a, b]) => o.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>`));
   g.dots.forEach((p) => o.push(`<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="${INK}"/>`));
   g.names.forEach(([t, p]) => o.push(`<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${t}</text>`));
