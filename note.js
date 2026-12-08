@@ -1,5 +1,5 @@
 // 필기하며 정리 — 따라 그리고, 이유를 손으로 쓴다. 연필 하나(흑연색), 선은 두 번 겹쳐 긋고 손 떨림을 준다.
-import { NOTES } from "./note-data.js?v=20261208m";
+import { NOTES } from "./note-data.js?v=20261209b";
 const W = 640, H = 480, S = 2;                       // 종이 크기와 화면 배율
 const $ = (id) => document.getElementById(id);
 const key = new URLSearchParams(location.search).get("k") || "s2:7", note = NOTES[key];
@@ -69,7 +69,7 @@ function ruler(ctx, a, b) {
 let demoStart = 0, demoRaf = 0;
 function frame(now) {
   const st = note.steps[step]; dctx.clearRect(0, 0, demoC.width, demoC.height);
-  const t = now - demoStart, d = st.demo || {};
+  const t = Math.max(0, now - demoStart), d = st.demo || {};
   if (st.pin) pinMark(dctx, st.pin.at, st.pin.name, now);
   if (st.rings) st.rings.forEach((r) => pinMark(dctx, r.at, r.name, now, true));
   if (st.mark) st.mark.forEach((m) => { dctx.save(); dctx.fillStyle = GRAPH; dctx.font = `${19 * S}px "GP Pen", cursive`; dctx.textAlign = "center"; dctx.fillText(m.text, m.at.x * S, (m.at.y + (m.dy ?? -18)) * S); dctx.strokeStyle = GRAPH; dctx.lineWidth = 2 * S; dctx.beginPath(); dctx.moveTo(m.at.x * S, (m.at.y - 7) * S); dctx.lineTo(m.at.x * S, (m.at.y + 7) * S); dctx.stroke(); dctx.restore(); });

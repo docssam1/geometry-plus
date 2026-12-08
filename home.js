@@ -2,7 +2,7 @@
 import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261209b";
 import { current, signOut } from "./auth.js?v=1";
 import { PROBLEMS } from "./problems.js?v=20261209b";
-import { NOTES } from "./note-data.js?v=20261208m";
+import { NOTES } from "./note-data.js?v=20261209b";
 import { linkText, CURRICULUM_BASIS } from "./curriculum.js?v=20261208d";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
