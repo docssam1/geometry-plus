@@ -18,7 +18,7 @@ body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-s
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .32  0 0 0 0 .25  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   box-shadow: 0 1px 0 #fff inset, 0 2px 0 #d9d2bf, 0 18px 34px -22px rgba(60,50,30,.5); touch-action: none; overflow: hidden; }
 .nt-paper canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-#guide { pointer-events: none; }
+#guide, #demo { pointer-events: none; }
 #ink { touch-action: none; cursor: crosshair; }
 .nt-lines { position: absolute; left: 0; right: 0; bottom: 0; height: 29%; border-top: 2px dashed rgba(140,135,125,.55); pointer-events: none; }
 .nt-lines::before { content: "여기에 써요"; position: absolute; left: 11%; top: 6px; font: 400 15px "GP Pen", cursive; color: var(--soft); }
