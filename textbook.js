@@ -6,7 +6,7 @@ import { STAGES } from "./course.js?v=20261208j";
 import { linkText } from "./curriculum.js?v=20261208d";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208z";
 const $ = (id) => document.getElementById(id);
-const key = new URLSearchParams(location.search).get("k") || "s2:7", note = NOTES[key];
+const key = new URLSearchParams(location.search).get("k") || "s2:9", note = NOTES[key];
 const NAMES = { s1: "STEP 1 · 각과 평행", s2: "STEP 2 · 작도와 합동", s3: "STEP 3 · 넓이와 길이", s4: "STEP 4 · 닮음", s5: "STEP 5 · 삼각형의 중심", s6: "STEP 6 · 원" };
 if (!note) { $("pages").innerHTML = '<p class="tb-missing">이 편의 교재 쪽은 아직 준비 중이에요.</p>'; throw new Error("no note"); }
 const [sid] = key.split(":"), esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));

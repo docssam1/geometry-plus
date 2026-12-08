@@ -56,11 +56,13 @@ export const STAGES = [
     F("정사각형 색종이를 접으면 왜 60°·30°·75°·15°가 생길까", "g4/square-equilateral", "중1")
   ] },
   { id: "s2", mark: "2", title: "작도와 합동", lead: "컴퍼스와 자로 그리고, 왜 그렇게 그리면 되는지 합동으로 증명한다", need: "1단계", items: [
+    N("작도란 — 눈금 없는 자와 컴퍼스로 그리기", "중1", { build: true }),
     F("같은 길이의 선분 옮기기", "gp/copy-segment", "중1", { build: true }),
     F("같은 크기의 각 옮기기", "gp/copy-angle", "중1", { build: true }),
     F("세 변의 길이로 삼각형 작도하기", "g4/construct-sss", "중1", { build: true }),
     F("두 변과 끼인각으로 삼각형 그리기", "gp/triangle-sas", "중1", { build: true }),
     F("한 변과 양 끝 각으로 삼각형 그리기", "gp/triangle-asa", "중1", { build: true }),
+    N("삼각형이 하나로 정해지는 조건 — SSS·SAS·ASA", "중1"),
     F("세 막대로 삼각형을 만들 수 있는 때는 언제일까", "g2/triangle-sticks", "중1"),
     F("선분의 수직이등분선 작도하기", "g4/construct-perpendicular-bisector", "중1", { build: true }),
     F("각의 이등분선 작도하기", "g4/construct-angle-bisector", "중1", { build: true }),
@@ -68,6 +70,8 @@ export const STAGES = [
     F("직선 밖의 점에서 수선 내리기", "gp/perpendicular-from-point", "중1", { build: true }),
     F("직선 밖의 점을 지나는 평행선 긋기", "gp/parallel-line", "중1", { build: true }),
     F("60°·30°·90°·45° 각 만들기", "gp/special-angles", "중1", { build: true }),
+    N("작도할 수 없는 각 — 20°는 왜 안 될까", "중1"),
+    N("삼각형의 합동 조건과 대응 순서", "중1"),
     F("이등변삼각형의 두 밑각은 왜 같을까", "g1/isosceles-base", "중2"),
     F("두 원으로 만든 삼각형은 왜 정삼각형일까", "g1/two-circles-triangle", "중1", { build: true }),
     F("가운데 점을 이은 도형의 한 변은 왜 반지름과 같을까", "g1/circle-midpoints", "중1"),

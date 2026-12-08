@@ -2,7 +2,7 @@
 // [[seg:ㄱㄴ]] = 선분 ㄱㄴ, [[line:ㅈㅊ]] = 직선 ㅈㅊ.
 import { MORE } from "./notes/index.js?v=1";
 export const EXTRA = {
-  "s2:7": {
+  "s2:9": {
     cover: {
       figTitle: "선분의 한가운데 찾기",
       figSub: "눈금 없는 자와 컴퍼스만으로 선분을 똑같이 둘로 나누고, 직각으로 만나는 선을 그어요.",

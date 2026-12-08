@@ -435,7 +435,7 @@ add(T("gp-polyhedron-count", "정다면체의 면·모서리·꼭짓점의 수 (
   return { F, E, V }[m.ask] === v;
 }));
 
-// ── s2:1 선분 옮기기 / s2:2 각 옮기기 ──
+// ── s2:2 선분 옮기기 / s2:3 각 옮기기 ──
 add(T("gp-segment-copy", "컴퍼스로 선분의 길이를 옮겨 이어 붙이기", "작도 결과", ({ difficulty = 2 }) => {
   const a = rnd(2, 7); let b = pick([...Array(8).keys()].map((i) => i + 2).filter((v) => v !== a));
   if (difficulty >= 3 && Math.random() < 0.45) return orderProblem("선분 ㄱㄴ과 같은 길이의 선분 ㅇㅅ을 반직선 ㅇㅈ 위에 컴퍼스로 옮겨 그리려고 합니다. 작도 순서를 바르게 나열한 것을 고르세요.", ["컴퍼스를 선분 ㄱㄴ의 양 끝에 맞춰 길이만큼 벌린다", "점 ㅇ에 컴퍼스의 침을 꽂고 반직선 ㅇㅈ 위에 호를 그려 만나는 점을 ㅅ이라 한다", "자로 반직선 ㅇㅈ을 긋고 그 위에 점 ㅇ을 잡는다", "선분 ㅇㅅ이 선분 ㄱㄴ과 같은 길이임을 확인한다"], [[2, 1], [0, 1], [1, 3]]);
@@ -565,7 +565,7 @@ add(T("gp-angle-bisector", "각의 이등분선이 만든 두 각은 크기가 �
   return close(ask === "mid" ? A(1, 3) : A(0, 4), v, 1e-6);
 }));
 
-// ── s2:9 · s2:10 수선 긋기 ──
+// ── s2:11 · s2:12 수선 긋기 ──
 function perpFigure({ h, H, R, xs = 0, from = false, show = {} }) {
   // from=false: 직선 위의 점 ㅇ에서 수선(ㅇ을 가운데로 양쪽 h) / from=true: 점 ㅈ에서 직선에 수선(ㅈ 가운데 x = xs)
   const cx = from ? xs : 0, A = P(cx - h, 0), B = P(cx + h, 0), Foot = P(cx, 0), Z = P(cx, H), line0 = P(-Math.max(h, 2.2) - 0.8, 0), line1 = P(Math.max(h, 2.2) + 0.8, 0);
@@ -610,7 +610,7 @@ add(T("gp-perp-from-point", "직선 밖의 점에서 수선을 내릴 때(점에
   return kind === "half" ? close(dist(F, A), v) : kind === "dist" ? close(dist(Z, F), v) : close(shoelace([Z, A, B]), v);
 }));
 
-// ── s2:11 평행선 긋기 ──
+// ── s2:13 평행선 긋기 ──
 const tickPar = (a, b, n = 1) => { const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, l = Math.hypot(b.x - a.x, b.y - a.y) || 1, ux = (b.x - a.x) / l, uy = (b.y - a.y) / l; let o = ""; for (let i = 0; i < n; i += 1) { const cx = mx + ux * i * 7, cy = my + uy * i * 7; o += `<path d="M${f1(cx - ux * 4 - uy * 4)} ${f1(cy - uy * 4 + ux * 4)} L${f1(cx + ux * 2)} ${f1(cy + uy * 2)} L${f1(cx - ux * 4 + uy * 4)} ${f1(cy - uy * 4 - ux * 4)}" ${stroke(1.4, INK)}/>`; } return o; };
 add(T("gp-parallel-construct", "엇각·동위각을 옮겨 평행선을 그은 뒤 구하는 각과 넓이", "작도 결과", ({ difficulty = 2 }) => {
   if (difficulty >= 3 && Math.random() < 0.4) return orderProblem("직선 ㄹㄷ 밖의 점 ㅈ을 지나고 직선 ㄹㄷ과 평행한 직선을 작도하려고 합니다. (엇각의 크기가 같음을 이용) 작도 순서를 바르게 나열한 것을 고르세요.", ["직선 ㄹㄷ 위에 점 ㄴ을 잡고 점 ㅈ과 이어 직선 ㅈㄴ을 긋는다", "점 ㄴ을 중심으로 호를 그려 ∠ㅈㄴㄷ의 두 변과 만나는 두 점을 찾고, 같은 반지름으로 점 ㅈ을 중심으로 호를 그린다", "컴퍼스로 ∠ㅈㄴㄷ의 호의 길이(두 점 사이)를 재어, 점 ㅈ에서 그린 호 위에 옮겨 엇각의 한 변이 지나는 점을 찾는다", "그 점과 점 ㅈ을 이어 직선을 긋는다"], [[0, 1], [1, 2], [2, 3]]);

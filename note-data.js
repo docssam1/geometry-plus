@@ -10,7 +10,7 @@ const half = Math.sqrt(R * R - 150 * 150);   // 두 호의 교점이 선분 위�
 const U = P(320, 170 - half), D = P(320, 170 + half), M = P(320, 170);
 
 export const NOTES = {
-  "s2:7": {
+  "s2:9": {
     title: "선분의 수직이등분선 작도하기",
     film: "g4/construct-perpendicular-bisector",
     given: { segs: [[A, B]], dots: [A, B], names: [["ㄱ", P(A.x - 18, A.y + 22)], ["ㄴ", P(B.x + 18, B.y + 22)]] },
