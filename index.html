@@ -8,7 +8,7 @@
 <title>Geometry Plus · 지필드 기하 학습</title>
 <link rel="icon" href="data:,">
 <link rel="preload" href="./fonts/pretendard-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./gp.css?v=20261208h">
+<link rel="stylesheet" href="./gp.css?v=20261209a">
 <script defer src="./splash.js?v=20261208b"></script>
 <meta name="description" content="지필드 기하 학습 — 3D 영상으로 확인하고, 필기하며 정리하고, 학습지로 풀어 보는 점·선·면부터 원까지 82편.">
 <link rel="canonical" href="https://geometry-plus.gfieldacademy.net/">
@@ -33,34 +33,45 @@
 </header>
 
 <main>
-  <!-- 첫 화면: 단계 고르기 + 프로그램 소개 -->
   <div id="home">
-    <section class="welcome">
-      <div class="welcome-copy">
+    <section class="hero">
+      <div class="hero-copy">
         <p class="eyebrow">GEOMETRY PLUS</p>
         <h1>Geometry Plus</h1>
-        <p class="welcome-sub">작도하고 증명하며 배우는 기하 학습</p>
+        <p class="hero-sub">작도하고 증명하며 배우는 기하 학습</p>
         <a class="gp-start" id="startBtn" href="./learn.html"><b id="startMain">시작하기</b><span id="startSub"></span></a>
       </div>
-      <div class="stage-grid" id="stages" role="list" aria-label="레벨 선택"></div>
+      <div class="hero-art"><svg class="hero-board" viewBox="0 0 560 392" role="img" aria-label="선분의 수직이등분선을 작도하는 장면"><defs><linearGradient id="hb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3340"/><stop offset="1" stop-color="#171b23"/></linearGradient></defs>
+<rect x="6" y="6" width="548" height="380" rx="22" fill="url(#hb)"/><g stroke="#b8913f" stroke-opacity=".2"><line x1="40" y1="24" x2="20" y2="368" /><line x1="100" y1="24" x2="84" y2="368" /><line x1="160" y1="24" x2="148" y2="368" /><line x1="220" y1="24" x2="212" y2="368" /><line x1="280" y1="24" x2="276" y2="368" /><line x1="340" y1="24" x2="340" y2="368" /><line x1="400" y1="24" x2="404" y2="368" /><line x1="460" y1="24" x2="468" y2="368" /><line x1="520" y1="24" x2="532" y2="368" /><line x1="20" y1="60" x2="540" y2="56"/><line x1="20" y1="130" x2="540" y2="128"/><line x1="20" y1="200" x2="540" y2="200"/><line x1="20" y1="270" x2="540" y2="272"/><line x1="20" y1="340" x2="540" y2="344"/></g>
+<path d="M150 210L410 210" pathLength="1" fill="none" stroke="#ffb26b" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" ><animate attributeName="stroke-dashoffset" dur="14s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.029;0.114;0.914;1"/></path>
+<g opacity="0"><circle cx="150.0" cy="210.0" r="7" fill="#ffd28a"/><circle cx="410.0" cy="210.0" r="7" fill="#ffd28a"/><text x="150" y="248" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">ㄱ</text><text x="410" y="248" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">ㄴ</text><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.100;0.129;0.914;1"/></g>
+<path d="M245.3 63.2L252.5 68.2L259.4 73.4L266.1 79.0L272.4 85.0L278.5 91.2L284.3 97.7L289.7 104.6L294.7 111.6L299.5 119.0L303.8 126.5L307.8 134.2L311.3 142.2L314.5 150.3L317.3 158.5L319.6 166.9L321.5 175.4L323.1 184.0L324.1 192.6L324.8 201.3L325.0 210.0L324.8 218.7L324.1 227.4L323.1 236.0L321.5 244.6L319.6 253.1L317.3 261.5L314.5 269.7L311.3 277.8L307.8 285.8L303.8 293.5L299.5 301.0L294.7 308.4L289.7 315.4L284.3 322.3L278.5 328.8L272.4 335.0L266.1 341.0L259.4 346.6L252.5 351.8L245.3 356.8" pathLength="1" fill="none" stroke="#9ec5ff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" ><animate attributeName="stroke-dashoffset" dur="14s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.171;0.300;0.914;1"/></path>
+<path d="M314.7 356.8L307.5 351.8L300.6 346.6L293.9 341.0L287.6 335.0L281.5 328.8L275.7 322.3L270.3 315.4L265.3 308.4L260.5 301.0L256.2 293.5L252.2 285.8L248.7 277.8L245.5 269.7L242.7 261.5L240.4 253.1L238.5 244.6L236.9 236.0L235.9 227.4L235.2 218.7L235.0 210.0L235.2 201.3L235.9 192.6L236.9 184.0L238.5 175.4L240.4 166.9L242.7 158.5L245.5 150.3L248.7 142.2L252.2 134.2L256.2 126.5L260.5 119.0L265.3 111.6L270.3 104.6L275.7 97.7L281.5 91.2L287.6 85.0L293.9 79.0L300.6 73.4L307.5 68.2L314.7 63.2" pathLength="1" fill="none" stroke="#9ec5ff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" ><animate attributeName="stroke-dashoffset" dur="14s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.329;0.457;0.914;1"/></path>
+<g opacity="0"><circle cx="280.0" cy="92.8" r="6" fill="#fff"/><circle cx="280.0" cy="327.2" r="6" fill="#fff"/><text x="306" y="86.84625486140018" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">ㅈ</text><text x="306" y="349.1537451385998" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">ㅊ</text><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.457;0.486;0.914;1"/></g>
+<path d="M280 66.8L280 353.2" pathLength="1" fill="none" stroke="#ffd28a" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" ><animate attributeName="stroke-dashoffset" dur="14s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.514;0.614;0.914;1"/></path>
+<g opacity="0"><path d="M280 210h14v-14h-14" fill="none" stroke="#fff" stroke-width="2"/><circle cx="280.0" cy="210.0" r="5" fill="#ffd28a"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.614;0.643;0.914;1"/></g>
+<g opacity="0"><rect x="30" y="30" width="210" height="46" rx="12" fill="#0d0f14" fill-opacity=".85"/><text x="48" y="60" fill="#fff" font-size="17" font-weight="700" font-family="Pretendard,sans-serif">선분의 수직이등분선</text><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.014;0.043;0.914;1"/></g>
+</svg></div>
     </section>
 
-    <section class="pi" id="programIntro" aria-labelledby="piTitle">
-      <div class="pi-head">
-        <p class="eyebrow">프로그램 소개</p>
-        <h2 id="piTitle">보고, 쓰고, <em>풀어 보세요.</em></h2>
-        <p class="pi-sub">한 편은 세 걸음이에요. 3D 판 위에서 그림으로 확인하고, 종이에 연필로 써 보며 정리하고, 문제은행 학습지로 풀어 봅니다.</p>
-      </div>
-      <div class="pi-body">
-        <ol class="pi-tabs" id="piTabs" aria-label="한 편의 차례">
-          <li><button class="pi-tab is-on" type="button" data-i="0"><span class="pi-no">1</span><span class="pi-tt"><b>3D로 설명</b><span>평평한 판 위에 그림이 한 장면씩 그려지고, 독쌤이 왜 그런지 말해 줘요. 「그림으로 확인해요.」</span></span><i class="pi-prog"></i></button></li>
-          <li><button class="pi-tab" type="button" data-i="1"><span class="pi-no">2</span><span class="pi-tt"><b>필기하며 정리</b><span>「이제 필기하며 정리해 볼까요?」 종이에 연필로 쓰듯, 직접 그리고 작도하고 이유를 써요.</span></span><i class="pi-prog"></i></button></li>
-          <li><button class="pi-tab" type="button" data-i="2"><span class="pi-no">3</span><span class="pi-tt"><b>학습지로 풀기</b><span>그 편의 유형을 문제은행에서 가져와 학습지로 만들어요. 유형 이름이 그대로 적혀요.</span></span><i class="pi-prog"></i></button></li>
-          <li><button class="pi-tab" type="button" data-i="3"><span class="pi-no">4</span><span class="pi-tt"><b>정확한 기호</b><span>선분·반직선·직선은 이름과 기호를 함께, 분수는 위아래로. 처음부터 바르게 써요.</span></span><i class="pi-prog"></i></button></li>
-        </ol>
-        <div class="pi-stage" id="piStage" aria-hidden="true"></div>
-        <button class="pi-pause" id="piPause" type="button" aria-pressed="false" aria-label="멈추기"><svg class="pi-ic-pause" width="12" height="12" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10" rx="1"/><rect x="7" y="1" width="3" height="10" rx="1"/></svg><svg class="pi-ic-play" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z"/></svg></button>
-      </div>
+    <section class="flow" aria-label="한 편의 차례">
+      <figure class="flow-card"><span class="flow-no">1</span><div class="flow-img flow-3d"><svg class="flow-board" viewBox="0 0 560 392" role="img" aria-label="선분의 수직이등분선을 작도하는 장면"><defs><linearGradient id="hb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3340"/><stop offset="1" stop-color="#171b23"/></linearGradient></defs>
+<rect x="6" y="6" width="548" height="380" rx="22" fill="url(#hb2)"/><g stroke="#b8913f" stroke-opacity=".2"><line x1="40" y1="24" x2="20" y2="368" /><line x1="100" y1="24" x2="84" y2="368" /><line x1="160" y1="24" x2="148" y2="368" /><line x1="220" y1="24" x2="212" y2="368" /><line x1="280" y1="24" x2="276" y2="368" /><line x1="340" y1="24" x2="340" y2="368" /><line x1="400" y1="24" x2="404" y2="368" /><line x1="460" y1="24" x2="468" y2="368" /><line x1="520" y1="24" x2="532" y2="368" /><line x1="20" y1="60" x2="540" y2="56"/><line x1="20" y1="130" x2="540" y2="128"/><line x1="20" y1="200" x2="540" y2="200"/><line x1="20" y1="270" x2="540" y2="272"/><line x1="20" y1="340" x2="540" y2="344"/></g>
+<path d="M150 210L410 210" pathLength="1" fill="none" stroke="#ffb26b" stroke-width="5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" ><animate attributeName="stroke-dashoffset" dur="14s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.029;0.114;0.914;1"/></path>
+<g opacity="0"><circle cx="150.0" cy="210.0" r="7" fill="#ffd28a"/><circle cx="410.0" cy="210.0" r="7" fill="#ffd28a"/><text x="150" y="248" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">ㄱ</text><text x="410" y="248" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">ㄴ</text><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.100;0.129;0.914;1"/></g>
+<path d="M245.3 63.2L252.5 68.2L259.4 73.4L266.1 79.0L272.4 85.0L278.5 91.2L284.3 97.7L289.7 104.6L294.7 111.6L299.5 119.0L303.8 126.5L307.8 134.2L311.3 142.2L314.5 150.3L317.3 158.5L319.6 166.9L321.5 175.4L323.1 184.0L324.1 192.6L324.8 201.3L325.0 210.0L324.8 218.7L324.1 227.4L323.1 236.0L321.5 244.6L319.6 253.1L317.3 261.5L314.5 269.7L311.3 277.8L307.8 285.8L303.8 293.5L299.5 301.0L294.7 308.4L289.7 315.4L284.3 322.3L278.5 328.8L272.4 335.0L266.1 341.0L259.4 346.6L252.5 351.8L245.3 356.8" pathLength="1" fill="none" stroke="#9ec5ff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" ><animate attributeName="stroke-dashoffset" dur="14s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.171;0.300;0.914;1"/></path>
+<path d="M314.7 356.8L307.5 351.8L300.6 346.6L293.9 341.0L287.6 335.0L281.5 328.8L275.7 322.3L270.3 315.4L265.3 308.4L260.5 301.0L256.2 293.5L252.2 285.8L248.7 277.8L245.5 269.7L242.7 261.5L240.4 253.1L238.5 244.6L236.9 236.0L235.9 227.4L235.2 218.7L235.0 210.0L235.2 201.3L235.9 192.6L236.9 184.0L238.5 175.4L240.4 166.9L242.7 158.5L245.5 150.3L248.7 142.2L252.2 134.2L256.2 126.5L260.5 119.0L265.3 111.6L270.3 104.6L275.7 97.7L281.5 91.2L287.6 85.0L293.9 79.0L300.6 73.4L307.5 68.2L314.7 63.2" pathLength="1" fill="none" stroke="#9ec5ff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" ><animate attributeName="stroke-dashoffset" dur="14s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.329;0.457;0.914;1"/></path>
+<g opacity="0"><circle cx="280.0" cy="92.8" r="6" fill="#fff"/><circle cx="280.0" cy="327.2" r="6" fill="#fff"/><text x="306" y="86.84625486140018" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">ㅈ</text><text x="306" y="349.1537451385998" fill="#fff" font-size="22" font-weight="700" text-anchor="middle" font-family="Pretendard,sans-serif">ㅊ</text><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.457;0.486;0.914;1"/></g>
+<path d="M280 66.8L280 353.2" pathLength="1" fill="none" stroke="#ffd28a" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="1" ><animate attributeName="stroke-dashoffset" dur="14s" repeatCount="indefinite" values="1;1;0;0;1" keyTimes="0;0.514;0.614;0.914;1"/></path>
+<g opacity="0"><path d="M280 210h14v-14h-14" fill="none" stroke="#fff" stroke-width="2"/><circle cx="280.0" cy="210.0" r="5" fill="#ffd28a"/><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.614;0.643;0.914;1"/></g>
+<g opacity="0"><rect x="30" y="30" width="210" height="46" rx="12" fill="#0d0f14" fill-opacity=".85"/><text x="48" y="60" fill="#fff" font-size="17" font-weight="700" font-family="Pretendard,sans-serif">선분의 수직이등분선</text><animate attributeName="opacity" dur="14s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.014;0.043;0.914;1"/></g>
+</svg></div><figcaption><b>3D 영상</b></figcaption></figure>
+      <figure class="flow-card"><span class="flow-no">2</span><div class="flow-img"><img src="./assets/note-draw.png" alt="교재 쪽 — 작도를 따라 그리는 장면" loading="lazy"></div><figcaption><b>노트정리</b></figcaption></figure>
+      <figure class="flow-card"><span class="flow-no">3</span><div class="flow-img"><img src="./assets/sheet.png" alt="학습지" loading="lazy"></div><figcaption><b>학습지</b></figcaption></figure>
+    </section>
+
+    <section class="levels" aria-label="레벨 선택">
+      <div class="stage-grid" id="stages" role="list"></div>
     </section>
   </div>
 
@@ -68,8 +79,8 @@
   <div id="stageView" hidden></div>
 </main>
 
-<footer class="footer-note"><span>Geometry Plus · 지필드 기하 학습</span><span>문제는 문제은행 생성기가 만들고, 그림은 검사기를 거칩니다.</span></footer>
+<footer class="footer-note"><span>Geometry Plus · 지필드 기하 학습</span></footer>
 
-<script type="module" src="./home.js?v=20261208z"></script>
+<script type="module" src="./home.js?v=20261209a"></script>
 </body>
 </html>
