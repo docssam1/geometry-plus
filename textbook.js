@@ -65,7 +65,7 @@ const svg = (done, second) => `<svg viewBox="110 14 420 316" role="img" aria-lab
 
 // ── 쪽 ──
 const X = EXTRA[key] || {}, TOTAL = CONCEPT ? 3 : X.cover ? 4 : 2;
-const stepNo = (sid.replace(/\D/g, "") || "");
+const stepNo = (sid.replace(/\D/g, "") || key.split(":")[1] || "");
 const stepName = esc(NAMES[sid] || sid);
 // 큰 머리 띠(표지 쪽) · 얇은 머리줄(나머지 쪽)
 const band = `<header class="tb-band"><div class="tb-band-in"><div class="tb-band-top"><span class="tb-pill">GEOMETRY PLUS</span><span>${stepName}</span></div>
