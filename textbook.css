@@ -209,3 +209,7 @@ html, body { margin: 0; background: var(--desk); color: var(--ink); font-family:
 .tb-home { border-color: var(--c2); color: #b4600c; } .tb-draw-tag { color: var(--c1); }
 .tb-dash i:nth-child(6n+1) { background: var(--c2); } .tb-dash i:nth-child(6n+2) { background: var(--c6); } .tb-dash i:nth-child(6n+3) { background: var(--c3); }
 .tb-dash i:nth-child(6n+4) { background: var(--c5); } .tb-dash i:nth-child(6n+5) { background: var(--c4); } .tb-dash i:nth-child(6n) { background: #7fb2ff; }
+
+/* 그리는 칸 = 흐린 모눈(5mm) */
+.tb-draw { background-color: #fff; background-image: linear-gradient(#e3eaf6 1px, transparent 1px), linear-gradient(90deg, #e3eaf6 1px, transparent 1px); background-size: 5mm 5mm; background-position: -1px -1px; }
+.tb-hero-f { background-image: none; }

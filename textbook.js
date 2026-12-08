@@ -51,7 +51,7 @@ const run = (kind) => `<header class="tb-run"><span>${stepName} · ${kind}</span
 const who = `<div class="tb-info"><span><b>연결</b>${esc(linkText(key))}</span><span class="tb-who"><span>이름<i></i></span><span>날짜<i></i></span></span></div>`;
 const steps = note.steps.map((st, i) => `<li><span class="no">${i + 1}</span><span><span class="hd">${esc((T.heads || [])[i] || "")}</span><span class="tx">${S((T.steps || [])[i] || st.short || st.say)}</span></span></li>`).join("");
 const checks = (T.check || note.check || []).map((t) => `<li><i></i><span>${S(t)}</span></li>`).join("");
-const know = `<div class="tb-know"><h2>알아 둘 것</h2><ul>${(T.know || []).map((t) => `<li>${S(t)}</li>`).join("")}</ul></div>`;
+const know = `<div class="tb-know"><h2>알아 둘 것</h2><ul>${(T.know || []).concat(["자가 없어도 돼요. 공책이나 카드의 곧은 모서리를 대고 그어요. 흐린 모눈은 선을 곧게 긋는 길잡이예요."]).map((t) => `<li>${S(t)}</li>`).join("")}</ul></div>`;
 const foot = (txt, n) => `<div class="tb-foot"><span>${txt}</span><span>${esc(note.title)} <b>${n}</b></span></div>`;
 const wrap = (head, body, n, ft = "") => `<section class="tb-page">${head}<div class="tb-in">${body}${foot(ft, n)}</div></section>`;
 const lines = (n) => Array.from({ length: n }, () => '<div class="tb-line"></div>').join("");

@@ -1,5 +1,6 @@
 // 교재 쪽 앞부분(표지·개념 정리)에 쓰는 글. {a}~{i} = 빈칸(ⓐ~ⓘ), 답은 ans에.
 // [[seg:ㄱㄴ]] = 선분 ㄱㄴ, [[line:ㅈㅊ]] = 직선 ㅈㅊ.
+import { MORE } from "./notes/index.js?v=1";
 export const EXTRA = {
   "s2:7": {
     cover: {
@@ -30,3 +31,4 @@ export const EXTRA = {
     }
   }
 };
+for (const [k, v] of Object.entries(MORE)) if (v.extra) EXTRA[k] = v.extra;
