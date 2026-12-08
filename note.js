@@ -1,5 +1,5 @@
 // 필기하며 정리 — 따라 그리고, 이유를 손으로 쓴다. 연필 하나(흑연색), 선은 두 번 겹쳐 긋고 손 떨림을 준다.
-import { NOTES } from "./note-data.js?v=20261208e";
+import { NOTES } from "./note-data.js?v=20261208g";
 const W = 640, H = 480, S = 2;                       // 종이 크기와 화면 배율
 const $ = (id) => document.getElementById(id);
 const key = new URLSearchParams(location.search).get("k") || "s2:7", note = NOTES[key];
@@ -36,10 +36,11 @@ const names = (ctx, list, alpha = 1) => { ctx.save(); ctx.fillStyle = GRAPH; ctx
 
 // ── 컴퍼스·자 시범(바늘을 어디에 꽂는지 보여 준다) ──
 const polarPt = (c, r, a) => ({ x: c.x + r * Math.cos(a * Math.PI / 180), y: c.y + r * Math.sin(a * Math.PI / 180) });
-function pinMark(ctx, at, name, t) {              // 바늘 자리: 숨 쉬는 동그라미 + 이름표
+function pinMark(ctx, at, name, t, ringOnly) {              // 바늘 자리: 숨 쉬는 동그라미 + 이름표
   const pulse = 1 + .18 * Math.sin(t / 220);
   ctx.save(); ctx.strokeStyle = GRAPH; ctx.lineWidth = 2.4 * S; ctx.globalAlpha = .85;
   ctx.beginPath(); ctx.arc(at.x * S, at.y * S, 13 * S * pulse, 0, 7); ctx.stroke();
+  if (ringOnly) { ctx.restore(); return; }
   ctx.globalAlpha = 1; ctx.fillStyle = GRAPH; ctx.textBaseline = "alphabetic";
   ctx.font = `${20 * S}px "GP Pen", cursive`; const a = "바늘 → ", wa = ctx.measureText(a).width; ctx.font = `700 ${19 * S}px Pretendard, sans-serif`; const wn = ctx.measureText(name).width;
   const x0 = at.x * S - (wa + wn) / 2, y = (at.y - 26) * S; ctx.textAlign = "left";
@@ -70,8 +71,12 @@ function frame(now) {
   const st = note.steps[step]; dctx.clearRect(0, 0, demoC.width, demoC.height);
   const t = now - demoStart, d = st.demo || {};
   if (st.pin) pinMark(dctx, st.pin.at, st.pin.name, now);
-  if (st.rings) st.rings.forEach((r) => pinMark(dctx, r.at, r.name, now));
+  if (st.rings) st.rings.forEach((r) => pinMark(dctx, r.at, r.name, now, true));
   if (st.mark) st.mark.forEach((m) => { dctx.save(); dctx.fillStyle = GRAPH; dctx.font = `${19 * S}px "GP Pen", cursive`; dctx.textAlign = "center"; dctx.fillText(m.text, m.at.x * S, (m.at.y + (m.dy ?? -18)) * S); dctx.strokeStyle = GRAPH; dctx.lineWidth = 2 * S; dctx.beginPath(); dctx.moveTo(m.at.x * S, (m.at.y - 7) * S); dctx.lineTo(m.at.x * S, (m.at.y + 7) * S); dctx.stroke(); dctx.restore(); });
+  if (st.ticks) st.ticks.forEach((tk) => {            // 같은 길이 표시(짧은 줄)
+    const mx = (tk.a.x + tk.b.x) / 2, my = (tk.a.y + tk.b.y) / 2, L = Math.hypot(tk.b.x - tk.a.x, tk.b.y - tk.a.y), nx = -(tk.b.y - tk.a.y) / L, ny = (tk.b.x - tk.a.x) / L;
+    dctx.save(); dctx.strokeStyle = GRAPH; dctx.lineWidth = 3 * S; dctx.lineCap = "round"; dctx.globalAlpha = .85; dctx.beginPath(); dctx.moveTo((mx + nx * 9) * S, (my + ny * 9) * S); dctx.lineTo((mx - nx * 9) * S, (my - ny * 9) * S); dctx.stroke(); dctx.restore();
+  });
   if (d.open) {                                       // 간격 벌리기: 연필 끝이 바늘에서 R만큼 멀어졌다 돌아온다
     const k = Math.min(1, (t % 3600) / 1800), r = d.open.r * (k < 1 ? ease(k) : 1), tip = polarPt(d.open.c, Math.max(8, r), d.open.a);
     const lastHold = (t % 3600) > 1800; compass(dctx, d.open.c, lastHold ? polarPt(d.open.c, d.open.r, d.open.a) : tip);
@@ -99,7 +104,8 @@ function drawGuide() {
   // 이전 단계에서 새로 생긴 점·이름도 보인다
   note.steps.slice(0, step + 1).forEach((s) => { if (s.dots) dots(gctx, s.dots, step > note.steps.indexOf(s) ? 1 : .55); if (s.names) names(gctx, s.names, step > note.steps.indexOf(s) ? 1 : .55); });
   if (st.guide) st.guide.forEach((poly, i) => {
-    gctx.save(); gctx.setLineDash([2 * S, 7 * S]); gctx.lineCap = "round"; gctx.strokeStyle = GRAPH; gctx.globalAlpha = .42; gctx.lineWidth = 2.2 * S; trace(gctx, wobble(poly, 40 + i, .6)); gctx.restore();
+    const len = poly.reduce((a, q, j) => a + (j ? Math.hypot(q.x - poly[j - 1].x, q.y - poly[j - 1].y) : 0), 0);
+    gctx.save(); gctx.setLineDash(len < 90 ? [2 * S, 4 * S] : [2 * S, 7 * S]); gctx.lineCap = "round"; gctx.strokeStyle = GRAPH; gctx.globalAlpha = .42; gctx.lineWidth = 2.2 * S; trace(gctx, wobble(poly, 40 + i, .6)); gctx.restore();
   });
   if (st.write && peeked) {
     gctx.save(); gctx.fillStyle = GRAPH; gctx.globalAlpha = .38; gctx.font = `${26 * S}px "GP Pen", cursive`; gctx.textBaseline = "top";
@@ -127,7 +133,7 @@ function show() {
   const st = note.steps[step]; warned = false; peeked = false;
   $("say").textContent = st.say; $("hint").textContent = st.hint || ""; $("fb").textContent = "";
   $("count").textContent = `${step + 1} / ${total}`;
-  $("replay").hidden = !(st.demo || st.arcs); dctx.clearRect(0, 0, demoC.width, demoC.height); if (st.pin || st.rings || st.demo || st.arcs) playDemo(); else cancelAnimationFrame(demoRaf);
+  $("replay").hidden = !(st.demo || st.arcs); dctx.clearRect(0, 0, demoC.width, demoC.height); if (st.pin || st.rings || st.demo || st.arcs || st.ticks || st.mark) playDemo(); else cancelAnimationFrame(demoRaf);
   $("lines").hidden = !st.write; $("peek").hidden = !st.write; $("peek").textContent = "예시 보기";
   $("prev").disabled = step === 0; $("next").textContent = step === total - 1 ? "다 했어요" : "다음 ›";
   drawGuide(); redraw();
