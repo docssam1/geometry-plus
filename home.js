@@ -173,6 +173,6 @@ go(0); arm();
   const all = STAGES.flatMap((s) => s.items.map((i, n) => ({ key: `${s.id}:${n + 1}`, name: i.title.split(" — ")[0] })));
   const cur = all.find((e) => e.key === p.key), done = Object.keys(p.done || {}).length;
   $("startMain").textContent = cur ? "이어서 하기" : "시작하기";
-  $("startSub").textContent = cur ? `${cur.name} · ${done}편 마쳤어요` : "점·선·면부터 차근차근";
+  $("startSub").textContent = cur ? `${cur.name} · ${done}편 마쳤어요` : "";
   $("startBtn").href = cur ? `./learn.html#${encodeURIComponent(p.key)}/${p.step || "film"}` : "./learn.html";
 })();
