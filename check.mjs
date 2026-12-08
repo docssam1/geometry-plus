@@ -1,5 +1,5 @@
 // 과정표의 영상 id가 실제 논증에 있는지 본다: node check.mjs (lete-on 저장소가 옆 폴더 ../lete-on 에 있어야 한다 — 영상·문제 엔진은 lete-on에 있다. 다른 곳이면 LETEON_DIR)
-import { STAGES } from "./course.js";
+import { ALL_STAGES as STAGES } from "./course.js";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 const LETEON = pathToFileURL(resolve(process.env.LETEON_DIR || new URL("../lete-on", import.meta.url).pathname)).href + "/";
