@@ -1,0 +1,36 @@
+/* Geometry Plus home only: GFIELD service links. */
+.gf-services { margin: 5px 0 21px; padding-top: 30px; border-top: 1px solid #e4e5e7; }
+.gf-services-head { margin: 0 0 17px; }
+.gf-services-head p { margin: 0 0 5px; color: #515c6d; font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+.gf-services-head h2 { margin: 0; font-size: clamp(21px, 3vw, 27px); font-weight: 800; line-height: 1.25; letter-spacing: -.035em; }
+.gf-services-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin: 0; padding: 0; list-style: none; }
+.gf-services-grid > li { display: flex; min-width: 0; }
+.gf-service { position: relative; isolation: isolate; display: flex; align-items: center; width: 100%; min-height: 122px; border: 1px solid color-mix(in srgb, var(--gf-tone) 18%, #fff); border-radius: 11px; background: linear-gradient(170deg, #fff 0%, var(--gf-paper) 41%, var(--gf-tint) 100%); color: #1b212b; box-shadow: 0 3px 8px #18264010, inset 0 1px 0 #fff; text-decoration: none; overflow: hidden; transition: box-shadow .18s ease, transform .18s ease; }
+.gf-service:hover { transform: translateY(-2px); box-shadow: 0 7px 16px #18264022, inset 0 1px 0 #fff; }
+.gf-service:focus-visible { outline: 2px solid var(--gf-tone); outline-offset: 3px; }
+.gf-service-copy { position: relative; z-index: 1; width: 66%; padding: 13px 7px 14px 16px; overflow-wrap: anywhere; word-break: keep-all; }
+.gf-service-brand { display: block; margin: 0 0 5px; color: var(--gf-tone); font-size: 11px; line-height: 1.18; font-weight: 800; letter-spacing: .025em; }
+.gf-service h3 { margin: 0; font-size: clamp(16px, 2vw, 19px); font-weight: 800; line-height: 1.2; letter-spacing: -.03em; }
+.gf-service-copy p { margin: 6px 0 0; color: #485360; font-size: 12px; font-weight: 500; line-height: 1.35; }
+.gf-service-image { position: absolute; inset: 0 0 0 auto; width: 36%; height: 100%; object-fit: cover; object-position: center; background: var(--gf-tint); mask-image: linear-gradient(to right, transparent, #000 18%); }
+.gf-service::after { content: ''; position: absolute; z-index: 1; pointer-events: none; inset: 0 0 auto; height: 40%; background: linear-gradient(169deg, #ffffff35, transparent 76%); }
+.gf-service-arrow { position: absolute; z-index: 2; top: 8px; right: 8px; display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid #fff; border-radius: 6px; background: #fffffff0; color: var(--gf-tone); box-shadow: 0 2px 5px #0002; font-size: 14px; font-weight: 800; line-height: 1; }
+.gf-service--lete-on { --gf-tone: #225447; --gf-tint: #e6f3ed; --gf-paper: #f6fbf8; }
+.gf-service--numbers-of-magic { --gf-tone: #59438b; --gf-tint: #efe9fa; --gf-paper: #faf7ff; }
+.gf-service--science-competition { --gf-tone: #225861; --gf-tint: #e1f0f1; --gf-paper: #f5fafb; }
+.gf-service--roadmap { --gf-tone: #80502c; --gf-tint: #f8edda; --gf-paper: #fffaf1; }
+.gf-service--geometry-game { --gf-tone: #344f84; --gf-tint: #e5effc; --gf-paper: #f6f9ff; }
+.gf-service--dossam-science { --gf-tone: #884d35; --gf-tint: #faeae2; --gf-paper: #fff8f4; }
+.gf-service--numbers-of-magic .gf-service-image { object-position: 53% 50%; }
+.gf-service--science-competition .gf-service-image { object-position: 51% 48%; }
+.gf-service--geometry-game .gf-service-image { object-position: 57% 50%; }
+@media (max-width: 650px) {
+  .gf-services { padding-top: 24px; }
+  .gf-services-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .gf-service { min-height: 103px; }
+  .gf-service-copy { padding-left: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gf-service { transition: none; }
+  .gf-service:hover { transform: none; }
+}
