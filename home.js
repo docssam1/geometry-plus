@@ -1,6 +1,6 @@
 // Geometry Plus 첫 화면: 레벨 카드 → 레벨 화면(#L1…) → 단계 화면(#단계 id), 프로그램 소개 장면 네 개
 import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261209l";
-import { PROBLEMS } from "./problems.js?v=20261209n";
+import { PROBLEMS } from "./problems.js?v=20261209o";
 import { NOTES } from "./note-data.js?v=20261209p";
 import { EXTRA } from "./note-extra.js?v=20261209p";
 import { linkText, CURRICULUM_BASIS } from "./curriculum.js?v=20261209i";

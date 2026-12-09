@@ -40,7 +40,7 @@ export const PROBLEMS = {
   "s2:10": { title: "각의 이등분선 작도하기", types: ["gp-order-angle-bisector"], note: "작도 순서 학습지 — 그림에는 주어진 것만(원장 2026-12-09)" },
   "s2:11": { title: "직선 위의 점에서 수선 긋기", types: ["gp-order-perp-on"], note: "작도 순서 학습지 — 그림에는 주어진 것만(원장 2026-12-09)" },
   "s2:12": { title: "직선 밖의 점에서 수선 내리기", types: ["gp-order-perp-from"], note: "작도 순서 학습지 — 그림에는 주어진 것만(원장 2026-12-09)" },
-  "s2:13": { title: "직선 밖의 점을 지나는 평행선 긋기", types: ["gp-order-parallel"], note: "작도 순서 학습지 — 그림에는 주어진 것만(원장 2026-12-09)" },
+  "s2:13": { title: "직선 밖의 점을 지나는 평행선 긋기", types: ["c2-parallel-angle", "gp-order-parallel"], note: "평행선과 동위각 확인 + 작도 순서 학습지 — 그림에는 주어진 것만(원장 2026-12-09)" },
   "s2:14": { title: "60°·30°·90°·45° 각 만들기", types: ["gp-order-special"], note: "작도 순서 학습지 — 그림에는 주어진 것만(원장 2026-12-09)" },
   "s2:15": { title: "작도할 수 없는 각 — 20°는 왜 안 될까", types: [], none: true, note: "작도를 직접 그리는 편이라 학습지를 두지 않는다(원장 2026-12-09)" },
   "s2:16": { title: "삼각형의 합동 조건과 대응 순서", types: ["gp-congruence-order"], note: "지오메트리 Plus 전용 생성기(gp-generators.js)" },

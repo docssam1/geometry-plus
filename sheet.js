@@ -2,7 +2,7 @@
 // 문제는 문제은행 생성기가 그 자리에서 만든다(지어내지 않는다). 그림도 문제은행과 같은 그리기를 쓴다.
 // 주소: sheet.html?k=<단계 id>:<편 번호>  (예 count:5)
 import { STAGES } from "./course.js?v=20261209k";
-import { PROBLEMS } from "./problems.js?v=20261209n";
+import { PROBLEMS } from "./problems.js?v=20261209o";
 import { linkText } from "./curriculum.js?v=20261209i";
 import { GP_TYPES } from "./gp-generators.js?v=20261209m";
 import { GENERATORS } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/generators.js?v=20261208m";
