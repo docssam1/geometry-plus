@@ -1,8 +1,8 @@
 // Geometry Plus 첫 화면: 레벨 카드 → 레벨 화면(#L1…) → 단계 화면(#단계 id), 프로그램 소개 장면 네 개
 import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261209m";
 import { PROBLEMS } from "./problems.js?v=20261209p";
-import { NOTES } from "./note-data.js?v=20261209p";
-import { EXTRA } from "./note-extra.js?v=20261209p";
+import { NOTES } from "./note-data.js?v=20261209q";
+import { EXTRA } from "./note-extra.js?v=20261209q";
 import { linkText, CURRICULUM_BASIS } from "./curriculum.js?v=20261209i";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -69,7 +69,7 @@ function showStage(id) {
   const items = s.items.map((i, n) => {
     const [name, ...rest] = i.title.split(" — "), pr = sheetOf(s, n);
     const tags = `<i>${esc(i.level)}</i>${i.build ? `<i class="is-build">작도</i>` : ""}${i.film ? "" : `<i class="is-soon">영상 준비 중</i>`}`;
-    const note = (NOTES[`${s.id}:${n + 1}`] || EXTRA[`${s.id}:${n + 1}`]?.conceptOnly) ? `<a class="sv-btn is-sub" href="./textbook.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">필기 교재</a>` : "";
+    const note = (NOTES[`${s.id}:${n + 1}`] || EXTRA[`${s.id}:${n + 1}`]?.conceptOnly) ? `<a class="sv-btn is-sub" href="./textbook.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">${s.id === "s6" && EXTRA[`s6:${n + 1}`]?.conceptOnly ? "개념 노트" : "필기 교재"}</a>` : "";
     const film = `<a class="sv-btn is-main" href="./learn.html#${encodeURIComponent(`${s.id}:${n + 1}`)}/${i.film ? "film" : "note"}">▶ 시작하기</a>`;   // 3D 보기 → 판서 → 필기 → 학습지가 한 화면에서 이어진다
     const sheet = pr ? `<a class="sv-btn is-sub" href="./sheet.html?k=${encodeURIComponent(`${s.id}:${n + 1}`)}">학습지</a>` : PROBLEMS[`${s.id}:${n + 1}`]?.none ? "" : `<span class="sv-btn is-off" title="${esc(PROBLEMS[`${s.id}:${n + 1}`]?.note || "")}">학습지 준비 중</span>`;
     return `<li class="sv-item${i.film ? " is-ready" : ""}"><span class="sv-no">${n + 1}</span><div class="sv-body">
@@ -82,6 +82,7 @@ function showStage(id) {
     <div class="sv-head"><a class="sv-back" href="#${levelOf(s.id)?.id || ""}">← ${esc(levelOf(s.id)?.ko || "레벨")} 단계 고르기</a>
       <div class="sv-title"><p class="eyebrow">${esc(levelOf(s.id)?.no || "")} ${esc(levelOf(s.id)?.ko || "")} · ${esc(NAMES[s.id] || s.mark)}</p><h1>${esc(s.title)}</h1>${s.lead ? `<p>${esc(s.lead)}</p>` : ""}<span class="sv-need">먼저 알아야 할 것 · ${esc(s.need)}</span></div></div>
     <nav class="sv-tabs" aria-label="다른 단계">${STAGES.filter((x) => levelOf(x.id) === levelOf(s.id)).map((x) => `<a href="#${x.id}"${x.id === s.id ? ' aria-current="page"' : ""}>${esc(NAMES[x.id] || x.mark)} ${esc(x.title)}</a>`).join("")}</nav>
+    ${s.id === "s6" ? `<div class="sv-acts"><a class="sv-btn is-sub" href="./pdf/s6-circle-book.pdf" download>원 단원 교재 모음 PDF</a></div>` : ""}
     <ol class="sv-list">${items}</ol>`;
   scrollTo(0, 0);
 }

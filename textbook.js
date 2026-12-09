@@ -1,7 +1,7 @@
 // 교재 쪽 — 인쇄해서 종이에 필기한다(원장 2026-12-08: 태블릿이 아니라 교재를 내려받아 인쇄·필기·문제 풀이).
 // 1쪽: 미리 인쇄된 선분·각 + 컴퍼스 바늘 자리(○) + 단계 목록 + 이유 쓰는 줄 / 2쪽: 맞춰 보는 완성 그림과 정리.
-import { NOTES } from "./note-data.js?v=20261209p";
-import { EXTRA } from "./note-extra.js?v=20261209p";
+import { NOTES } from "./note-data.js?v=20261209q";
+import { EXTRA } from "./note-extra.js?v=20261209q";
 import { STAGES } from "./course.js?v=20261209m";
 import { linkText } from "./curriculum.js?v=20261209i";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208z";
@@ -36,7 +36,8 @@ function turn(g) {
   return { segs: g.segs.map(([a, b]) => [T(a), T(b)]), dots: g.dots.map(T), names: g.names.map(([t, p]) => [t, T(p)]) };
 }
 function figure(done, second, guideStep) {
-  const o = [], g = second === 3 ? note.given3 : second ? turn(note.given2) : note.given;
+  const o = [], g = second === 3 ? note.given3 : second ? (note.given2.circles?.length ? note.given2 : turn(note.given2)) : note.given;
+  (g.circles || []).forEach(({ c, r }) => o.push(`<circle cx="${c.x}" cy="${c.y}" r="${r}" fill="none" stroke="${INK}" stroke-width="1.5"/>`));
   g.segs.forEach(([a, b]) => o.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>`));
   g.dots.forEach((p) => o.push(`<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="${INK}"/>`));
   g.names.forEach(([t, p]) => o.push(`<text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${t}</text>`));
@@ -69,7 +70,7 @@ function figure(done, second, guideStep) {
 const svg = (done, second, guideStep) => `<svg viewBox="110 14 420 316" role="img" aria-label="${guideStep != null ? `${guideStep + 1}단계 길잡이` : done ? "완성 그림" : "그리는 칸"}">${figure(done, second, guideStep)}</svg>`;
 
 // ── 쪽 ──
-const X = EXTRA[key] || {}, TOTAL = CONCEPT ? 3 : X.cover ? 4 : 2;
+const X = EXTRA[key] || {};
 const stepNo = (sid.replace(/\D/g, "") || key.split(":")[1] || "");
 const stepName = esc(NAMES[sid] || sid);
 // 큰 머리 띠(표지 쪽) · 얇은 머리줄(나머지 쪽)
@@ -142,7 +143,7 @@ const p1 = CONCEPT ? "" : wrap(run("필기 쪽"), `${who}${know}
   <div class="tb-cols">
     <div class="tb-colL">
       <div class="tb-draw"><span class="tb-draw-tag">1 따라 그려요</span>${svg(false)}</div>
-      <div class="tb-draw"><span class="tb-draw-tag">2 혼자 해 봐요 <span class="tb-home">집에서 한 번 더</span></span>${svg(false, 2)}</div>
+      <div class="tb-draw"><span class="tb-draw-tag">${esc(T.second || "2 혼자 해 봐요")} <span class="tb-home">집에서 한 번 더</span></span>${svg(false, 2)}</div>
     </div>
     <div class="tb-colR">
       <div><span class="tb-tag">예제</span><ol class="tb-steps">${steps}</ol></div>
