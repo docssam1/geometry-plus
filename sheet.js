@@ -79,7 +79,7 @@ async function main() {
   const sections = [];
   for (const t of types) {
     const g = genOf(t), seen = new Set(), list = [];
-    const target = t.id.startsWith("gp-fact-") && !only ? 2 : per;
+    const target = t.id.startsWith("gp-order-") && types.length > 1 ? 1 : t.id.startsWith("gp-fact-") && !only ? 2 : per;
     for (let i = 0, attempt = seed % 97; list.length < target && attempt < seed % 97 + 400; attempt += 1) {
       let p = null;
       try { p = g({ max: 30, difficulty: ladder[Math.min(i, ladder.length - 1)] }, attempt); } catch { p = null; }
