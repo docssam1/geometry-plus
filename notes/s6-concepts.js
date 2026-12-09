@@ -10,7 +10,7 @@ const length = ([x, y]) => Math.hypot(x, y);
 const orbit = (a, r = R, o = O) => plus(o, [r * Math.cos(rad(a)), r * Math.sin(rad(a))]);
 const bearing = ([x, y], [u, v]) => deg(Math.atan2(v - y, u - x));
 const turn = (n) => (n % 360 + 360) % 360;
-const n = (x) => Number(x.toFixed(7));
+const n = (x) => Number(x.toFixed(9));
 const xy = (p) => p.map(n).join(" ");
 const at = ([x, y], names) => `${names[0]}="${n(x)}" ${names[1]}="${n(y)}"`;
 const esc = (s) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
@@ -40,7 +40,11 @@ const intercepted = (a, b, p) => {
 function inscribed(a, b, p, { q, highlight = false, given = "", rays = false } = {}) {
   const pts = { A: orbit(a), B: orbit(b), P: orbit(p) }, { A, B, P } = pts;
   const sweep = intercepted(a, b, p);
-  const compare = q === undefined ? "" : line(pts.Q = orbit(q), A) + line(pts.Q, B) + corner(pts.Q, A, B, 15, OCHRE);
+  let compare = "";
+  if (q !== undefined) {
+    const Q = pts.Q = orbit(q);
+    compare = line(Q, A) + line(Q, B) + corner(Q, A, B, 15, OCHRE);
+  }
   return rim() + (highlight ? arc(O, R, a, sweep, BLUE, 3.6) : "") + line(P, A) + line(P, B) + compare
     + (rays ? line(O, A, SOFT, true) + line(O, B, SOFT, true) + arc(O, 22, a, sweep, OCHRE, 1.9) + origin() : "")
     + corner(P, A, B, 16) + names(pts) + (given ? text(given, [233, 119]) : "");

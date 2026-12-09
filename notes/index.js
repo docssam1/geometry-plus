@@ -27,7 +27,7 @@ import s53 from "./s5-3.js?v=8";
 import s54 from "./s5-4.js?v=8";
 import s55 from "./s5-5.js?v=8";
 import s56 from "./s5-6.js?v=8";
-import circles from "./s6-concepts.js?v=1";
+import circles from "./s6-concepts.js?v=2";
 import circleConstructions from "./s6-constructions.js?v=1";
 export const MORE = {
   ...circles,
