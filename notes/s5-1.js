@@ -1,4 +1,4 @@
-import { P, add, sub, mul, dot, cross, dist, unit, mid, near, must, edges, triangle, meet, circInt, arcAt, circle, drawing, extra, construction } from "./s5-kit.js?v=1";
+import { P, add, sub, mul, dot, cross, dist, unit, mid, near, must, edges, triangle, meet, circInt, arcAt, circle, drawing, extra, construction } from "./s5-kit.js?v=2";
 
 const title = "외심과 외접원 작도하기", goal = "세 변의 수직이등분선이 만나는 점을 찾아 외접원을 그려요.";
 const [A, B, C] = triangle;

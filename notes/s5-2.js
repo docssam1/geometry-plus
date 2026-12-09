@@ -1,4 +1,4 @@
-import { P, add, sub, mul, dot, cross, dist, unit, angle, near, must, edges, foot, triangle, meet, circInt, arcAt, arcBetween, circle, right, drawing, extra, construction } from "./s5-kit.js?v=1";
+import { P, add, sub, mul, dot, cross, dist, unit, angle, near, must, edges, foot, triangle, meet, circInt, arcAt, arcBetween, circle, right, drawing, extra, construction } from "./s5-kit.js?v=2";
 
 const title = "내심과 내접원 작도하기", goal = "세 각의 이등분선이 만나는 점을 찾아 내접원을 그려요.";
 const [A, B, C] = triangle;

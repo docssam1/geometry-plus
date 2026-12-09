@@ -1,7 +1,7 @@
 // 교재 쪽 — 인쇄해서 종이에 필기한다(원장 2026-12-08: 태블릿이 아니라 교재를 내려받아 인쇄·필기·문제 풀이).
 // 1쪽: 미리 인쇄된 선분·각 + 컴퍼스 바늘 자리(○) + 단계 목록 + 이유 쓰는 줄 / 2쪽: 맞춰 보는 완성 그림과 정리.
-import { NOTES } from "./note-data.js?v=20261209step5";
-import { EXTRA } from "./note-extra.js?v=20261209step5";
+import { NOTES } from "./note-data.js?v=20261209p";
+import { EXTRA } from "./note-extra.js?v=20261209p";
 import { STAGES } from "./course.js?v=20261209j";
 import { linkText } from "./curriculum.js?v=20261209i";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208z";
@@ -167,4 +167,11 @@ function practicePage() {
     <p class="tb-pr-a">${esc(q.ans || "이름과 기호")} <i></i></p></div>`).join("");
   return wrap(run("써 보기"), `${who}<div class="tb-prs">${boxes}</div>`, 3);
 }
-$("pages").innerHTML = CONCEPT ? coverPage() + conceptPage() + practicePage() : (X.cover ? coverPage() + conceptPage() : "") + p1 + p2;
+// 정답(써 보기 다음 쪽)
+function keyPage() {
+  const K = X.keys || [];
+  if (!K.length) return "";
+  const rows = K.map(([a, why], i) => `<li><b class="tb-key-no">${i + 1}</b><div><strong>${S(a)}</strong><p class="tb-key-w">${S(why)}</p></div></li>`).join("");
+  return wrap(run("정답"), `<div class="tb-keyhead"><p class="tb-ck">ANSWER · 정답</p><h2 class="tb-h2">써 보기 정답</h2></div><ol class="tb-keys">${rows}</ol>`, 4);
+}
+$("pages").innerHTML = CONCEPT ? coverPage() + conceptPage() + practicePage() + keyPage() : (X.cover ? coverPage() + conceptPage() : "") + p1 + p2;

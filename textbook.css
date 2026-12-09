@@ -232,3 +232,11 @@ html.embed .tb-bar { justify-content: flex-end; }
 .tb-draw:has(.tb-pr-writing) { background-image: none; }
 .tb-pr-writing { width: 100%; padding: 4mm; }
 .tb-pr-writing .tb-line { height: 9mm; }
+
+/* 써 보기 정답 쪽 */
+.tb-keys { list-style: none; margin: 6mm 0 0; padding: 0; display: flex; flex-direction: column; gap: 5mm; }
+.tb-keys li { display: flex; gap: 10px; align-items: flex-start; padding-bottom: 5mm; border-bottom: 1px solid var(--hair); }
+.tb-key-no { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font: 600 9pt/22px "GP Sans", sans-serif; text-align: center; }
+.tb-keys strong { display: block; font: 700 12pt/1.4 "GP Sans", sans-serif; color: var(--green-d); }
+.tb-keys .tb-key-w { margin: 3px 0 0; font: 400 9.5pt/1.7 "GP Sans", sans-serif; color: var(--body); }
+.tb-keyhead { margin-top: 4mm; } .tb-keyhead .tb-h2 { margin-top: 1mm; }

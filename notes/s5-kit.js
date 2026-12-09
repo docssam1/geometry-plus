@@ -65,11 +65,11 @@ export function drawing(pts, { lines = [], paths = [], names = [], box = [300, 1
   return g.segs.map((l) => path(l, "#1b1815")).join("") + lines.map((l) => path(l, "#2a5ab0", "5 3")).join("") + paths.map((l) => path(l, "#2a5ab0")).join("") + g.dots.map((p, i) => { const q = m(p), label = add(q, mul(unit(sub(q, c)), 14)); return `<circle cx="${q.x}" cy="${q.y}" r="2.4" fill="#1b1815"/><text x="${label.x}" y="${label.y}" dominant-baseline="middle" text-anchor="middle" font-size="14" font-family="GP Sans, sans-serif">${"ㄱㄴㄷ"[i]}</text>`; }).join("") + names.map((n) => named(...n)).join("");
 }
 export const svg = (body, title) => `<svg viewBox="0 0 300 170" role="img" aria-label="${title}">${body}</svg>`;
-export function extra({ title, goal, intro, terms, pre, chart, chartTitle, sections, ans, chartNotes, table, more, practice }) {
+export function extra({ title, goal, intro, terms, pre, chart, chartTitle, sections, ans, chartNotes, table, more, practice, keys }) {
   return { title, goal, conceptOnly: !!practice,
     cover: { figTitle: chartTitle, figSub: goal, heroSvg: svg(chart, chartTitle), drop: intro[0][0], lead: intro[0].slice(1), body: intro[1], pre, chips: [...terms.map(([t]) => t), "개념 정리", practice ? "써 보기" : "따라 그리기"], noteQ: pre[0], terms },
     concept: { sections: sections.map(([t, items], i) => ({ h: "ABC"[i], t, items })), ans, chartTitle, chartSvg: svg(chart, chartTitle), chartNotes, table: { head: table[0], rows: table.slice(1) }, plusH: more[0], plusT: more[1], sideNote: ["그림 읽기", chartNotes[0]] },
-    practice
+    practice, keys
   };
 }
 export function construction({ title, goal, pts, steps, heads, key, sample, think, check, second, third, thirdTitle }) {

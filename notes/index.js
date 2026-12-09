@@ -1,12 +1,12 @@
-import c1 from "./count-1.js";
-import c2 from "./count-2.js";
-import c3 from "./count-3.js";
-import c4 from "./count-4.js";
-import c5 from "./count-5.js";
-import c6 from "./count-6.js";
-import c7 from "./count-7.js";
-import c8 from "./count-8.js";
-import b11 from "./basic1-1.js";
+import c1 from "./count-1.js?v=8";
+import c2 from "./count-2.js?v=8";
+import c3 from "./count-3.js?v=8";
+import c4 from "./count-4.js?v=8";
+import c5 from "./count-5.js?v=8";
+import c6 from "./count-6.js?v=8";
+import c7 from "./count-7.js?v=8";
+import c8 from "./count-8.js?v=8";
+import b11 from "./basic1-1.js?v=8";
 import n1 from "./s2-1.js";
 import n2 from "./s2-2.js";
 import n3 from "./s2-3.js";
@@ -23,10 +23,10 @@ import n15 from "./s2-15.js";
 import n16 from "./s2-16.js";
 import s51 from "./s5-1.js?v=1";
 import s52 from "./s5-2.js?v=1";
-import s53 from "./s5-3.js?v=1";
-import s54 from "./s5-4.js?v=1";
-import s55 from "./s5-5.js?v=1";
-import s56 from "./s5-6.js?v=1";
+import s53 from "./s5-3.js?v=8";
+import s54 from "./s5-4.js?v=8";
+import s55 from "./s5-5.js?v=8";
+import s56 from "./s5-6.js?v=8";
 export const MORE = {
   "count:1": c1,
   "count:2": c2,

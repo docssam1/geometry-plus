@@ -1,4 +1,4 @@
-import { P, add, mul, dist, near, must, angle, triangle, arcBetween, drawing, extra } from "./s5-kit.js?v=1";
+import { P, add, mul, dist, near, must, angle, triangle, arcBetween, drawing, extra } from "./s5-kit.js?v=2";
 
 function diagram(pts, whole = false) {
   const [a, b, c] = pts, [x, y, z] = [dist(b, c), dist(c, a), dist(a, b)];
@@ -14,7 +14,8 @@ export default { note: null, extra: extra({ title, goal: "각의 이등분과 �
   sections: [["두 각을 반으로", ["∠ㅇㄴㄷ은 ∠ㄱㄴㄷ의 {a}이에요.", "∠ㅇㄷㄴ도 ∠ㄱㄷㄴ의 절반이에요."]], ["세 각의 합", ["삼각형 ㅇㄴㄷ의 세 각의 합은 {b}예요.", "따라서 ∠ㄴㅇㄷ = {c} + (∠ㄴㄱㄷ의 절반)이에요."]]],
   ans: { a: "절반", b: "180°", c: "90°" }, table: [["∠ㄴㄱㄷ", "그 각의 절반", "∠ㄴㅇㄷ"], ["50°", "25°", "115°"], ["90°", "45°", "135°"]],
   more: ["늘 둔각이에요", "삼각형의 각 ㄱ은 0°보다 크고 180°보다 작아요. 그래서 ∠ㄴㅇㄷ은 90°보다 크고 180°보다 작아요."],
-  practice: [
+  keys: [["122°", "∠ㄴㅇㄷ = 90° + 64° ÷ 2 = 122°"], ["60°", "120° − 90° = 30°이고, 그 두 배라서 ∠ㄴㄱㄷ = 60°"], ["밑각 35°, 25° / ∠ㄴㅇㄷ = 120°", "내심은 각을 반으로 나눠요. 180° − 35° − 25° = 120°"], ["이유", "∠ㄴㅇㄷ = 90° + (∠ㄱ의 반)이고, ∠ㄱ은 0°보다 크니까 언제나 90°보다 커요."]],
+    practice: [
     { ask: "∠ㄴㄱㄷ = 64°예요. ∠ㄴㅇㄷ을 구해요.", svg: diagram(triangle, true), ans: "∠ㄴㅇㄷ" },
     { ask: "∠ㄴㅇㄷ = 120°예요. ∠ㄴㄱㄷ을 구해요.", svg: diagram([P(100, 28), P(22, 130), P(205, 130)]), ans: "∠ㄴㄱㄷ" },
     { ask: "각 ㄴ과 각 ㄷ이 각각 70°, 50°예요. 작은 삼각형의 두 밑각을 구해 그림에 쓰고 ∠ㄴㅇㄷ을 구해요.", svg: diagram([P(65, 25), P(25, 135), P(160, 135)]), ans: "∠ㄴㅇㄷ" },
