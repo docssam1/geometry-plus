@@ -81,18 +81,23 @@ html.embed .gs-bar a { display: none; }
 :root { --desk: #eaeff7; --paper: #fff; --hair: #dbe4f3; --rule: #b8c6e0; --green: #2a5ab0; --green-d: #1b3a78; --green-l: #e8eefa; --dim: #6b7390; --c1: #2a5ab0; --c2: #f08a24; --c3: #14a08c; --c4: #7b52c9; --c5: #e0527e; --c6: #e3a812; }
 .gs-bar { background: #fff; }
 html, body { background: var(--desk) !important; }
-.gs-paper { padding-top: 0; overflow: hidden; }
-.gs-hero { margin: 0 -14mm; padding: 9mm 14mm 7mm; background: linear-gradient(105deg, #1b3a78, #2f6bc9); color: #fff; }
-.gs-hero .gs-band { color: #fff; border-bottom-color: rgba(255,255,255,.45); }
-.gs-hero .gs-band span:last-child { color: rgba(255,255,255,.85); }
-.gs-hero h1 { color: #fff; }
-.gs-hero .gs-lead { color: rgba(255,255,255,.82); }
-.gs-hero .gs-link { color: rgba(255,255,255,.8); }
-.gs-hero .gs-link b { color: #ffd27a; }
-.gs-dash { display: flex; gap: 2mm; height: 1.6mm; margin: 0 -14mm 4mm; }
-.gs-dash i { flex: 1; } .gs-dash i:nth-child(6n+1) { background: var(--c2); } .gs-dash i:nth-child(6n+2) { background: var(--c6); } .gs-dash i:nth-child(6n+3) { background: var(--c3); } .gs-dash i:nth-child(6n+4) { background: var(--c5); } .gs-dash i:nth-child(6n+5) { background: var(--c4); } .gs-dash i:nth-child(6n) { background: #7fb2ff; }
+.gs-paper { padding-top: 12mm; }
+/* 머리 = 필기 교재(textbook.css)와 같은 틀: 작은 머리줄 → 번호 원 + 명조 제목 + 교과 연결 → 검은 줄 → 이름·날짜 */
+.gs-kicker { display: flex; justify-content: space-between; font-size: 8.5pt; font-weight: 600; letter-spacing: .14em; color: var(--green); }
+.gs-kicker span:last-child { letter-spacing: .02em; color: var(--dim); font-weight: 500; }
+.gs-title { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding-bottom: 9px; border-bottom: 1.6px solid var(--ink); }
+.gs-no { flex: none; width: 11mm; height: 11mm; border-radius: 50%; border: 1.4px solid var(--green); color: var(--green); font: 700 15pt/10mm "GP Sans", sans-serif; text-align: center; box-sizing: border-box; }
+.gs-head .gs-title h1 { margin: 0; font: 700 19pt/1.3 "GP Serif", serif; letter-spacing: -.02em; }
+.gs-title .gs-lead { margin: 2px 0 0; font: 400 9.5pt/1.5 "GP Sans", sans-serif; color: var(--dim); }
+.gs-goal { margin: 0 0 0 auto; max-width: 62mm; font-size: 8.3pt; line-height: 1.55; color: var(--dim); }
+.gs-goal b { color: var(--green-d); font-weight: 600; margin-right: 4px; }
+.gs-info { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 9px; font-size: 8.3pt; color: var(--dim); }
+.gs-info b { color: var(--green); font-weight: 600; margin-right: 6px; }
+.gs-who { display: flex; gap: 14px; font-weight: 500; }
+.gs-who i { display: inline-block; width: 24mm; border-bottom: 1px solid #9a9282; height: 11px; margin: 0 5px; }
+.gs-types li b { color: #fff; background: var(--c1); padding: 1px 7px; border-radius: 99px; font-size: 10.5px; }
+.gs-types li.c2 b { background: var(--c2); } .gs-types li.c3 b { background: var(--c3); } .gs-types li.c4 b { background: var(--c4); } .gs-types li.c5 b { background: var(--c5); } .gs-types li.c6 b { background: #c48f0a; }
 .gs-types { border-top: 0; padding-top: 2px; }
-.gs-types b { color: var(--c1); }
 .gs-type { --tc: var(--c1); --tl: #e8eefa; }
 .gs-type.c2 { --tc: var(--c2); --tl: #fdf0e1; } .gs-type.c3 { --tc: var(--c3); --tl: #e0f4f0; } .gs-type.c4 { --tc: var(--c4); --tl: #eee8fa; } .gs-type.c5 { --tc: var(--c5); --tl: #fbe8ee; } .gs-type.c6 { --tc: #c48f0a; --tl: #fdf5d8; }
 .gs-type-head { background: var(--tl); border-left-color: var(--tc); border-radius: 0 6px 6px 0; }
@@ -101,8 +106,8 @@ html, body { background: var(--desk) !important; }
 .gs-q-ans i { border-bottom-color: var(--rule); }
 .gs-key-type { background: var(--green-l); border-left-color: var(--c1); }
 .gs-key-list span { color: var(--c1); }
-@media print { .gs-hero, .gs-dash, .gs-type-no, .gs-q-no { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
-@media (max-width: 640px) { .gs-hero { margin: 0 -14px; padding: 18px 14px; } .gs-dash { margin: 0 -14px 12px; } }
+@media print { .gs-types b, .gs-type-no, .gs-q-no { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media (max-width: 640px) { .gs-goal { display: none; } }
 
 </style>
 </head>
@@ -110,6 +115,6 @@ html, body { background: var(--desk) !important; }
 <nav class="gs-bar"><a href="./index.html">← 과정표</a><select id="level" aria-label="난이도"><option value="">보통</option><option value="easy">더 쉽게</option><option value="hard">더 어렵게</option></select><button type="button" id="again">새 문제로 더 풀기</button><button type="button" id="showKey">정답 보기</button><button type="button" id="print" class="is-main">인쇄</button></nav>
 <main id="sheet"><p class="gs-missing">학습지를 만들고 있어요…</p></main>
 <script src="https://lete-on.gfieldacademy.net/geometry/shared/question-bank.js?v=20260829g"></script>
-<script type="module" src="./sheet.js?v=20261209i"></script>
+<script type="module" src="./sheet.js?v=20261209l"></script>
 </body>
 </html>

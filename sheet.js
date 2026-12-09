@@ -2,7 +2,7 @@
 // 문제는 문제은행 생성기가 그 자리에서 만든다(지어내지 않는다). 그림도 문제은행과 같은 그리기를 쓴다.
 // 주소: sheet.html?k=<단계 id>:<편 번호>  (예 count:5)
 import { STAGES } from "./course.js?v=20261209j";
-import { PROBLEMS } from "./problems.js?v=20261209j";
+import { PROBLEMS } from "./problems.js?v=20261209k";
 import { linkText } from "./curriculum.js?v=20261209i";
 import { GP_TYPES } from "./gp-generators.js?v=20261209g";
 import { GENERATORS } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/generators.js?v=20261208m";
@@ -112,15 +112,10 @@ async function main() {
   root.innerHTML = `
     <div class="gs-paper">
       <header class="gs-head">
-        <div class="gs-hero">
-          <div class="gs-band"><span>GEOMETRY PLUS · 학습지</span><span>${esc(stage.mark)} · ${esc(stage.title)}</span></div>
-          <h1>${esc(title)}</h1>
-          ${item.title.includes(" — ") ? `<p class="gs-lead">${esc(item.title.split(" — ").slice(1).join(" — "))}</p>` : ""}
-          <p class="gs-link"><b>교과 연결</b>${esc(linkText(key))}</p>
-        </div>
-        <div class="gs-dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="gs-meta"><span>이름<i></i></span><span>날짜<i></i></span><span>맞은 개수<i></i><em>/ ${n}</em></span></div>
-        <ol class="gs-types">${sections.map((s, si) => `<li><b>유형 ${si + 1}</b>${esc(s.type.label)}<small>${s.list.length}문항</small></li>`).join("")}</ol>
+        <div class="gs-kicker"><span>GEOMETRY PLUS · 학습지</span><span>${esc(stage.mark)} · ${esc(stage.title)}</span></div>
+        <div class="gs-title"><span class="gs-no">${esc(String(key).split(":")[1] || "")}</span><div><h1>${esc(title)}</h1>${item.title.includes(" — ") ? `<p class="gs-lead">${esc(item.title.split(" — ").slice(1).join(" — "))}</p>` : ""}</div><p class="gs-goal"><b>교과 연결</b>${esc(linkText(key))}</p></div>
+        <div class="gs-info"><span><b>학습지</b>유형 ${sections.length}개 · ${n}문항</span><span class="gs-who"><span>이름<i></i></span><span>날짜<i></i></span><span>맞은 개수<i></i>/ ${n}</span></span></div>
+        <ol class="gs-types">${sections.map((s, si) => `<li class="c${(si % 6) + 1}"><b>유형 ${si + 1}</b>${esc(s.type.label)}<small>${s.list.length}문항</small></li>`).join("")}</ol>
       </header>
       ${body}
     </div>
