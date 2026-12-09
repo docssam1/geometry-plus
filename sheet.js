@@ -76,14 +76,20 @@ async function main() {
   const nativeRandom = Math.random;
   let st = seed >>> 0;
   Math.random = () => { st = (st + 0x6d2b79f5) >>> 0; let t = st; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  // 평행각 유형은 여러 소유형 중 무작위로 뽑으므로, 해당 편의 핵심 유형은 첫 문항에 보장한다.
+  const requiredParallelFamily = { "s1:2": "parallel-corresponding", "s1:3": "parallel-corresponding", "s1:4": "parallel-bend", "s2:13": "parallel-corresponding" };
   const sections = [];
   for (const t of types) {
     const g = genOf(t), seen = new Set(), list = [];
     const target = t.id.startsWith("gp-order-") && types.length > 1 ? 1 : t.id.startsWith("gp-fact-") && !only ? 2 : per;
+    const requiredFamily = t.id === "c2-parallel-angle" ? requiredParallelFamily[key] : null;
     for (let i = 0, attempt = seed % 97; list.length < target && attempt < seed % 97 + 400; attempt += 1) {
       let p = null;
-      try { p = g({ max: 30, difficulty: ladder[Math.min(i, ladder.length - 1)] }, attempt); } catch { p = null; }
+      const requireFamily = Boolean(requiredFamily) && i === 0;
+      const difficulty = requireFamily ? (requiredFamily === "parallel-bend" ? 2 : 1) : ladder[Math.min(i, ladder.length - 1)];
+      try { p = g({ max: 30, difficulty }, attempt); } catch { p = null; }
       if (!p || !p.prompt) continue;
+      if (requireFamily && p.family !== requiredFamily) continue;
       const pic = visualOf(p.visual);
       if (pic === null) continue;
       const sig = t.id.startsWith("gp-fact-") && !only ? plain(p.prompt).split("\n")[0] : plain(p.prompt) + "|" + plain(p.answer) + "|" + JSON.stringify(p.visual || "");
