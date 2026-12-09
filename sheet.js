@@ -2,7 +2,7 @@
 // 문제는 문제은행 생성기가 그 자리에서 만든다(지어내지 않는다). 그림도 문제은행과 같은 그리기를 쓴다.
 // 주소: sheet.html?k=<단계 id>:<편 번호>  (예 count:5)
 import { STAGES } from "./course.js?v=20261209j";
-import { PROBLEMS } from "./problems.js?v=20261209m";
+import { PROBLEMS } from "./problems.js?v=20261209n";
 import { linkText } from "./curriculum.js?v=20261209i";
 import { GP_TYPES } from "./gp-generators.js?v=20261209m";
 import { GENERATORS } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/generators.js?v=20261208m";
@@ -90,7 +90,7 @@ async function main() {
       if (seen.has(sig)) continue;
       seen.add(sig); list.push({ ...p, pic }); i += 1;
     }
-    if (list.length) sections.push({ type: t, list });
+    if (list.length) sections.push({ type: { ...t, label: (plan.labels || {})[t.id] || t.label }, list });
   }
   Math.random = nativeRandom;
 

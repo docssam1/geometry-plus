@@ -6,7 +6,7 @@ export const PROBLEMS = {
   "count:3": { title: "선의 개수 — 점을 둘씩 이으면", types: ["complete-graph-segment-count", "g1-summer-circle-point-segments"], note: "" },
   "count:4": { title: "각의 개수 — 반직선이 늘 때마다", types: ["gp-angle-count"], note: "지오메트리 Plus 전용 생성기(gp-generators.js)" },
   "count:5": { title: "삼각형의 개수 ① — 밑변의 선분 하나가 삼각형 하나", types: ["triangle-figure-count","triangle-count"], note: "" },
-  "count:6": { title: "삼각형의 개수 ② — 칸으로 나눈 삼각형에서 △와 ▽", types: ["regular-triangle-grid-count-book5","triangle-count","triangle-figure-count"], note: "" },
+  "count:6": { title: "삼각형의 개수 ② — 칸으로 나눈 삼각형에서 △와 ▽", labels: { "regular-triangle-grid-count-book5": "크고 작은 정삼각형의 개수" }, types: ["regular-triangle-grid-count-book5","triangle-count","triangle-figure-count"], note: "" },
   "count:7": { title: "사각형의 개수 — 가로 선분 × 세로 선분", types: ["square-count", "strip-rectangle-count-b5", "square-grid-count-book5"], note: "" },
   "count:8": { title: "특정 칸이 들어간 도형의 개수 — 왼쪽·오른쪽·위·아래로 넓히는 가짓수의 곱", types: ["gp-star-cell"], note: "지오메트리 Plus 전용 생성기(gp-generators.js)" },
   "basic2:1": { title: "두 점 사이의 거리와 중점", types: ["midpoint-number-line","segment-chain-distance","number-line-midpoint-book6"], note: "" },

@@ -1,6 +1,6 @@
 // 이어서 공부 — 편마다 영상 → 교재 쪽 → 학습지가 한 화면에서 차례로 이어진다(원장 2026-12-08).
 import { STAGES, filmHref } from "./course.js?v=20261209j";
-import { PROBLEMS } from "./problems.js?v=20261209m";
+import { PROBLEMS } from "./problems.js?v=20261209n";
 import { NOTES } from "./note-data.js?v=20261209m";
 import { EXTRA } from "./note-extra.js?v=20261209m";
 const $ = (id) => document.getElementById(id);
