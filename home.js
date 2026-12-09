@@ -35,7 +35,6 @@ const stageCard = (s) => {
   return `<a class="stage-card stage-card-display ${COLORS[s.id] || "c-slate"}" role="listitem" href="#${s.id}">
     <span class="sc-no">${esc(NAMES[s.id] || s.mark)}</span>
     <span class="sc-name">${esc(s.title)}</span>
-    ${s.lead ? `<span class="sc-desc">${esc(s.lead)}</span>` : ""}
     <span class="sc-meta">${s.items.length}편 · 영상 ${films} · 학습지 ${sheets}</span>
     <span class="sc-arrow" aria-hidden="true">→</span>
   </a>`;
