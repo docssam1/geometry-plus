@@ -1,7 +1,7 @@
 // 교재 쪽 — 인쇄해서 종이에 필기한다(원장 2026-12-08: 태블릿이 아니라 교재를 내려받아 인쇄·필기·문제 풀이).
 // 1쪽: 미리 인쇄된 선분·각 + 컴퍼스 바늘 자리(○) + 단계 목록 + 이유 쓰는 줄 / 2쪽: 맞춰 보는 완성 그림과 정리.
-import { NOTES } from "./note-data.js?v=20261209d";
-import { EXTRA } from "./note-extra.js?v=20261209d";
+import { NOTES } from "./note-data.js?v=20261209step5";
+import { EXTRA } from "./note-extra.js?v=20261209step5";
 import { STAGES } from "./course.js?v=20261209j";
 import { linkText } from "./curriculum.js?v=20261209i";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208z";
@@ -35,7 +35,7 @@ function turn(g) {
   const T = (p) => { const q = rot(p); return { x: 320 + (q.x - mx) * k, y: 172 + (q.y - my) * k }; };
   return { segs: g.segs.map(([a, b]) => [T(a), T(b)]), dots: g.dots.map(T), names: g.names.map(([t, p]) => [t, T(p)]) };
 }
-function figure(done, second) {
+function figure(done, second, guideStep) {
   const o = [], g = second === 3 ? note.given3 : second ? turn(note.given2) : note.given;
   g.segs.forEach(([a, b]) => o.push(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>`));
   g.dots.forEach((p) => o.push(`<circle cx="${p.x}" cy="${p.y}" r="2.5" fill="${INK}"/>`));
@@ -43,16 +43,21 @@ function figure(done, second) {
   if (second) return o.join("");
   if (!done) {                                                         // 바늘 자리: 번호 있는 ○
     // 따라 그리는 길잡이: 흐린 점선만(완성 도형을 진하게 인쇄하지 않는다 — 원장 2026-12-09 「가이드는 있어도 도형이 있으면 안 돼」)
-    note.steps.forEach((st) => (st.guide || []).forEach((poly) => o.push(`<path d="${pathOf(poly)}" fill="none" stroke="#aab6cc" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/>`)));
+    note.steps.forEach((st, i) => {
+      if (guideStep != null && i > guideStep) return;
+      const current = i === guideStep;
+      (st.guide || []).forEach((poly) => o.push(`<path d="${pathOf(poly)}" fill="none" stroke="${current ? "#8298bd" : guideStep == null ? "#aab6cc" : "#cbd4e3"}" stroke-width="${current ? 2.5 : 1}" stroke-dasharray="${guideStep == null ? "3 4" : "6 5"}" stroke-linecap="round"/>`));
+    });
     const pins = {};                                                   // 같은 자리에 꽂는 단계는 한 ○에 모아 쓴다
     note.steps.forEach((st, i) => { if (st.pin) { const k = `${st.pin.at.x},${st.pin.at.y}`; (pins[k] = pins[k] || { p: st.pin.at, n: [], name: st.pin.name }).n.push(i + 1); } });
     Object.values(pins).forEach(({ p, n, name }) => o.push(`<circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="${GREEN}" stroke-width="1.4"/><text x="${p.x}" y="${p.y - 18}" text-anchor="middle" font-size="14" font-weight="700" fill="${GREEN}" font-family="GP Sans, sans-serif">바늘 ${n.join("·")}${name ? ` (${name})` : ""}</text>`));
     return o.join("");
   }
   note.steps.forEach((st) => {
-    if (st.arcs) {
-      st.arcs.forEach((a, i) => { const pts = st.guide[st.arcs.indexOf(a)]; o.push(`<path d="${pathOf(pts)}" fill="none" stroke="${SOFT}" stroke-width="1"/>`); });
-      st.guide.slice(st.arcs.length).forEach((poly) => o.push(`<path d="${pathOf(poly)}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`));   // 호와 함께 긋는 선
+    const arcCount = st.arcCount ?? st.arcs?.length ?? 0;
+    if (arcCount) {
+      st.guide.slice(0, arcCount).forEach((pts) => o.push(`<path d="${pathOf(pts)}" fill="none" stroke="${SOFT}" stroke-width="1"/>`));
+      st.guide.slice(arcCount).forEach((poly) => o.push(`<path d="${pathOf(poly)}" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`));
     }
     else if (st.guide) st.guide.forEach((poly) => o.push(`<path d="${pathOf(poly)}" fill="none" stroke="${INK}" stroke-width="${poly.length < 12 ? 1.1 : 1.5}" stroke-linejoin="round"/>`));
     (st.ticks || []).forEach((tk) => { const mx = (tk.a.x + tk.b.x) / 2, my = (tk.a.y + tk.b.y) / 2, L = Math.hypot(tk.b.x - tk.a.x, tk.b.y - tk.a.y), nx = -(tk.b.y - tk.a.y) / L, ny = (tk.b.x - tk.a.x) / L; o.push(`<line x1="${f(mx + nx * 7)}" y1="${f(my + ny * 7)}" x2="${f(mx - nx * 7)}" y2="${f(my - ny * 7)}" stroke="${INK}" stroke-width="1.4"/>`); });
@@ -61,7 +66,7 @@ function figure(done, second) {
   });
   return o.join("");
 }
-const svg = (done, second) => `<svg viewBox="110 14 420 316" role="img" aria-label="${done ? "완성 그림" : "그리는 칸"}">${figure(done, second)}</svg>`;
+const svg = (done, second, guideStep) => `<svg viewBox="110 14 420 316" role="img" aria-label="${guideStep != null ? `${guideStep + 1}단계 길잡이` : done ? "완성 그림" : "그리는 칸"}">${figure(done, second, guideStep)}</svg>`;
 
 // ── 쪽 ──
 const X = EXTRA[key] || {}, TOTAL = CONCEPT ? 3 : X.cover ? 4 : 2;
@@ -72,7 +77,7 @@ const band = `<header class="tb-band"><div class="tb-band-in"><div class="tb-ban
   <div class="tb-band-title"><span class="tb-no">${esc(stepNo)}</span><h1>${esc(note.title)}</h1></div></div><span class="tb-band-r">GFIELD 지오메트리<b>${CONCEPT ? "개념 노트" : `${esc(String(key.split(":")[1]).padStart(2, "0"))}번째 작도`}</b></span><div class="tb-dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>`;
 const run = (kind) => `<header class="tb-run"><span>${stepName} · ${kind}</span><span class="tb-run-t">${esc(note.title)}<b class="tb-no tb-no-s">${esc(stepNo)}</b></span></header>`;
 const who = `<div class="tb-info"><span><b>연결</b>${esc(linkText(key))}</span><span class="tb-who"><span>이름<i></i></span><span>날짜<i></i></span></span></div>`;
-const steps = note.steps.map((st, i) => `<li><span class="no">${i + 1}</span><span><span class="hd">${esc((T.heads || [])[i] || "")}</span><span class="tx">${S((T.steps || [])[i] || st.short || st.say)}</span></span></li>`).join("");
+const steps = note.steps.map((st, i) => `<li><span class="no">${i + 1}</span><span><span class="hd">${esc((T.heads || [])[i] || "")}</span><span class="tx">${S((T.steps || [])[i] || st.short || st.say)}</span></span>${note.stagedGuides ? `<span class="tb-stage-guide">${svg(false, 0, i)}</span>` : ""}</li>`).join("");
 const checks = (T.check || note.check || []).map((t) => `<li><i></i><span>${S(t)}</span></li>`).join("");
 const know = `<div class="tb-know"><h2>알아 둘 것</h2><ul>${(T.know || []).map((t) => `<li>${S(t)}</li>`).join("")}</ul></div>`;
 const foot = (txt, n) => `<div class="tb-foot"><span>${txt}</span><span>${esc(note.title)} <b>${n}</b></span></div>`;
@@ -158,7 +163,7 @@ const p2 = CONCEPT ? "" : wrap(run("비교해 보기"), `
 // 써 보기(개념 노트 3쪽): 미리 찍힌 점에 이어 그리고, 이름과 기호를 쓴다
 function practicePage() {
   const boxes = (X.practice || []).map((q, i) => `<div class="tb-pr"><p class="tb-pr-q"><b>${i + 1}</b><span>${S(q.ask)}</span></p>
-    <div class="tb-draw tb-pr-box"><svg viewBox="0 0 300 170">${q.svg || ""}${(q.pts || []).map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${INK}"/><text x="${x}" y="${y + 24}" text-anchor="middle" font-size="17" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${n}</text>`).join("")}</svg></div>
+    <div class="tb-draw tb-pr-box">${q.writing ? `<div class="tb-pr-writing">${lines(5)}</div>` : `<svg viewBox="0 0 300 170">${q.svg || ""}${(q.pts || []).map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${INK}"/><text x="${x}" y="${y + 24}" text-anchor="middle" font-size="17" font-weight="500" fill="${INK}" font-family="GP Sans, sans-serif">${n}</text>`).join("")}</svg>`}</div>
     <p class="tb-pr-a">${esc(q.ans || "이름과 기호")} <i></i></p></div>`).join("");
   return wrap(run("써 보기"), `${who}<div class="tb-prs">${boxes}</div>`, 3);
 }

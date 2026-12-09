@@ -1,6 +1,6 @@
 // 교재 쪽 앞부분(표지·개념 정리)에 쓰는 글. {a}~{i} = 빈칸(ⓐ~ⓘ), 답은 ans에.
 // [[seg:ㄱㄴ]] = 선분 ㄱㄴ, [[line:ㅈㅊ]] = 직선 ㅈㅊ.
-import { MORE } from "./notes/index.js?v=6";
+import { MORE } from "./notes/index.js?v=7";
 export const EXTRA = {
   "s2:9": {
     cover: {
