@@ -81,7 +81,7 @@ export const PROBLEMS = {
   "s6:1": { title: "원주각은 왜 중심각의 반일까", types: ["c3-inscribed-angle","c4-inscribed-angle","c4-circum-angle"], note: "" },
   "s6:2": { title: "지름을 바라보는 원주각은 왜 90°일까", types: ["c3-inscribed-angle","c4-diameter-chords"], note: "" },
   "s6:3": { title: "원에 내접하는 사각형의 마주 보는 두 각은 왜 합이 180°일까", types: ["c3-cyclic-quad","c4-cyclic-quad"], note: "" },
-  "s6:4": { title: "원 안에서 만나는 두 현의 곱은 왜 같을까", types: ["c4-tangent-secant"], note: "두 현의 곱 유형은 없고, 같은 원리(원 밖 점의 방멱)인 접선·할선 유형만 있음" },
+  "s6:4": { title: "원 안에서 만나는 두 현의 곱은 왜 같을까", types: ["c4-power-point"], labels: { "c4-power-point": "두 현의 곱 (방멱)" }, note: "레테 Fields Classic의 두 현 곱 유형" },
   "s6:5": { title: "원의 중심 찾기", types: ["gp-circle-center"], note: "지오메트리 Plus 전용 생성기(gp-generators.js)" },
   "s6:6": { title: "원 밖의 점에서 접선 긋기", types: ["gp-tangent-construct"], note: "지오메트리 Plus 전용 생성기(gp-generators.js)" },
   "s6:7": { title: "정육각형·정사각형을 원에 그리기", types: ["gp-inscribed-polygon"], note: "지오메트리 Plus 전용 생성기(gp-generators.js)" },

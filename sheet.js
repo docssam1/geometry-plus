@@ -1,8 +1,8 @@
 // 지오메트리 Plus 학습지(원장 2026-12-08 「문제은행에서 가져와서 학습지처럼 꾸미면」 「학습지 디자인은? 잘 만들어 정확하게 유형명 표시하고」).
 // 문제는 문제은행 생성기가 그 자리에서 만든다(지어내지 않는다). 그림도 문제은행과 같은 그리기를 쓴다.
 // 주소: sheet.html?k=<단계 id>:<편 번호>  (예 count:5)
-import { STAGES } from "./course.js?v=20261209k";
-import { PROBLEMS } from "./problems.js?v=20261209o";
+import { STAGES } from "./course.js?v=20261209m";
+import { PROBLEMS } from "./problems.js?v=20261209p";
 import { linkText } from "./curriculum.js?v=20261209i";
 import { GP_TYPES } from "./gp-generators.js?v=20261209m";
 import { GENERATORS } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/generators.js?v=20261208m";
@@ -82,10 +82,11 @@ async function main() {
   for (const t of types) {
     const g = genOf(t), seen = new Set(), list = [];
     const target = t.id.startsWith("gp-order-") && types.length > 1 ? 1 : t.id.startsWith("gp-fact-") && !only ? 2 : per;
-    const requiredFamily = t.id === "c2-parallel-angle" ? requiredParallelFamily[key] : null;
+    const requiredFamily = t.id === "c2-parallel-angle" ? requiredParallelFamily[key] : t.id === "c4-power-point" && key === "s6:4" ? "power-chords" : null;
+    const lockAllToFamily = key === "s6:4" && t.id === "c4-power-point";
     for (let i = 0, attempt = seed % 97; list.length < target && attempt < seed % 97 + 400; attempt += 1) {
       let p = null;
-      const requireFamily = Boolean(requiredFamily) && i === 0;
+      const requireFamily = Boolean(requiredFamily) && (lockAllToFamily || i === 0);
       const difficulty = requireFamily ? (requiredFamily === "parallel-bend" ? 2 : 1) : ladder[Math.min(i, ladder.length - 1)];
       try { p = g({ max: 30, difficulty }, attempt); } catch { p = null; }
       if (!p || !p.prompt) continue;
