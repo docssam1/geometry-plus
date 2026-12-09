@@ -21,6 +21,12 @@ import n13 from "./s2-13.js";
 import n14 from "./s2-14.js";
 import n15 from "./s2-15.js";
 import n16 from "./s2-16.js";
+import s51 from "./s5-1.js?v=1";
+import s52 from "./s5-2.js?v=1";
+import s53 from "./s5-3.js?v=1";
+import s54 from "./s5-4.js?v=1";
+import s55 from "./s5-5.js?v=1";
+import s56 from "./s5-6.js?v=1";
 export const MORE = {
   "count:1": c1,
   "count:2": c2,
@@ -46,4 +52,10 @@ export const MORE = {
   "s2:14": n14,
   "s2:15": n15,
   "s2:16": n16,
+  "s5:1": s51,
+  "s5:2": s52,
+  "s5:3": s53,
+  "s5:4": s54,
+  "s5:5": s55,
+  "s5:6": s56,
 };

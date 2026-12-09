@@ -227,3 +227,8 @@ html.embed .tb-bar { justify-content: flex-end; }
 .tb-pr-box svg { width: 100%; height: auto; }
 .tb-pr-a { margin: 2.5mm 0 0; font-size: 9pt; color: var(--dim); display: flex; align-items: flex-end; gap: 8px; }
 .tb-pr-a i { flex: 1; border-bottom: 1px solid var(--line); height: 16px; }
+.tb-stage-guide { flex: none; align-self: center; width: 23mm; border: 1px solid var(--line); }
+.tb-stage-guide svg { display: block; width: 100%; }
+.tb-draw:has(.tb-pr-writing) { background-image: none; }
+.tb-pr-writing { width: 100%; padding: 4mm; }
+.tb-pr-writing .tb-line { height: 9mm; }

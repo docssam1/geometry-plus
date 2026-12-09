@@ -2,9 +2,9 @@
 // 문제는 문제은행 생성기가 그 자리에서 만든다(지어내지 않는다). 그림도 문제은행과 같은 그리기를 쓴다.
 // 주소: sheet.html?k=<단계 id>:<편 번호>  (예 count:5)
 import { STAGES } from "./course.js?v=20261209j";
-import { PROBLEMS } from "./problems.js?v=20261209j";
+import { PROBLEMS } from "./problems.js?v=20261209step5";
 import { linkText } from "./curriculum.js?v=20261209i";
-import { GP_TYPES } from "./gp-generators.js?v=20261209g";
+import { GP_TYPES } from "./gp-generators.js?v=20261209step5";
 import { GENERATORS } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/generators.js?v=20261208m";
 import { typeById } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/source-data.js?v=20261208m";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208u";
@@ -79,13 +79,14 @@ async function main() {
   const sections = [];
   for (const t of types) {
     const g = genOf(t), seen = new Set(), list = [];
-    for (let i = 0, attempt = seed % 97; list.length < per && attempt < seed % 97 + 400; attempt += 1) {
+    const target = t.id.startsWith("gp-fact-") && !only ? 2 : per;
+    for (let i = 0, attempt = seed % 97; list.length < target && attempt < seed % 97 + 400; attempt += 1) {
       let p = null;
       try { p = g({ max: 30, difficulty: ladder[Math.min(i, ladder.length - 1)] }, attempt); } catch { p = null; }
       if (!p || !p.prompt) continue;
       const pic = visualOf(p.visual);
       if (pic === null) continue;
-      const sig = plain(p.prompt) + "|" + plain(p.answer) + "|" + JSON.stringify(p.visual || "");
+      const sig = t.id.startsWith("gp-fact-") && !only ? plain(p.prompt).split("\n")[0] : plain(p.prompt) + "|" + plain(p.answer) + "|" + JSON.stringify(p.visual || "");
       if (seen.has(sig)) continue;
       seen.add(sig); list.push({ ...p, pic }); i += 1;
     }

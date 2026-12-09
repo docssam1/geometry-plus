@@ -1332,6 +1332,9 @@ function orderFig(kind) {
   } else if (kind === "angle" || kind === "angle-bisector") {
     raw = turnPts(angle(rnd(45, 110)), tilt);
     draw = (q) => { const c = centre(q); return seg(q[0], q[1], { w: 2 }) + seg(q[0], q[2], { w: 2 }) + dot(q[0]) + label(q[0], "ㅇ", c) + label(q[1], "ㄴ", c) + label(q[2], "ㄱ", c); };
+  } else if (kind === "triangle") {
+    raw = turnPts([P(rnd(-6, 6) / 10, 1.35), P(-1.5, 0), P(1.5, 0)], tilt);
+    draw = (q) => poly(q, { w: 2 }) + q.map((p, i) => dot(p) + label(p, "ㄱㄴㄷ"[i], centre(q))).join("");
   } else if (kind === "sss") {
     const ls = shuffle([2.4, 2.0, 1.6]);
     raw = [P(0, 0), P(ls[0], 0), P(0, 0.7), P(ls[1], 0.7), P(0, 1.4), P(ls[2], 1.4)];
@@ -1370,6 +1373,8 @@ function shuffledSteps(steps, deps) {
 const okOrder = (perm, deps) => deps.every(([a, b]) => perm.indexOf(a) < perm.indexOf(b));
 const allPerms = (n) => { const out = []; const rec = (cur, rest) => { if (!rest.length) { out.push(cur); return; } rest.forEach((v, i) => rec([...cur, v], rest.filter((_, j) => j !== i))); }; rec([], [...Array(n).keys()]); return out; };
 const ORDER = [
+  { id: "gp-order-circumcenter", fig: "triangle", label: "외심과 외접원 — 작도 순서", head: "삼각형 ㄱㄴㄷ의 외접원을 작도하려고 합니다.", steps: ["세 변 중 두 변의 수직이등분선을 작도합니다.", "두 수직이등분선의 교점을 ㅇ으로 정합니다.", "점 ㅇ을 중심으로 하고 선분 ㅇㄱ을 반지름으로 하는 원을 그립니다."], deps: [[0, 1], [1, 2]] },
+  { id: "gp-order-incenter", fig: "triangle", label: "내심과 내접원 — 작도 순서", head: "삼각형 ㄱㄴㄷ의 내접원을 작도하려고 합니다.", steps: ["세 내각 중 두 각의 이등분선을 작도합니다.", "두 이등분선의 교점을 ㅇ으로 정합니다.", "점 ㅇ에서 한 변에 수선을 내립니다.", "점 ㅇ을 중심으로 하고 그 수선의 길이를 반지름으로 하는 원을 그립니다."], deps: [[0, 1], [1, 2], [2, 3]] },
   { id: "gp-order-segment", fig: "segment", label: "같은 길이의 선분 옮기기 — 작도 순서", head: "선분 ㄱㄴ과 같은 길이의 선분을 옮겨 그리려고 합니다.", steps: ["자로 직선을 긋고 그 위에 점 ㅇ을 잡는다", "컴퍼스를 점 ㄱ과 점 ㄴ에 맞춰 벌린다", "벌린 간격 그대로 점 ㅇ에 바늘을 꽂고 호를 그려 직선과 만나는 점을 ㅅ이라 한다"], deps: [[0, 2], [1, 2]] },
   { id: "gp-order-angle", fig: "angle", label: "같은 크기의 각 만들기 — 작도 순서", head: "반직선 ㅅㄷ 위에 ∠ㄱㅇㄴ과 같은 크기의 각을 만들려고 합니다.", steps: ["점 ㅇ에 바늘을 꽂고 호를 그려 두 변과 만나는 점을 ㅈ, ㅊ이라 한다", "같은 간격으로 점 ㅅ에 바늘을 꽂고 호를 그려 반직선과 만나는 점을 ㅋ이라 한다", "컴퍼스를 점 ㅈ과 점 ㅊ에 맞춰 벌린다", "그 간격으로 점 ㅋ에 바늘을 꽂고 호를 그려 앞의 호와 만나는 점을 ㅌ이라 한다", "반직선 ㅅㅌ을 긋는다"], deps: [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]] },
   { id: "gp-order-sss", fig: "sss", label: "세 변으로 삼각형 작도 — 작도 순서", head: "세 선분 ㄱㄴ, ㄷㄹ, ㅁㅂ을 세 변으로 하는 삼각형을 작도하려고 합니다.", steps: ["직선을 긋고 그 위에 점 ㅇ을 잡는다", "선분 ㄱㄴ의 길이를 재어 점 ㅇ에서 직선 위에 옮기고, 만나는 점을 ㅈ이라 한다", "점 ㅇ에서 선분 ㄷㄹ의 길이로, 점 ㅈ에서 선분 ㅁㅂ의 길이로 호를 그려 만나는 점을 ㅊ이라 한다", "점 ㅊ을 점 ㅇ, 점 ㅈ과 이어 삼각형을 완성한다"], deps: [[0, 1], [1, 2], [2, 3]] },
@@ -1410,3 +1415,60 @@ ORDER.forEach((o) => add(T(o.id, o.label, "작도 순서", ({ difficulty = 2 }) 
   if (o.kind === "last") return valid.every((q) => q[o.n - 1] === got);
   return valid.every((q) => q.indexOf(o.cur) < o.n - 1 && q[q.indexOf(o.cur) + 1] === got);
 })));
+
+// STEP 5 첫 유형: 계산 전에 각 중심의 뜻과 성질을 확인한다.
+const CENTER_FACTS = {
+  circumcenter: [
+    ["삼각형 ㄱㄴㄷ의 외심 ㅇ에서 거리가 모두 같은 곳을 고르세요.", "세 꼭짓점", "세 변", "세 변의 가운데"],
+    ["외접원에서 점 ㄱ을 지나지 않는 호 ㄴㄷ에 대응하는 중심각은 ∠ㄴㄱㄷ의 몇 배인가요?", "2배", "1배", "절반"],
+    ["직각삼각형의 외심이 있는 곳을 고르세요.", "빗변의 가운데", "직각인 꼭짓점", "삼각형 안"]
+  ],
+  incenter: [
+    ["삼각형 ㄱㄴㄷ의 내심 ㅇ에서 거리가 모두 같은 곳을 고르세요.", "세 변", "세 꼭짓점", "세 변의 가운데"],
+    ["삼각형 ㄱㄴㄷ의 내심 ㅇ을 중심으로 내접원을 그립니다. 반지름으로 써야 할 길이를 고르세요.", "점 ㅇ에서 한 변에 내린 수선의 길이", "선분 ㅇㄱ의 길이", "한 변의 길이"],
+    ["삼각형의 내심은 어떤 선들이 만나는 점인가요?", "세 내각의 이등분선", "세 변의 수직이등분선", "세 중선"]
+  ],
+  "incenter-angle": [
+    ["삼각형 ㄱㄴㄷ의 내심을 ㅇ이라 합니다. ∠ㅇㄴㄷ은 ∠ㄱㄴㄷ의 얼마인가요?", "절반", "같은 크기", "2배"],
+    ["삼각형 ㄱㄴㄷ의 내심을 ㅇ이라 합니다. ∠ㄴㅇㄷ을 구하는 식을 고르세요.", "90° + (∠ㄴㄱㄷ의 절반)", "90° − (∠ㄴㄱㄷ의 절반)", "2 × ∠ㄴㄱㄷ"]
+  ],
+  centroid: [
+    ["삼각형의 무게중심은 어떤 선들이 만나는 점인가요?", "세 중선", "세 내각의 이등분선", "세 변의 수직이등분선"],
+    ["삼각형 ㄱㄴㄷ에서 ㄹ은 변 ㄴㄷ의 가운데, ㅈ은 무게중심입니다. 선분 ㄱㅈ : 선분 ㅈㄹ을 고르세요.", "2 : 1", "1 : 2", "1 : 1"]
+  ],
+  orthocenter: [
+    ["삼각형의 수심은 어떤 선들이 만나는 점인가요?", "세 높이의 직선", "세 중선", "세 내각의 이등분선"],
+    ["직각삼각형의 수심이 있는 곳을 고르세요.", "직각인 꼭짓점", "빗변의 가운데", "삼각형 안"]
+  ],
+  "excenter-euler": [
+    ["삼각형의 방접원이 닿는 곳을 고르세요.", "한 변과 나머지 두 변의 연장선", "세 변 모두", "세 꼭짓점 모두"],
+    ["정삼각형이 아닌 삼각형에서 오일러 직선 위의 세 점을 고르세요.", "외심, 무게중심, 수심", "외심, 내심, 방심", "내심, 무게중심, 수심"]
+  ]
+};
+for (const [key, cases] of Object.entries(CENTER_FACTS)) add(T(`gp-fact-${key}`, "성질 확인", "삼각형의 오심", () => {
+  const q = rnd(0, cases.length - 1), [ask, correct, ...wrong] = cases[q];
+  const opts = shuffle([correct, ...wrong]), no = opts.indexOf(correct);
+  return { prompt: `${ask}\n${optLines(opts)}`, answer: `${NO5[no]} ${correct}`, visual: null, model: { q, opts } };
+}, ({ answer, model: { q, opts } }) => {
+  const correct = cases[q][1];
+  return new Set(opts).size === 3 && answer === `${NO5[opts.indexOf(correct)]} ${correct}`;
+}));
+
+// 같은 호의 중심각: ㄱ이 없는 쪽을 방향으로 결정하여 반원·긴 호도 검산한다.
+add(T("gp-circumcenter-angle", "같은 호를 보는 원주각과 중심각", "삼각형의 오심", ({ difficulty = 2 }) => {
+  const a = difficulty <= 1 ? rnd(34, 68) : difficulty === 2 ? pick([90, rnd(40, 74)]) : rnd(105, 131);
+  const O = P(0, 0), A = polar(O, 1, rnd(70, 110)), B = polar(O, 1, 270 - a), C = polar(O, 1, 270 + a);
+  const m = fit([P(-1, -1), P(1, 1)], 260, 190, { pad: 23 }), [qa, qb, qc, qo] = [A, B, C, O].map(m);
+  const body = circ(qo, m.s, { w: 1.2 }) + poly([qa, qb, qc]) + [qb, qc].map((p) => seg(qo, p, { dash: "4 3", w: 1.3 })).join("")
+    + [qa, qb, qc].map((p, i) => dot(p, 2.4) + nameAt(p, "ㄱㄴㄷ"[i], qo, 13)).join("") + dot(qo) + dirName(qo, "ㅇ", 0.65, -1, 14);
+  const smaller = a > 90 && Math.random() < 0.5;
+  const ask = smaller ? "두 반지름이 이루는 작은 각 ∠ㄴㅇㄷ" : "점 ㄱ을 지나지 않는 호 ㄴㄷ에 대응하는 중심각";
+  return { prompt: `삼각형 ㄱㄴㄷ의 외심은 ㅇ이고 ∠ㄴㄱㄷ = ${a}°입니다. ${ask}은 몇 도인가요?`,
+    answer: `${smaller ? 360 - 2 * a : 2 * a}°`, visual: fig(frame(260, 190, body)), model: { A, B, C, O, a, smaller } };
+}, ({ answer, model: { A, B, C, O, a, smaller } }) => {
+  const phase = (p) => Math.atan2(p.y - O.y, p.x - O.x) / RAD;
+  const wrap = (d) => (d + 360) % 360;
+  const bc = wrap(phase(C) - phase(B)), ba = wrap(phase(A) - phase(B));
+  const arc = ba < bc ? 360 - bc : bc;
+  return close(angDeg(A, B, C), a) && close(arc, 2 * a) && close(nums(answer)[0], smaller ? angDeg(O, B, C) : arc);
+}));
