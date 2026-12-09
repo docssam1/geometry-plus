@@ -32,7 +32,7 @@ $("stages").innerHTML = LEVELS.map((l) => {
 
 const stageCard = (s) => {
   const films = s.items.filter((i) => i.film).length, sheets = s.items.filter((_, n) => sheetOf(s, n)).length;
-  return `<a class="stage-card ${COLORS[s.id] || "c-slate"}${s.id === "basic1" ? " stage-card-unit-title" : ""}" role="listitem" href="#${s.id}">
+  return `<a class="stage-card stage-card-display ${COLORS[s.id] || "c-slate"}" role="listitem" href="#${s.id}">
     <span class="sc-no">${esc(NAMES[s.id] || s.mark)}</span>
     <span class="sc-name">${esc(s.title)}</span>
     ${s.lead ? `<span class="sc-desc">${esc(s.lead)}</span>` : ""}
