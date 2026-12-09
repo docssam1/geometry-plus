@@ -1,5 +1,5 @@
 // Geometry Plus 첫 화면: 레벨 카드 → 레벨 화면(#L1…) → 단계 화면(#단계 id), 프로그램 소개 장면 네 개
-import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261209j";
+import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261209k";
 import { PROBLEMS } from "./problems.js?v=20261209n";
 import { NOTES } from "./note-data.js?v=20261209p";
 import { EXTRA } from "./note-extra.js?v=20261209p";
@@ -19,22 +19,23 @@ const countOf = (ids) => ids.map(stageById).reduce((a, s) => ({ n: a.n + s.items
 // 첫 화면: 레벨 네 장
 $("stages").innerHTML = LEVELS.map((l) => {
   const c = countOf(l.stages);
+  const meta = l.summary || `${l.stages.length}단계 · ${c.n}편 · 권장 ${l.who}`;
   return `<a class="stage-card level-card ${l.color}" role="listitem" href="#${l.id}">
     <span class="sc-no">${esc(l.no)} · ${esc(l.name)}</span>
     <span class="sc-name">${esc(l.ko)}</span>
     <span class="sc-tag">${esc(l.tag)}</span>
     <span class="sc-desc">${esc(l.desc)}</span>
-    <span class="sc-meta">${l.stages.length}단계 · ${c.n}편 · 권장 ${esc(l.who)}</span>
+    <span class="sc-meta">${esc(meta)}</span>
     <span class="sc-arrow" aria-hidden="true">→</span>
   </a>`;
 }).join("");
 
 const stageCard = (s) => {
   const films = s.items.filter((i) => i.film).length, sheets = s.items.filter((_, n) => sheetOf(s, n)).length;
-  return `<a class="stage-card ${COLORS[s.id] || "c-slate"}" role="listitem" href="#${s.id}">
+  return `<a class="stage-card ${COLORS[s.id] || "c-slate"}${s.id === "basic1" ? " stage-card-unit-title" : ""}" role="listitem" href="#${s.id}">
     <span class="sc-no">${esc(NAMES[s.id] || s.mark)}</span>
     <span class="sc-name">${esc(s.title)}</span>
-    <span class="sc-desc">${esc(s.lead)}</span>
+    ${s.lead ? `<span class="sc-desc">${esc(s.lead)}</span>` : ""}
     <span class="sc-meta">${s.items.length}편 · 영상 ${films} · 학습지 ${sheets}</span>
     <span class="sc-arrow" aria-hidden="true">→</span>
   </a>`;
@@ -46,9 +47,10 @@ function showLevel(l) {
   $("home").hidden = true; const view = $("stageView"); view.hidden = false;
   document.title = `${l.ko} · Geometry Plus`;
   const c = countOf(l.stages);
+  const overview = l.summary || `권장 ${l.who} · ${l.stages.length}단계 · ${c.n}편 · 영상 ${c.f} · 학습지 ${c.w}`;
   view.innerHTML = `
     <div class="sv-head"><a class="sv-back" href="#">← 레벨 고르기</a>
-      <div class="sv-title"><p class="eyebrow">${esc(l.no)} · ${esc(l.name)}</p><h1>${esc(l.ko)}</h1><p class="sv-tag">${esc(l.tag)}</p><p>${esc(l.desc)}</p><span class="sv-need">권장 ${esc(l.who)} · ${l.stages.length}단계 · ${c.n}편 · 영상 ${c.f} · 학습지 ${c.w}</span></div></div>
+      <div class="sv-title"><p class="eyebrow">${esc(l.no)} · ${esc(l.name)}</p><h1>${esc(l.ko)}</h1><p class="sv-tag">${esc(l.tag)}</p><p>${esc(l.desc)}</p><span class="sv-need">${esc(overview)}</span></div></div>
     ${levelTabs(l.id)}
     <div class="stage-grid level-stages" role="list" aria-label="단계 선택">${l.stages.map((id) => stageCard(stageById(id))).join("")}</div>`;
   scrollTo(0, 0);
@@ -79,7 +81,7 @@ function showStage(id) {
   const films = s.items.filter((i) => i.film).length;
   view.innerHTML = `
     <div class="sv-head"><a class="sv-back" href="#${levelOf(s.id)?.id || ""}">← ${esc(levelOf(s.id)?.ko || "레벨")} 단계 고르기</a>
-      <div class="sv-title"><p class="eyebrow">${esc(levelOf(s.id)?.no || "")} ${esc(levelOf(s.id)?.ko || "")} · ${esc(NAMES[s.id] || s.mark)}</p><h1>${esc(s.title)}</h1><p>${esc(s.lead)}</p><span class="sv-need">먼저 알아야 할 것 · ${esc(s.need)}</span></div></div>
+      <div class="sv-title"><p class="eyebrow">${esc(levelOf(s.id)?.no || "")} ${esc(levelOf(s.id)?.ko || "")} · ${esc(NAMES[s.id] || s.mark)}</p><h1>${esc(s.title)}</h1>${s.lead ? `<p>${esc(s.lead)}</p>` : ""}<span class="sv-need">먼저 알아야 할 것 · ${esc(s.need)}</span></div></div>
     <nav class="sv-tabs" aria-label="다른 단계">${STAGES.filter((x) => levelOf(x.id) === levelOf(s.id)).map((x) => `<a href="#${x.id}"${x.id === s.id ? ' aria-current="page"' : ""}>${esc(NAMES[x.id] || x.mark)} ${esc(x.title)}</a>`).join("")}</nav>
     <ol class="sv-list">${items}</ol>`;
   scrollTo(0, 0);

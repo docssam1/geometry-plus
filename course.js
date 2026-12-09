@@ -18,11 +18,11 @@ export const TERMS = [
 ];   // [용어, 정의 문장, 원장 확인 여부] — false는 초안
 
 const ALL_STAGES = [
-  { id: "basic1", mark: "BASIC 1", title: "점, 선, 면", lead: "점·선·면의 정의, 선의 종류(선분·반직선·직선)와 기호", need: "처음 시작하는 단계", items: [
+  { id: "basic1", mark: "BASIC 1", title: "점, 선, 면", lead: "", need: "처음 시작하는 단계", items: [
     // 점·선·면과 선의 종류를 한 편으로(원장 2026-12-09) — 영상·판서는 두 개가 차례로, 그다음 개념 노트
     F("점·선·면과 선의 종류 — 점이 움직이면 선, 끝점으로 정하는 선의 이름", "gp/point-line-plane", "초등", { films: ["gp/point-line-plane", "gp/line-kinds"] })
   ] },
-  { id: "count", mark: "COUNT", title: "사고력 세기", lead: "하나씩 늘려 보며 1 + 2 + 3 + …을 찾고, □ × (□ − 1) ÷ 2로 묶는다", need: "BASIC 1 뒤(7살·초1·2 선행)", items: [
+  { id: "count", mark: "COUNT", title: "도형의 개수 세기", lead: "하나씩 늘려 보며 1 + 2 + 3 + …을 찾고, □ × (□ − 1) ÷ 2로 묶는다", need: "BASIC 1 뒤(7살·초1·2 선행)", items: [
     F("교점의 개수 — 선이 늘 때마다 1, 2, 3 …개씩", "gp/intersections", "사고력", { ask: "선 10개가 만나는 교점의 최대 개수" }),
     F("나눈 면(영역)의 개수 — 피자를 자르면", "gp/regions", "사고력", { ask: "피자를 10번 잘랐을 때 조각의 최소·최대" }),
     F("선의 개수 — 점을 둘씩 이으면", "c4g/pair-count", "사고력", { ask: "점 100개를 둘씩 이은 선분 · 직선의 최소와 최대" }),
@@ -123,7 +123,7 @@ const ALL_STAGES = [
     F("정육각형·정사각형을 원에 그리기", "gp/inscribed-hexagon-square", "중1", { build: true })
   ] }
 ];
-// 핵심만 남긴다(원장 2026-12-09 「너무 대상을 넓게 할 필요 없다」): 사고력 세기 + STEP 2 작도와 합동. 나머지는 화면에서만 뺐다. 자료는 그대로 두었으니 이름을 빼면 다시 나온다.
+// 핵심만 남긴다(원장 2026-12-09 「너무 대상을 넓게 할 필요 없다」): 도형의 개수 세기 + STEP 2 작도와 합동. 나머지는 화면에서만 뺐다. 자료는 그대로 두었으니 이름을 빼면 다시 나온다.
 const HIDDEN = new Set(["basic2", "s1", "s3", "s4", "s6"]);
 export { ALL_STAGES };
 export const STAGES = ALL_STAGES.filter((s) => !HIDDEN.has(s.id));
@@ -136,7 +136,7 @@ export const filmHref = (film) => (CUSTOM[film] ? `${FILM_BASE}${CUSTOM[film]}.h
 // 레벨(원장 2026-12-08 「레벨을 구분해 · 베이직이 있으니 단계 만들어 봐」 → 「레벨 이름 멋나게 다시」): 단계 아홉을 네 레벨로 묶고, 이름은 그 레벨 내용을 연 수학자 — 탈레스(처음 따진 도형) · 유클리드(자와 컴퍼스, 평행) · 피타고라스(넓이와 길이) · 오일러(오심을 잇는 오일러 직선). 첫 화면은 레벨 → 단계 → 편.
 // 권장 대상은 선행 학습 기준의 어림(원장이 다른 기준을 주면 고친다).
 const ALL_LEVELS = [
-  { id: "L1", no: "LEVEL 01", name: "THALES", ko: "탈레스", tag: "도형의 기초와 세기", desc: "점·선·면과 선의 종류, 교점·영역·선·각·삼각형·사각형의 개수 세기", who: "7살 · 초1~3", stages: ["basic1", "count"], color: "c-orange" },
+  { id: "L1", no: "LEVEL 01", name: "THALES", ko: "탈레스", tag: "도형의 기초와 세기", desc: "점·선·면과 선의 종류, 교점·영역·선·각·삼각형·사각형의 개수 세기", who: "7살 · 초1~3", summary: "초1-3 수준 사고력 과정", stages: ["basic1", "count"], color: "c-orange" },
   { id: "L2", no: "LEVEL 02", name: "EUCLID", ko: "유클리드", tag: "자와 컴퍼스로 쌓아 올린 기하", desc: "작도와 합동", who: "초4 · 중1 선행", stages: ["s1", "s2"], color: "c-blue" },
   { id: "L3", no: "LEVEL 03", name: "PYTHAGORAS", ko: "피타고라스", tag: "넓이로 길이를 찾는 법", desc: "넓이와 등적·피타고라스, 닮음과 비", who: "초5~6 · 중2 선행", stages: ["s3", "s4"], color: "c-violet" },
   { id: "L4", no: "LEVEL 04", name: "EULER", ko: "오일러", tag: "삼각형의 중심과 원을 꿰뚫는 눈", desc: "외심·내심·무게중심·수심·방심", who: "중2~3 선행", stages: ["s5", "s6"], color: "c-slate" }
