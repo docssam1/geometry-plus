@@ -89,7 +89,7 @@ async function main() {
       const difficulty = requireFamily ? (requiredFamily === "parallel-bend" ? 2 : 1) : ladder[Math.min(i, ladder.length - 1)];
       try { p = g({ max: 30, difficulty }, attempt); } catch { p = null; }
       if (!p || !p.prompt) continue;
-      if (requireFamily && p.family !== requiredFamily) continue;
+      if (requireFamily && p.meta?.family !== requiredFamily) continue;
       const pic = visualOf(p.visual);
       if (pic === null) continue;
       const sig = t.id.startsWith("gp-fact-") && !only ? plain(p.prompt).split("\n")[0] : plain(p.prompt) + "|" + plain(p.answer) + "|" + JSON.stringify(p.visual || "");
