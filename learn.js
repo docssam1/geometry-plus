@@ -1,5 +1,5 @@
 // 이어서 공부 — 편마다 영상 → 교재 쪽 → 학습지가 한 화면에서 차례로 이어진다(원장 2026-12-08).
-import { STAGES, filmHref } from "./course.js?v=20261209j";
+import { STAGES, filmHref } from "./course.js?v=20261209k";
 import { PROBLEMS } from "./problems.js?v=20261209n";
 import { NOTES } from "./note-data.js?v=20261209p";
 import { EXTRA } from "./note-extra.js?v=20261209p";
@@ -37,6 +37,7 @@ const parse = () => {
 };
 function show() {
   const e = LIST[at], step = e.steps[st], p = load();
+  $("lnExit").href = `./index.html#${encodeURIComponent(e.stage.id)}`;
   $("lnWhere").textContent = `${NAMES[e.stage.id] || e.stage.mark} · ${at + 1} / ${LIST.length}`;
   $("lnName").textContent = e.name;
   $("lnSteps").innerHTML = e.steps.map((x, i) => `<li class="${i === st ? "is-on" : i < st ? "is-done" : ""}">${i < st ? "✓ " : ""}${x.label}</li>`).join("");
