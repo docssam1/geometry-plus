@@ -82,7 +82,6 @@ function showStage(id) {
     <div class="sv-head"><a class="sv-back" href="#${levelOf(s.id)?.id || ""}">← ${esc(levelOf(s.id)?.ko || "레벨")} 단계 고르기</a>
       <div class="sv-title"><p class="eyebrow">${esc(levelOf(s.id)?.no || "")} ${esc(levelOf(s.id)?.ko || "")} · ${esc(NAMES[s.id] || s.mark)}</p><h1>${esc(s.title)}</h1>${s.lead ? `<p>${esc(s.lead)}</p>` : ""}<span class="sv-need">먼저 알아야 할 것 · ${esc(s.need)}</span></div></div>
     <nav class="sv-tabs" aria-label="다른 단계">${STAGES.filter((x) => levelOf(x.id) === levelOf(s.id)).map((x) => `<a href="#${x.id}"${x.id === s.id ? ' aria-current="page"' : ""}>${esc(NAMES[x.id] || x.mark)} ${esc(x.title)}</a>`).join("")}</nav>
-    ${s.id === "s6" ? `<div class="sv-acts"><a class="sv-btn is-sub" href="./pdf/s6-circle-book.pdf" download>원 단원 교재 모음 PDF</a></div>` : ""}
     <ol class="sv-list">${items}</ol>`;
   scrollTo(0, 0);
 }
