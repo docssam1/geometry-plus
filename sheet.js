@@ -63,7 +63,17 @@ async function main() {
 
   // 유형마다 몇 문제: 모두 10~12문항이 되게, 난이도는 쉬운 것부터
   // 검사용: &t=<유형 id>면 그 유형만(그림 검사기가 유형 하나씩 보게)
-  const only = q.get("t");
+  const requestedType = q.get("t");
+  const only = key !== "s6:3" || plan.types.includes(requestedType) ? requestedType : null;
+  // STEP 6 내접사각형 전용: 검증한 문제은행 유형만 사용한다.
+  // 180° 이상 중심각은 원본 SVG의 작은 각 표시와 맞지 않아 제외한다.
+  const validCyclic = (id, p) => {
+    const family = p.meta?.family;
+    if (id === "c4-cyclic-quad") return family === "cyclic-opp";
+    if (id !== "c3-cyclic-quad") return false;
+    return family === "cyclic-opposite" || family === "cyclic-outer" ||
+      (family === "cyclic-center" && Number.isFinite(p.meta.c) && p.meta.c > 0 && p.meta.c < 180);
+  };
   // 문제은행 유형 + 지오메트리 Plus 전용 유형(gp-generators.js, 은행에 없던 사고력 세기)
   const genOf = (t) => (GP_TYPES[t.id] ? GP_TYPES[t.id].generator : GENERATORS[t.generator]);
   const types = (only ? [only] : plan.types).map((id) => GP_TYPES[id] || typeById(id)).filter((t) => t && genOf(t));
@@ -90,6 +100,7 @@ async function main() {
       const difficulty = requireFamily ? (requiredFamily === "parallel-bend" ? 2 : 1) : ladder[Math.min(i, ladder.length - 1)];
       try { p = g({ max: 30, difficulty }, attempt); } catch { p = null; }
       if (!p || !p.prompt) continue;
+      if (key === "s6:3" && !validCyclic(t.id, p)) continue;
       if (requireFamily && p.meta?.family !== requiredFamily) continue;
       const pic = visualOf(p.visual);
       if (pic === null) continue;
