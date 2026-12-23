@@ -1,5 +1,5 @@
 // Geometry Plus 첫 화면: 레벨 카드 → 레벨 화면(#L1…) → 단계 화면(#단계 id), 프로그램 소개 장면 네 개
-import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261223b";
+import { STAGES, LEVELS, levelOf, filmHref } from "./course.js?v=20261223c";
 import { PROBLEMS } from "./problems.js?v=20261209p";
 import { NOTES } from "./note-data.js?v=20261209r";
 import { EXTRA } from "./note-extra.js?v=20261209r";
@@ -8,7 +8,6 @@ import { linkText, CURRICULUM_BASIS } from "./curriculum.js?v=20261209i";
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const $ = (id) => document.getElementById(id);
 const COLORS = { basic1: "c-orange", count: "c-pink", basic2: "c-blue", s1: "c-violet", s2: "c-teal", s3: "c-green", s4: "c-amber", s5: "c-indigo", s6: "c-slate" };
-const NAMES = { basic1: "BASIC 1", count: "COUNT", basic2: "BASIC 2", s1: "STEP 1", s2: "STEP 2", s3: "STEP 3", s4: "STEP 4", s5: "STEP 5", s6: "STEP 6" };
 const sheetOf = (stage, n) => { const pr = PROBLEMS[`${stage.id}:${n + 1}`]; return pr && pr.types.length ? pr : null; };
 
 const total = STAGES.reduce((a, s) => a + s.items.length, 0), ready = STAGES.reduce((a, s) => a + s.items.filter((i) => i.film).length, 0);
@@ -33,7 +32,7 @@ $("stages").innerHTML = LEVELS.map((l) => {
 const stageCard = (s) => {
   const films = s.items.filter((i) => i.film).length, sheets = s.items.filter((_, n) => sheetOf(s, n)).length;
   return `<a class="stage-card stage-card-display ${COLORS[s.id] || "c-slate"}" role="listitem" href="#${s.id}">
-    <span class="sc-no">${esc(NAMES[s.id] || s.mark)}</span>
+    <span class="sc-no">${esc(s.label)}</span>
     <span class="sc-name">${esc(s.title)}</span>
     <span class="sc-meta">${s.items.length}편 · 영상 ${films} · 학습지 ${sheets}</span>
     <span class="sc-arrow" aria-hidden="true">→</span>
@@ -80,8 +79,8 @@ function showStage(id) {
   const films = s.items.filter((i) => i.film).length;
   view.innerHTML = `
     <div class="sv-head"><a class="sv-back" href="#${levelOf(s.id)?.id || ""}">← ${esc(levelOf(s.id)?.ko || "레벨")} 단계 고르기</a>
-      <div class="sv-title"><p class="eyebrow">${esc(levelOf(s.id)?.no || "")} ${esc(levelOf(s.id)?.ko || "")} · ${esc(NAMES[s.id] || s.mark)}</p><h1>${esc(s.title)}</h1>${s.lead ? `<p>${esc(s.lead)}</p>` : ""}<span class="sv-need">먼저 알아야 할 것 · ${esc(s.need)}</span></div></div>
-    <nav class="sv-tabs" aria-label="다른 단계">${STAGES.filter((x) => levelOf(x.id) === levelOf(s.id)).map((x) => `<a href="#${x.id}"${x.id === s.id ? ' aria-current="page"' : ""}>${esc(NAMES[x.id] || x.mark)} ${esc(x.title)}</a>`).join("")}</nav>
+      <div class="sv-title"><p class="eyebrow">${esc(levelOf(s.id)?.no || "")} ${esc(levelOf(s.id)?.ko || "")} · ${esc(s.label)}</p><h1>${esc(s.title)}</h1>${s.lead ? `<p>${esc(s.lead)}</p>` : ""}<span class="sv-need">먼저 알아야 할 것 · ${esc(s.need)}</span></div></div>
+    <nav class="sv-tabs" aria-label="다른 단계">${STAGES.filter((x) => levelOf(x.id) === levelOf(s.id)).map((x) => `<a href="#${x.id}"${x.id === s.id ? ' aria-current="page"' : ""}>${esc(x.label)} ${esc(x.title)}</a>`).join("")}</nav>
     <ol class="sv-list">${items}</ol>`;
   scrollTo(0, 0);
 }

@@ -2,14 +2,14 @@
 // 1쪽: 미리 인쇄된 선분·각 + 컴퍼스 바늘 자리(○) + 단계 목록 + 이유 쓰는 줄 / 2쪽: 맞춰 보는 완성 그림과 정리.
 import { NOTES } from "./note-data.js?v=20261209r";
 import { EXTRA } from "./note-extra.js?v=20261209r";
-import { STAGES } from "./course.js?v=20261223b";
+import { STAGES } from "./course.js?v=20261223c";
 import { linkText } from "./curriculum.js?v=20261209i";
 import { symHtml } from "https://lete-on.gfieldacademy.net/fields-classic/question-bank/geo-notation.js?v=20261208z";
 const $ = (id) => document.getElementById(id);
 const key = new URLSearchParams(location.search).get("k") || "s2:9", XC = EXTRA[key];
 // 작도가 없는 편(점·선·면 등)은 개념 노트만: 표지 · 개념 정리 · 써 보기
 const CONCEPT = !NOTES[key] && !!(XC && XC.conceptOnly), note = NOTES[key] || (CONCEPT ? { title: XC.title, steps: [], tb: { goal: XC.goal } } : null);
-const NAMES = { basic1: "BASIC · 기본 도형", count: "COUNT · 사고력 세기", s1: "STEP 1 · 각과 평행", s2: "STEP 2 · 작도와 합동", s3: "STEP 3 · 넓이와 길이", s4: "STEP 4 · 닮음", s5: "STEP 5 · 삼각형의 오심", s6: "STEP 6 · 원" };
+const NAMES = { basic1: "BASIC · 기본 도형", count: "COUNT · 사고력 세기" };   // 나머지는 과정표의 단계 이름(course.js label · title)
 if (!note) { $("pages").innerHTML = '<p class="tb-missing">이 편의 교재 쪽은 아직 준비 중이에요.</p>'; throw new Error("no note"); }
 const [sid] = key.split(":"), esc = (t) => String(t).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 $("back").href = `./index.html#${sid}`; $("pdf").href = `./pdf/${key.replace(":", "-")}.pdf`;
@@ -72,7 +72,8 @@ const svg = (done, second, guideStep) => `<svg viewBox="110 14 420 316" role="im
 // ── 쪽 ──
 const X = EXTRA[key] || {};
 const stepNo = key.split(":")[1] || "";   // 표지·쪽 머리의 동그라미 번호 = 편 번호(학습지·과정표와 같게)
-const stepName = esc(NAMES[sid] || sid);
+const stage = STAGES.find((x) => x.id === sid);
+const stepName = esc(NAMES[sid] || (stage ? `${stage.label} · ${stage.title}` : sid));
 // 큰 머리 띠(표지 쪽) · 얇은 머리줄(나머지 쪽)
 const band = `<header class="tb-band"><div class="tb-band-in"><div class="tb-band-top"><span class="tb-pill">GEOMETRY PLUS</span><span>${stepName}</span></div>
   <div class="tb-band-title"><span class="tb-no">${esc(stepNo)}</span><h1>${esc(note.title)}</h1></div></div><span class="tb-band-r">GFIELD 지오메트리<b>${CONCEPT ? "개념 노트" : "필기 교재"}</b></span><div class="tb-dash"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>`;

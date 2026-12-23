@@ -1,10 +1,9 @@
 // 이어서 공부 — 편마다 영상 → 교재 쪽 → 학습지가 한 화면에서 차례로 이어진다(원장 2026-12-08).
-import { STAGES, filmHref } from "./course.js?v=20261223b";
+import { STAGES, filmHref } from "./course.js?v=20261223c";
 import { PROBLEMS } from "./problems.js?v=20261209p";
 import { NOTES } from "./note-data.js?v=20261209r";
 import { EXTRA } from "./note-extra.js?v=20261209r";
 const $ = (id) => document.getElementById(id);
-const NAMES = { basic1: "BASIC 1", count: "COUNT", basic2: "BASIC 2", s1: "STEP 1", s2: "STEP 2", s3: "STEP 3", s4: "STEP 4", s5: "STEP 5", s6: "STEP 6" };
 const LS = "gp.progress.v1";
 const AUTO_KEY = "gp.autoMode.v1";
 const BOARD_BASE = "https://lete-on.gfieldacademy.net/fields-classic/question-bank/";
@@ -47,7 +46,7 @@ const parse = () => {
 function show() {
   const e = LIST[at], step = e.steps[st], p = load();
   $("lnExit").href = `./index.html#${encodeURIComponent(e.stage.id)}`;
-  $("lnWhere").textContent = `${NAMES[e.stage.id] || e.stage.mark} · ${at + 1} / ${LIST.length}`;
+  $("lnWhere").textContent = `${e.stage.label} · ${at + 1} / ${LIST.length}`;
   $("lnName").textContent = e.name;
   $("lnSteps").innerHTML = e.steps.map((x, i) => `<li class="${i === st ? "is-on" : i < st ? "is-done" : ""}"><button type="button" data-step="${i}"${i === st ? ' aria-current="step"' : ""}>${i < st ? "✓ " : ""}${x.label}</button></li>`).join("");
   { const ol = $("lnSteps"), on = ol.querySelector(".is-on"); if (on) ol.scrollLeft = on.offsetLeft - (ol.clientWidth - on.offsetWidth) / 2; }   // 휴대폰: 순서 줄이 넘치면 지금 걸음이 보이게

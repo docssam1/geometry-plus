@@ -127,7 +127,11 @@ const ALL_STAGES = [
 // 오일러의 심화 원 단원(s6)은 노출하고, BASIC 2·1·3·4단계는 화면에서만 숨긴다.
 const HIDDEN = new Set(["basic2", "s1", "s3", "s4"]);
 export { ALL_STAGES };
-export const STAGES = ALL_STAGES.filter((s) => !HIDDEN.has(s.id));
+// label: 화면·교재에 쓰는 단계 이름. STEP 번호는 보이는 단계 차례대로 매긴다(원장 2026-12-23 「STEP 번호 다시 매겨」 — 숨긴 단계 때문에 건너뛰지 않게).
+// 안쪽 id(s2·s5·s6)와 주소·파일 이름은 그대로다: s2 = STEP 1, s5 = STEP 2, s6 = STEP 3.
+const FIXED_LABEL = { basic1: "BASIC 1", count: "COUNT", basic2: "BASIC 2" };
+let stepSeq = 0;
+export const STAGES = ALL_STAGES.filter((s) => !HIDDEN.has(s.id)).map((s) => ({ ...s, label: FIXED_LABEL[s.id] || `STEP ${++stepSeq}` }));
 
 // 지금은 레테온의 영상을 빌려 연다 — 사이트를 떼어 낼 때 이 주소만 바꾼다
 const CUSTOM = { "g4/construct-sss": "sss", "g4/construct-perpendicular-bisector": "pb", "g4/construct-angle-bisector": "ab" };
