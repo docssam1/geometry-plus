@@ -200,7 +200,7 @@ main { flex: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px 
 .au-btn.is-main { background: #111; border-color: #111; color: #fff; }
 .kakao-fab { position: fixed; right: 16px; bottom: 16px; z-index: 20; padding: 12px 18px; border-radius: 99px; background: #fee500; color: #191919; font: 700 14px "Pretendard", sans-serif; text-decoration: none; box-shadow: 0 10px 24px -10px rgba(0,0,0,.45); }
 .kakao-line { font-weight: 700; color: var(--ink); text-decoration: none; }
-@media (max-width: 560px) { .au-mail { display: none; } #tally { display: none; } }
+@media (max-width: 560px) { .au-mail { display: none; } .topbar-tools { display: none; } }
 
 @font-face { font-family: "GP Hand"; src: url("./fonts/hand.woff2") format("woff2"); font-display: swap; }
 .flow { display: grid; gap: 22px; padding: 26px 0 8px; }

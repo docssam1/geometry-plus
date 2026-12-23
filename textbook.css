@@ -240,3 +240,76 @@ html.embed .tb-bar { justify-content: flex-end; }
 .tb-keys strong { display: block; font: 700 12pt/1.4 "GP Sans", sans-serif; color: var(--green-d); }
 .tb-keys .tb-key-w { margin: 3px 0 0; font: 400 9.5pt/1.7 "GP Sans", sans-serif; color: var(--body); }
 .tb-keyhead { margin-top: 4mm; } .tb-keyhead .tb-h2 { margin-top: 1mm; }
+
+/* ───── 휴대폰·좁은 화면(원장 2026-12-23): A4 쪽을 줄이지 않고 한 줄로 다시 흐르게 한다. 인쇄·PDF에는 걸리지 않는다 ───── */
+@media screen and (max-width: 800px) {
+  #pages { padding: 12px 8px 40px; }
+  .tb-bar { padding: 8px 12px; }
+  .tb-page { width: 100%; height: auto; margin-bottom: 14px; }
+  .tb-in { padding: 18px 16px 16px; }
+  .tb-band { padding: 16px 16px 0; }
+  .tb-band-in { gap: 12px; padding-bottom: 8px; }
+  .tb-band-top { flex-wrap: wrap; padding-left: 0; font-size: 12px; }
+  .tb-pill { white-space: nowrap; font-size: 10.5px; }
+  .tb-band-title { gap: 12px; }
+  .tb-band .tb-no { width: 44px; height: 44px; font: 700 20px/41px "GP Sans", sans-serif; }
+  .tb-band h1 { font-size: 23px; line-height: 1.3; }
+  .tb-band-r { position: static; display: block; padding-bottom: 14px; text-align: left; font-size: 12px; }
+  .tb-band-r b { display: inline; margin-left: 8px; font-size: 14px; }
+  .tb-dash { gap: 4px; height: 5px; margin: 0 -16px; }
+  .tb-run { margin: 0 16px; padding: 14px 0 8px; gap: 12px; font-size: 11.5px; }
+  .tb-run > span:first-child { flex: none; max-width: 42%; }
+  .tb-run-t { font-size: 14px; text-align: right; }
+  .tb-no-s { width: 24px; height: 24px; font: 700 12px/24px "GP Sans", sans-serif; }
+  .tb-info { flex-wrap: wrap; gap: 8px 14px; font-size: 12.5px; }
+  .tb-foot { padding-top: 14px; font-size: 11.5px; }
+  /* 표지 · 개념 정리: 옆 칸이 아래로 */
+  .tb-cv, .tb-cs { display: flex; flex-direction: column; gap: 18px; }
+  .tb-cv-main, .tb-cs-main { gap: 16px; }
+  .tb-hero { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px 16px; }
+  .tb-hero-t { flex: none; }
+  .tb-hero-t b { font-size: 19px; } .tb-hero-t span { font-size: 13.5px; opacity: .9; }
+  .tb-hero-f { width: auto; }
+  .tb-lead1 { font-size: 16px; } .tb-lead2 { font-size: 15px; }
+  .tb-ask { margin-top: 8px; padding: 24px 14px 14px; } .tb-ask h2 { font-size: 16px; }
+  .tb-ask-tag { left: 14px; top: -10px; font-size: 12px; }
+  .tb-q p { font-size: 15px; } .tb-q .tb-line { height: 32px; }
+  .tb-chips { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tb-chips span { padding: 9px 10px; font-size: 13.5px; }
+  .tb-chips span b { width: 20px; height: 20px; font-size: 11.5px; line-height: 20px; }
+  .tb-plus { padding: 16px 14px; font-size: 14px; } .tb-plus h3 { font-size: 14.5px; } .tb-plus-tag { font-size: 12px; }
+  .tb-cs-side { gap: 14px; }
+  .tb-ck { font-size: 11px; } .tb-h2 { margin-top: -10px; font-size: 22px; } .tb-keyhead .tb-h2 { margin-top: 2px; }
+  .tb-sec h2 { font-size: 16px; } .tb-sec h2 b { width: 23px; height: 23px; font-size: 13px; line-height: 23px; }
+  .tb-sec ol { padding-left: 20px; font-size: 15px; line-height: 1.95; }
+  .tb-bl { min-width: 58px; } .tb-bl i { font-size: 12px; }
+  .tb-flow { flex-direction: column; gap: 6px; }
+  .tb-flow > div { padding: 10px; } .tb-flow b { font-size: 15px; } .tb-flow strong { font-size: 14px; } .tb-flow small { font-size: 12.5px; }
+  .tb-arr { transform: rotate(90deg); }
+  .tb-chart { padding: 14px 12px; } .tb-chart h3 { font-size: 15px; }
+  .tb-chart-b { flex-direction: column; align-items: stretch; gap: 10px; }
+  .tb-chart-f { width: 100%; max-width: 320px; margin: 0 auto; }
+  .tb-chart ul { padding-left: 18px; font-size: 14px; } .tb-chart table { font-size: 13px; } .tb-chart th, .tb-chart td { padding: 6px 4px; }
+  .tb-plusbox { padding: 20px 14px 14px; } .tb-plusbox > span { left: 14px; top: -10px; font-size: 11.5px; }
+  .tb-plusbox h3 { font-size: 15px; } .tb-plusbox p { font-size: 14.5px; }
+  .tb-ans { font-size: 12.5px; }
+  /* 필기 · 비교해 보기: 그리는 칸 다음에 글 */
+  .tb-know { flex-direction: column; gap: 4px; padding: 12px; } .tb-know h2 { font-size: 13px; } .tb-know ul { font-size: 14.5px; }
+  .tb-cols, .tb-row, .tb-fill .tb-row:last-child { flex-direction: column; align-items: stretch; gap: 18px; }
+  .tb-colL { width: 100%; gap: 16px; } .tb-colR { gap: 18px; }
+  .tb-draw { width: 100%; }
+  .tb-colL .tb-draw, .tb-fill .tb-row:last-child .tb-draw { flex: none; min-height: 0; padding-top: 28px; }
+  .tb-colL .tb-draw svg, .tb-fill .tb-row:last-child .tb-draw svg { height: auto; }
+  .tb-draw-tag { font-size: 12.5px; } .tb-home { font-size: 11.5px; } .tb-tag { font-size: 12.5px; }
+  .tb-steps { gap: 14px; } .tb-steps .no { width: 22px; height: 22px; font-size: 12px; line-height: 22px; }
+  .tb-steps .hd { font-size: 15.5px; } .tb-steps .tx { font-size: 14.5px; }
+  .tb-stage-guide { width: 88px; }
+  .tb-side h2, .tb-keyside h2 { font-size: 15.5px; } .tb-check, .tb-keyside ul, .tb-keyside p { font-size: 14.5px; }
+  .tb-check i { width: 14px; height: 14px; margin-top: 5px; } .tb-think b { font-size: 14px; }
+  .tb-why { margin-top: 0; padding-top: 0; }
+  /* 써 보기 · 정답 */
+  .tb-prs { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 24px; }
+  .tb-pr-q { font-size: 15px; } .tb-pr-q b { width: 21px; height: 21px; font-size: 12px; line-height: 21px; }
+  .tb-pr-box { flex: none; } .tb-pr-a { font-size: 14px; } .tb-pr-a i { min-width: 60px; }
+  .tb-keys strong { font-size: 17px; } .tb-keys .tb-key-w { font-size: 14.5px; }
+}

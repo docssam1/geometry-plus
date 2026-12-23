@@ -50,6 +50,7 @@ function show() {
   $("lnWhere").textContent = `${NAMES[e.stage.id] || e.stage.mark} · ${at + 1} / ${LIST.length}`;
   $("lnName").textContent = e.name;
   $("lnSteps").innerHTML = e.steps.map((x, i) => `<li class="${i === st ? "is-on" : i < st ? "is-done" : ""}"><button type="button" data-step="${i}"${i === st ? ' aria-current="step"' : ""}>${i < st ? "✓ " : ""}${x.label}</button></li>`).join("");
+  { const ol = $("lnSteps"), on = ol.querySelector(".is-on"); if (on) ol.scrollLeft = on.offsetLeft - (ol.clientWidth - on.offsetWidth) / 2; }   // 휴대폰: 순서 줄이 넘치면 지금 걸음이 보이게
   $("lnBar").style.width = `${Math.round(((at + (st + 1) / e.steps.length) / LIST.length) * 100)}%`;
   const lastStep = st === e.steps.length - 1, nextE = LIST[at + 1];
   $("lnNext").textContent = !lastStep ? `다음 · ${e.steps[st + 1].label}` : nextE ? `다음 편 · ${nextE.name}` : "끝까지 왔어요";

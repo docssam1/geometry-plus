@@ -108,6 +108,22 @@ html, body { background: var(--desk) !important; }
 .gs-key-list span { color: var(--c1); }
 @media print { .gs-types b, .gs-type-no, .gs-q-no { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 @media (max-width: 640px) { .gs-goal { display: none; } }
+/* 휴대폰: 위 단추는 한 줄에(따로 열면 「← 과정표」가 윗줄), 이름·날짜 줄도 한 줄씩 */
+.gs-bar button, .gs-bar select { white-space: nowrap; }
+@media screen and (max-width: 640px) {
+  .gs-bar { flex-wrap: wrap; gap: 6px; padding: 8px 10px; }
+  .gs-bar a { flex: 0 0 100%; margin: 0; }
+  .gs-bar button, .gs-bar select { flex: 1 1 auto; padding: 9px 7px; font-size: 13px; letter-spacing: -.02em; }
+  .gs-bar select { flex: 0 0 auto; }
+  #sheet { padding: 12px 8px 40px; }
+  .gs-who { flex-wrap: wrap; gap: 8px 14px; }
+  .gs-who > span { white-space: nowrap; }
+  .gs-types li { flex-wrap: wrap; } .gs-types li b { flex: none; }
+  .gs-q { min-height: 0; }
+  .gs-type-head h2 { word-break: keep-all; }
+  .gs-paper { padding-top: 18px; }
+  .gs-head .gs-title h1 { word-break: keep-all; font-size: 17pt; }
+}
 
 </style>
 </head>
